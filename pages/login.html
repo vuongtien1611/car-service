@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đăng Nhập / Đăng Ký Tài Khoản - 5 Sao Car Service</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/design-system.css">
+  <link rel="stylesheet" href="../css/icons.css">
+  <link rel="stylesheet" href="../css/header.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/footer.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <style>
+    .auth-box {
+      max-width: 480px;
+      margin: 40px auto 60px auto;
+      background: #FFFFFF;
+      border: 1px solid var(--color-gray-border);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow-sm);
+    }
+    .auth-tabs {
+      display: flex;
+      border-bottom: 2px solid var(--color-gray-border);
+      margin-bottom: 24px;
+    }
+    .auth-tab-btn {
+      flex: 1;
+      text-align: center;
+      padding: 12px;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--color-gray-text);
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      margin-bottom: -2px;
+    }
+    .auth-tab-btn.active {
+      color: var(--color-dark);
+      border-bottom-color: var(--color-primary);
+    }
+    .social-btn {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #D1D5DB;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      background: #FFFFFF;
+      transition: var(--transition);
+    }
+    .social-btn:hover {
+      background-color: #F9FAFB;
+      border-color: var(--color-dark);
+    }
+  </style>
+</head>
+<body class="ds-v2">
+  <div id="header-container"></div>
+
+  <div class="container">
+    <div class="auth-box">
+      <div class="auth-tabs">
+        <div class="auth-tab-btn active" id="tabLoginBtn" onclick="switchAuthTab('login')">Đăng nhập</div>
+        <div class="auth-tab-btn" id="tabRegisterBtn" onclick="switchAuthTab('register')">Đăng ký mới</div>
+      </div>
+
+      <!-- Demo Disclaimer -->
+      <div style="background-color: #FEF3C7; border: 1px solid #F59E0B; padding: 10px 14px; border-radius: 6px; font-size: 12px; color: #92400E; margin-bottom: 20px;">
+        <span data-icon="triangle-alert" class="ic-inline ic-warn"></span> <strong>Ghi chú Demo:</strong> Đăng nhập Google/Apple bên dưới là giao diện minh họa (UI Mockup). Bạn có thể bấm để đăng nhập tài khoản khách hàng mẫu để trải nghiệm đầy đủ các tính năng.
+      </div>
+
+      <!-- Social Logins -->
+      <button class="social-btn" onclick="demoSocialLogin('Google')">
+        <span data-icon="log-in"></span>
+        <span>Tiếp tục với tài khoản Google</span>
+      </button>
+      <button class="social-btn" onclick="demoSocialLogin('Apple')">
+        <span data-icon="log-in"></span>
+        <span>Tiếp tục với tài khoản Apple</span>
+      </button>
+
+      <div style="display: flex; align-items: center; margin: 20px 0;">
+        <hr style="flex: 1; border: none; border-top: 1px solid #E5E5E5;">
+        <span style="padding: 0 12px; font-size: 12px; color: #888;">HOẶC SỐ ĐIỆN THOẠI</span>
+        <hr style="flex: 1; border: none; border-top: 1px solid #E5E5E5;">
+      </div>
+
+      <!-- Form Đăng Nhập -->
+      <form id="loginForm" onsubmit="handleLoginSubmit(event)">
+        <div style="margin-bottom: 14px;">
+          <label style="display: block; font-size: 13px; font-weight: 700; margin-bottom: 4px;">Số điện thoại / Email</label>
+          <input type="text" id="loginPhone" value="0912 345 678" style="width: 100%; padding: 11px; border: 1px solid #D1D5DB; border-radius: 6px; font-size: 14px;">
+        </div>
+        <div style="margin-bottom: 18px;">
+          <label style="display: block; font-size: 13px; font-weight: 700; margin-bottom: 4px;">Mật khẩu</label>
+          <input type="password" id="loginPass" value="••••••••" style="width: 100%; padding: 11px; border: 1px solid #D1D5DB; border-radius: 6px; font-size: 14px;">
+        </div>
+        <button type="submit" class="btn btn-primary btn-block btn-lg">
+          Đăng nhập vào tài khoản
+        </button>
+      </form>
+
+      <!-- Form Đăng Ký (Hidden by default) -->
+      <form id="registerForm" style="display: none;" onsubmit="handleRegisterSubmit(event)">
+        <div style="margin-bottom: 12px;">
+          <label style="display: block; font-size: 13px; font-weight: 700; margin-bottom: 4px;">Họ và tên của bạn</label>
+          <input type="text" id="regName" placeholder="Ví dụ: Nguyễn Văn Nam" style="width: 100%; padding: 11px; border: 1px solid #D1D5DB; border-radius: 6px; font-size: 14px;">
+        </div>
+        <div style="margin-bottom: 12px;">
+          <label style="display: block; font-size: 13px; font-weight: 700; margin-bottom: 4px;">Số điện thoại</label>
+          <input type="tel" id="regPhone" placeholder="09xx xxx xxx" style="width: 100%; padding: 11px; border: 1px solid #D1D5DB; border-radius: 6px; font-size: 14px;">
+        </div>
+        <div style="margin-bottom: 18px;">
+          <label style="display: block; font-size: 13px; font-weight: 700; margin-bottom: 4px;">Tạo mật khẩu</label>
+          <input type="password" id="regPass" placeholder="Tối thiểu 6 ký tự" style="width: 100%; padding: 11px; border: 1px solid #D1D5DB; border-radius: 6px; font-size: 14px;">
+        </div>
+        <button type="submit" class="btn btn-primary btn-block btn-lg">
+          Đăng ký tài khoản thành viên 5 Sao
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div id="footer-container"></div>
+  <div id="floating-container"></div>
+
+  <script src="../data/vehicles.js"></script>
+  <script src="../data/products.js"></script>
+  <script src="../data/services.js"></script>
+  <script src="../data/branches.js"></script>
+  <script src="../data/brands.js"></script>
+  <script src="../data/news.js"></script>
+  <script src="../data/videos.js"></script>
+  <script src="../data/categories.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../js/garage.js"></script>
+  <script src="../js/cart.js"></script>
+  <script src="../js/booking.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/store.js"></script>
+  <script src="../js/fitment.js"></script>
+  <script src="../js/pricing.js"></script>
+  <script src="../js/search.js"></script>
+  <script src="../js/icons.js"></script>
+  <script src="../js/components.js"></script>
+  <script src="../js/layout.js"></script>
+  <script src="../js/product-card.js"></script>
+  <script src="../js/vehicle-selector.js"></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      UI.init();
+    });
+
+    function switchAuthTab(tab) {
+      if (tab === "login") {
+        document.getElementById("tabLoginBtn").classList.add("active");
+        document.getElementById("tabRegisterBtn").classList.remove("active");
+        document.getElementById("loginForm").style.display = "block";
+        document.getElementById("registerForm").style.display = "none";
+      } else {
+        document.getElementById("tabLoginBtn").classList.remove("active");
+        document.getElementById("tabRegisterBtn").classList.add("active");
+        document.getElementById("loginForm").style.display = "none";
+        document.getElementById("registerForm").style.display = "block";
+      }
+    }
+
+    function demoSocialLogin(provider) {
+      const user = {
+        name: "Anh Nguyễn Minh Đức",
+        phone: "0912 345 678",
+        email: "duc.nguyen@gmail.com",
+        address: "Số 15 ngõ 124 Hoàng Hoa Thám, Ba Đình, Hà Nội",
+        isLoggedIn: true,
+        authProvider: provider
+      };
+      window.store.saveUser(user);
+      UI.showToast(`Đăng nhập demo thành công qua ${provider}!`);
+      setTimeout(() => {
+        window.location.href = "account.html";
+      }, 500);
+    }
+
+    function handleLoginSubmit(e) {
+      e.preventDefault();
+      const phone = document.getElementById("loginPhone").value;
+      const user = {
+        name: "Anh Nguyễn Minh Đức",
+        phone: phone,
+        email: "duc.nguyen@gmail.com",
+        address: "Số 15 ngõ 124 Hoàng Hoa Thám, Ba Đình, Hà Nội",
+        isLoggedIn: true
+      };
+      window.store.saveUser(user);
+      UI.showToast("Đăng nhập thành công!");
+      window.location.href = "account.html";
+    }
+
+    function handleRegisterSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById("regName").value.trim() || "Khách Hàng Mới";
+      const phone = document.getElementById("regPhone").value.trim() || "0988 888 888";
+      const user = {
+        name: name,
+        phone: phone,
+        email: "member@5saocarservice.vn",
+        address: "Hà Nội",
+        isLoggedIn: true
+      };
+      window.store.saveUser(user);
+      UI.showToast("Đăng ký thành công! Chào mừng bạn đến với 5 Sao Car Service.");
+      window.location.href = "account.html";
+    }
+  </script>
+</body>
+</html>

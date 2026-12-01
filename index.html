@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>5 Sao Car Service - Phụ Tùng Chuẩn Xe, Dịch Vụ Chuẩn Hãng</title>
+  <meta name="description" content="Chuỗi garage chuyên nghiệp 5 Sao Car Service - Cung cấp phụ tùng ô tô chính hãng, bảo dưỡng nhanh, thay dầu nhớt định mức chuẩn và lốp xe cao cấp.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/design-system.css">
+  <link rel="stylesheet" href="css/icons.css">
+  <link rel="stylesheet" href="css/header.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/footer.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="preload" as="image" href="assets/img/hero/garage.webp" media="(min-width: 768px)">
+  <link rel="preload" as="image" href="assets/img/hero/garage-mobile.webp" media="(max-width: 767px)">
+</head>
+<body class="ds-v2">
+
+  <div id="header-container"></div>
+
+  <main>
+
+    <!-- 1. HERO -->
+    <section class="hero">
+      <picture class="hero-media">
+        <source media="(max-width: 767px)" srcset="assets/img/hero/garage-mobile.webp">
+        <img src="assets/img/hero/garage.webp" alt="Xe thể thao màu trắng trong xưởng dịch vụ ô tô, phía sau là hệ thống cầu nâng" fetchpriority="high">
+      </picture>
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="hero-kicker">Garage & phụ tùng ô tô 5 Sao tại Hà Nội</p>
+          <h1><span>Phụ tùng chuẩn xe.</span> <span>Dịch vụ chuẩn hãng.</span></h1>
+          <p class="hero-lead">Chọn xe một lần để xem đúng phụ tùng, đúng định mức dầu và đặt lịch tại xưởng Long Biên hoặc Cầu Diễn.</p>
+          <div class="hero-cta">
+            <button type="button" class="v-btn v-btn-gold" onclick="UI.openVehicleModal()">Chọn xe của bạn <span data-icon="arrow"></span></button>
+            <a class="v-btn v-btn-ghost" href="pages/service-booking.html"><span data-icon="calendar"></span> Đặt lịch dịch vụ</a>
+          </div>
+          <ul class="hero-proof">
+            <li><span data-icon="shield"></span><b>Phụ tùng chính hãng</b><span>Nguồn gốc, CO/CQ rõ ràng</span></li>
+            <li><span data-icon="wrench"></span><b>Kỹ thuật viên kinh nghiệm</b><span>Quy trình kiểm tra 30 hạng mục</span></li>
+            <li><span data-icon="badge"></span><b>Bảo hành minh bạch</b><span>Đổi mới trong 7 ngày</span></li>
+          </ul>
+        </div>
+        <a class="hero-chip" href="pages/service-booking.html">
+          <span class="hero-chip-time">30<small>phút</small></span>
+          <span><b>Thay dầu nhanh tại xưởng</b>Đặt giờ trước, không phải chờ</span>
+          <span data-icon="arrow"></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 2. CHỌN XE -->
+    <section class="finder" aria-labelledby="finderTitle">
+      <div class="wrap">
+        <div class="finder-box">
+          <div class="finder-top">
+            <div class="finder-title">
+              <span class="finder-mark"><span data-icon="car"></span></span>
+              <div>
+                <h2 id="finderTitle">Chọn xe của bạn</h2>
+                <p>Lọc đúng phụ tùng và dịch vụ theo đời xe</p>
+              </div>
+            </div>
+            <div class="finder-current" id="finderCurrent" aria-live="polite"></div>
+          </div>
+          <div class="finder-fields">
+            <div class="finder-field"><label for="heroYearSelect">Năm sản xuất</label><select id="heroYearSelect"></select></div>
+            <div class="finder-field"><label for="heroMakeSelect">Hãng xe</label><select id="heroMakeSelect"></select></div>
+            <div class="finder-field"><label for="heroModelSelect">Dòng xe</label><select id="heroModelSelect"></select></div>
+            <div class="finder-field finder-field-wide"><label for="heroTrimSelect">Phiên bản</label><select id="heroTrimSelect"></select></div>
+            <div class="finder-field"><label for="heroFuelSelect">Nhiên liệu</label>
+              <select id="heroFuelSelect">
+                <option value="Xăng">Máy Xăng</option>
+                <option value="Dầu (Diesel)">Máy Dầu (Diesel)</option>
+                <option value="Điện">Động cơ Điện</option>
+              </select>
+            </div>
+            <div class="finder-submit">
+              <button type="button" class="v-btn v-btn-gold" onclick="VehicleSelector.applyHeroVehicle()"><span data-icon="search"></span> Tìm phụ tùng</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. THƯƠNG HIỆU -->
+    <section class="sec" aria-labelledby="brandTitle">
+      <div class="wrap brands">
+        <div>
+          <p class="eyebrow">Thương hiệu phân phối</p>
+          <h2 id="brandTitle">Hàng từ những hãng mà thợ máy tin dùng</h2>
+          <p>Dầu nhớt, lốp, ắc quy, lọc và linh kiện đánh lửa cho các dòng xe phổ biến tại Việt Nam.</p>
+          <a class="more" href="pages/brands.html">Xem tất cả thương hiệu <span data-icon="arrow"></span></a>
+        </div>
+        <div class="brand-wall" id="brandWall"></div>
+      </div>
+    </section>
+
+    <!-- 4. DANH MỤC -->
+    <section class="sec sec-mist" aria-labelledby="catTitle">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <p class="eyebrow">Danh mục phụ tùng</p>
+            <h2 id="catTitle">Xe của bạn cần gì hôm nay?</h2>
+          </div>
+          <a class="more" href="pages/products.html">Xem toàn bộ catalog <span data-icon="arrow"></span></a>
+        </div>
+        <div class="cats">
+          <a class="cat cat-xl" href="pages/products.html?category=lop-xe">
+            <img src="assets/img/categories/tires.webp" alt="Các chồng lốp ô tô trong kho" loading="lazy">
+            <span class="cat-count" data-count="lop-xe"></span>
+            <h3>Lốp xe ô tô</h3><p>Michelin, Bridgestone, Continental. Lắp đặt và cân bằng động tại xưởng.</p>
+            <span class="cat-go">Khám phá <span data-icon="arrow"></span></span>
+          </a>
+          <a class="cat cat-tall" href="pages/products.html?category=dau-nhot">
+            <img src="assets/img/categories/oil.webp" alt="Kệ trưng bày can dầu nhớt động cơ nhiều thương hiệu" loading="lazy">
+            <span class="cat-count" data-count="dau-nhot"></span>
+            <h3>Dầu nhớt</h3><p>Castrol, Mobil 1, Shell</p>
+            <span class="cat-go">Khám phá <span data-icon="arrow"></span></span>
+          </a>
+          <a class="cat cat-sm cat-light" href="pages/products.html?category=ac-quy">
+            <img src="assets/img/categories/battery.webp" alt="Ắc quy ô tô 12V" loading="lazy">
+            <h3>Ắc quy</h3><p>GS, Varta</p>
+            <span class="cat-go">Khám phá <span data-icon="arrow"></span></span>
+          </a>
+          <a class="cat cat-sm" href="pages/products.html?category=loc-gio">
+            <img src="assets/img/categories/filter.webp" alt="Lọc gió lắp trong khoang động cơ" loading="lazy">
+            <span class="cat-count" data-count="loc-gio"></span>
+            <h3>Lọc gió & lọc dầu</h3><p>Động cơ, điều hòa</p>
+            <span class="cat-go">Khám phá <span data-icon="arrow"></span></span>
+          </a>
+          <a class="cat cat-md cat-wide-m" href="pages/products.html?category=phu-tung-thay-the">
+            <img src="assets/img/categories/engine.webp" alt="Puly và dây đai trong khoang động cơ ô tô" loading="lazy">
+            <h3>Phụ tùng động cơ</h3><p>Bugi, má phanh, gạt mưa, cao su gầm</p>
+            <span class="cat-go">Khám phá <span data-icon="arrow"></span></span>
+          </a>
+          <a class="cat cat-md" href="pages/products.html?category=cham-soc-xe">
+            <img src="assets/img/categories/care.webp" alt="Rửa xe bằng bọt tuyết" loading="lazy">
+            <h3>Chăm sóc xe</h3><p>Dung dịch 3M, detailing</p>
+            <span class="cat-go">Khám phá <span data-icon="arrow"></span></span>
+          </a>
+          <a class="cat cat-md cat-dim" href="pages/products.html?category=phu-kien">
+            <img src="assets/img/categories/accessories.webp" alt="Camera hành trình gắn trên kính lái" loading="lazy">
+            <h3>Phụ kiện</h3><p>Camera hành trình, cảm biến lốp</p>
+            <span class="cat-go">Khám phá <span data-icon="arrow"></span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. CHIẾN DỊCH -->
+    <section class="sec" aria-label="Chương trình ưu đãi">
+      <div class="wrap camps">
+        <article class="camp camp-tire">
+          <div class="camp-copy">
+            <p class="camp-tag">Ưu đãi lốp ô tô</p>
+            <h3>Thay 4 lốp.<br>Cân mâm<br>miễn phí.</h3>
+            <p class="camp-sub">Tặng gói cân mâm Hunter 3D cho lốp Michelin & Bridgestone</p>
+            <p class="camp-desc">Chỉnh độ chụm, góc lái, giảm nhao lái và rung vô lăng.</p>
+            <span class="camp-value">Trị giá đến <b>400.000 đ</b></span>
+            <div class="camp-actions">
+              <a class="v-btn v-btn-dark" href="pages/tire-search.html">Tra cỡ lốp cho xe <span data-icon="arrow"></span></a>
+              <a class="camp-link" href="pages/products.html?category=lop-xe">Xem tất cả lốp</a>
+            </div>
+          </div>
+          <div class="camp-tire-art" aria-hidden="true">
+            <img src="assets/img/products/sp-10.webp" alt="" loading="lazy">
+            <img src="assets/img/products/sp-04.webp" alt="" loading="lazy">
+          </div>
+        </article>
+
+        <article class="camp camp-oil">
+          <div class="camp-copy">
+            <p class="camp-tag" data-promo="on">Đặt lịch online</p>
+            <p class="camp-tag" data-promo="off" hidden>Giá công niêm yết</p>
+            <p class="camp-big" data-price="labor-big:dv-01">0<small>đ</small></p>
+            <h3>công thay dầu động cơ, kèm kiểm tra 12 hạng mục</h3>
+            <a class="v-btn v-btn-gold" href="pages/service-booking.html">Đặt lịch thay dầu <span data-icon="arrow"></span></a>
+          </div>
+          <div class="camp-oil-art" aria-hidden="true">
+            <img src="assets/img/products/sp-07.webp" alt="" loading="lazy">
+            <img src="assets/img/products/sp-01.webp" alt="" loading="lazy">
+          </div>
+        </article>
+
+        <article class="camp camp-care">
+          <img src="assets/img/campaign/detailing.webp" alt="Kỹ thuật viên đánh bóng sơn xe bằng máy" loading="lazy">
+          <div class="camp-copy">
+            <p class="camp-tag">Chăm sóc nội thất & detailing</p>
+            <h3>Sạch sâu cabin,<br>khử mùi ozone</h3>
+            <p class="camp-price"><strong data-price="net:dv-04">500.000 đ</strong><del data-price="list:dv-04">650.000 đ</del></p>
+            <a class="v-btn v-btn-white v-btn-sm" href="pages/service-booking.html?service=dv-04">Đặt lịch <span data-icon="arrow"></span></a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 6. SẢN PHẨM THEO XE -->
+    <section class="sec sec-mist" aria-labelledby="prodTitle">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <p class="eyebrow">Kiểm tra tương thích theo xe</p>
+            <h2 id="prodTitle">Sản phẩm cho xe của bạn</h2>
+          </div>
+          <a class="more" href="pages/products.html">Xem tất cả sản phẩm <span data-icon="arrow"></span></a>
+        </div>
+        <div class="fit-bar">
+          <div class="tabs" id="productTabs" role="group" aria-label="Lọc theo nhóm sản phẩm"></div>
+          <div class="fit-car">
+            <span>Đang xem theo: <strong id="activeBannerCarName"></strong></span>
+            <button type="button" onclick="UI.openVehicleModal()">Đổi xe</button>
+          </div>
+        </div>
+        <div class="pgrid" id="homepageProductsGrid"></div>
+      </div>
+    </section>
+
+    <!-- 7. DỊCH VỤ -->
+    <section class="sec" aria-labelledby="svcTitle">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <p class="eyebrow">Dịch vụ tại garage</p>
+            <h2 id="svcTitle">Phụ tùng đúng, tay nghề cũng phải đúng</h2>
+            <p class="sec-sub">Quy trình rõ từng bước, báo giá trước khi làm, bảo hành sau khi bàn giao.</p>
+          </div>
+          <a class="more" href="pages/services.html">Xem tất cả dịch vụ <span data-icon="arrow"></span></a>
+        </div>
+        <div class="svc">
+          <article class="svc-feature">
+            <img src="assets/img/services/oil-change.webp" alt="Kỹ thuật viên châm dầu nhớt mới vào động cơ" loading="lazy">
+            <span class="svc-flag">Được đặt nhiều nhất</span>
+            <div class="svc-feature-body">
+              <h3><a href="pages/service-detail.html?id=dv-01">Thay dầu động cơ nhanh</a></h3>
+              <p>Dầu chính hãng nguyên can, châm đúng định mức theo động cơ, kiểm tra rò rỉ và dán tem nhắc lịch.</p>
+              <div class="svc-stats">
+                <div><b>30 phút</b><span>Thời gian dự kiến</span></div>
+                <div><b>6 bước</b><span>Quy trình tại xưởng</span></div>
+                <div><b>3 loại</b><span>Dầu để lựa chọn</span></div>
+              </div>
+              <div class="svc-actions">
+                <a class="v-btn v-btn-gold" href="pages/service-booking.html"><span data-icon="calendar"></span> Đặt lịch thay dầu</a>
+                <a class="v-btn v-btn-ghost" href="pages/service-detail.html?id=dv-01">Xem quy trình</a>
+              </div>
+            </div>
+          </article>
+          <div class="svc-list" id="serviceList"></div>
+        </div>
+        <div class="svc-cta">
+          <div>
+            <h3>Chưa chắc xe cần làm gì?</h3>
+            <p>Đặt lịch kiểm tra, kỹ thuật viên tư vấn và báo giá trước khi thực hiện.</p>
+          </div>
+          <div class="svc-cta-actions">
+            <a class="v-btn v-btn-gold" href="pages/service-booking.html?service=dv-02">Đặt lịch dịch vụ <span data-icon="arrow"></span></a>
+            <a class="v-btn v-btn-ghost" href="tel:02473055555"><span data-icon="phone"></span> 024 7305 5555</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. TÍNH PHÍ THAY DẦU -->
+    <section class="sec sec-mist" aria-labelledby="oilTitle">
+      <div class="wrap">
+        <div class="oil">
+          <div class="oil-intro">
+            <p class="eyebrow">Tính phí nhanh</p>
+            <h2 id="oilTitle">Chọn dầu, xem chi phí ngay</h2>
+            <p id="oilBasis"></p>
+            <ul class="oil-spec">
+              <li>Xe đang chọn <b id="oilCar"></b></li>
+              <li>Định mức dầu <b id="oilCapacity"></b></li>
+              <li>Thời gian thực hiện <b>Khoảng 30 phút</b></li>
+            </ul>
+          </div>
+          <div class="oil-choose">
+            <h3>Chọn dầu nhớt phù hợp</h3>
+            <div id="oilOptionsContainer"></div>
+          </div>
+          <div class="oil-sum">
+            <h3>Chi phí dịch vụ</h3>
+            <div class="cost-row"><span id="selectedOilLabel"></span><strong id="selectedOilCost"></strong></div>
+            <div class="cost-row"><span>Công thay dầu</span><span id="laborCostLabel"></span></div>
+            <div class="cost-row discount" id="discountRow"><span>Ưu đãi đặt lịch online</span><span id="discountCostLabel"></span></div>
+            <div class="cost-row total"><span>Tổng tạm tính</span><span id="totalCostLabel"></span></div>
+            <button type="button" class="v-btn v-btn-gold" onclick="handleQuickOilBooking()"><span data-icon="calendar"></span> Đặt lịch thay dầu</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. VIDEO -->
+    <section class="sec" aria-labelledby="vidTitle">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <p class="eyebrow">Minh bạch bằng video</p>
+            <h2 id="vidTitle">Xem xưởng làm việc thế nào</h2>
+          </div>
+          <a class="more" href="pages/videos.html">Xem tất cả video <span data-icon="arrow"></span></a>
+        </div>
+        <div class="vids" id="homepageVideosGrid"></div>
+      </div>
+    </section>
+
+    <!-- 10. HỆ THỐNG GARAGE -->
+    <section class="sec sec-flush-top" aria-labelledby="garageTitle">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <p class="eyebrow">Hệ thống xưởng dịch vụ</p>
+            <h2 id="garageTitle">Hai garage 5 Sao tại Hà Nội</h2>
+          </div>
+          <a class="more" href="pages/branches.html">Xem chi tiết chi nhánh <span data-icon="arrow"></span></a>
+        </div>
+        <div class="garage">
+          <div class="garage-photo">
+            <img src="assets/img/branches/workshop.webp" alt="Khoang xưởng sửa chữa ô tô với nhiều cầu nâng" loading="lazy">
+            <small>Ảnh minh họa</small>
+          </div>
+          <div class="garage-panel">
+            <div class="garage-tabs" id="garageTabs" role="group" aria-label="Chọn chi nhánh"></div>
+            <div class="garage-info" id="garageInfo"></div>
+            <iframe class="garage-map" id="garageMap" title="Bản đồ chi nhánh" loading="lazy"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. ĐÁNH GIÁ -->
+    <section class="sec sec-mist" aria-labelledby="reviewTitle">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <p class="eyebrow">Đánh giá từ chủ xe</p>
+            <h2 id="reviewTitle">Khách hàng nói về chúng tôi</h2>
+          </div>
+          <a class="more" href="pages/support.html#reviews">Xem thêm đánh giá <span data-icon="arrow"></span></a>
+        </div>
+        <div class="reviews">
+          <figure class="review">
+            <span class="stars" role="img" aria-label="5 trên 5 sao"></span>
+            <blockquote>“Dịch vụ rất chuyên nghiệp, thay dầu nhanh, tư vấn kỹ và minh bạch về chi phí. Mình sẽ tiếp tục sử dụng dịch vụ tại xưởng.”</blockquote>
+            <figcaption><span class="avatar" aria-hidden="true">MĐ</span><span><b>Anh Nguyễn Minh Đức</b><span>Chủ xe Kia K3 2016</span></span></figcaption>
+          </figure>
+          <figure class="review">
+            <span class="stars" role="img" aria-label="5 trên 5 sao"></span>
+            <blockquote>“Phụ tùng chính hãng, có bảo hành rõ ràng. Gara sạch sẽ, đội ngũ kỹ thuật rất tận tình và am hiểu máy móc.”</blockquote>
+            <figcaption><span class="avatar" aria-hidden="true">HL</span><span><b>Anh Trần Hoàng Long</b><span>Chủ xe Hyundai Tucson</span></span></figcaption>
+          </figure>
+          <figure class="review">
+            <span class="stars" role="img" aria-label="5 trên 5 sao"></span>
+            <blockquote>“Mình rất hài lòng với dịch vụ chăm sóc nội thất. Xe sạch sâu, thơm và như mới xuất xưởng. Rất đáng tin cậy!”</blockquote>
+            <figcaption><span class="avatar" aria-hidden="true">TH</span><span><b>Chị Lê Thu Hà</b><span>Chủ xe Mazda 3</span></span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="footer-container"></div>
+  <div id="floating-container"></div>
+
+  <script src="data/vehicles.js"></script>
+  <script src="data/products.js"></script>
+  <script src="data/services.js"></script>
+  <script src="data/branches.js"></script>
+  <script src="data/brands.js"></script>
+  <script src="data/news.js"></script>
+  <script src="data/videos.js"></script>
+  <script src="data/categories.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/garage.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/booking.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/fitment.js"></script>
+  <script src="js/pricing.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/icons.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/product-card.js"></script>
+  <script src="js/vehicle-selector.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

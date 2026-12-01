@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chi Tiết Sản Phẩm - 5 Sao Car Service</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/design-system.css">
+  <link rel="stylesheet" href="../css/icons.css">
+  <link rel="stylesheet" href="../css/header.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/footer.css">
+  <link rel="stylesheet" href="../css/products.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body class="ds-v2">
+
+  <div id="header-container"></div>
+
+  <main>
+    <div class="wrap pd-crumbs" id="crumbs"></div>
+
+    <section class="wrap sec sec-flush-top" id="notFound" hidden>
+      <div class="empty">
+        <span data-icon="search"></span>
+        <h3>Sản phẩm không tồn tại hoặc đã ngừng kinh doanh</h3>
+        <p>Kiểm tra lại đường dẫn hoặc tìm sản phẩm khác trong danh mục.</p>
+        <div class="empty-actions"><a class="v-btn v-btn-gold" href="products.html">Xem tất cả sản phẩm</a></div>
+      </div>
+    </section>
+
+    <div id="productView">
+      <section class="wrap pd">
+        <div class="pd-gallery">
+          <div class="pd-thumbs" id="thumbs"></div>
+          <div class="pd-stage" id="stage">
+            <img id="mainImage" alt="">
+            <button type="button" class="pd-zoom" aria-label="Phóng to ảnh"><span data-icon="zoom"></span><span>Phóng to</span></button>
+            <button type="button" class="pd-nav-arrow prev" data-step="-1" aria-label="Ảnh trước"><span data-icon="left"></span></button>
+            <button type="button" class="pd-nav-arrow next" data-step="1" aria-label="Ảnh sau"><span data-icon="right"></span></button>
+            <span class="pd-stage-note">Ảnh minh họa</span>
+          </div>
+        </div>
+
+        <div class="pd-buy">
+          <div class="pd-brandrow" id="brandRow"></div>
+          <h1 id="title"></h1>
+          <div class="pd-meta" id="meta"></div>
+          <div class="pd-price" id="price"></div>
+          <div id="fitCard" class="fitcard"></div>
+          <div class="pd-actions" id="actions">
+            <div class="qty">
+              <button type="button" id="qtyMinus" aria-label="Giảm số lượng"><span data-icon="minus"></span></button>
+              <input type="text" id="qtyInput" value="1" inputmode="numeric" aria-label="Số lượng">
+              <button type="button" id="qtyPlus" aria-label="Tăng số lượng"><span data-icon="plus"></span></button>
+            </div>
+            <button type="button" class="v-btn v-btn-gold" id="addButton"><span data-icon="bag"></span> Thêm vào giỏ hàng</button>
+            <button type="button" class="v-btn v-btn-dark span-2" id="buyButton">Đặt hàng COD ngay <span data-icon="arrow"></span></button>
+            <a class="v-btn v-btn-line span-2" id="installLink" href="service-booking.html"><span data-icon="calendar"></span> Đặt lịch lắp đặt tại garage</a>
+          </div>
+          <div class="pd-links">
+            <button type="button" class="pd-link" id="wishButton" data-act="wish"><span data-icon="heart"></span><span data-on="Đã lưu yêu thích" data-off="Lưu yêu thích">Lưu yêu thích</span></button>
+            <button type="button" class="pd-link" id="compareButton" data-act="compare"><span data-icon="compare"></span><span data-on="Đang so sánh" data-off="So sánh">So sánh</span></button>
+            <a class="pd-link" href="tel:02473055555"><span data-icon="phone"></span>Tư vấn: 024 7305 5555</a>
+          </div>
+          <ul class="pd-perks" id="perks"></ul>
+        </div>
+      </section>
+
+      <nav class="pd-nav" aria-label="Nội dung sản phẩm">
+        <div class="wrap">
+          <a href="#thong-so">Thông số kỹ thuật</a>
+          <a href="#fitment">Tương thích xe</a>
+          <a href="#mo-ta">Mô tả</a>
+          <a href="#huong-dan">Video hướng dẫn</a>
+          <a href="#reviews">Đánh giá</a>
+          <a href="#lien-quan">Sản phẩm liên quan</a>
+        </div>
+      </nav>
+
+      <section class="pd-sec" id="thong-so">
+        <div class="wrap pd-sec-grid">
+          <div><h2>Thông số kỹ thuật</h2><p class="pd-sec-intro">Đối chiếu thông số trên sản phẩm bạn đang dùng trước khi đặt hàng.</p></div>
+          <table class="spec-table"><tbody id="specs"></tbody></table>
+        </div>
+      </section>
+
+      <section class="pd-sec alt" id="fitment">
+        <div class="wrap pd-sec-grid">
+          <div>
+            <h2>Tương thích xe</h2>
+            <p class="pd-sec-intro">Chỉ báo “Phù hợp” khi mọi thông tin yêu cầu đều khớp với xe bạn chọn.</p>
+            <p style="margin-top: 18px;"><button type="button" class="v-btn v-btn-dark v-btn-sm" onclick="UI.openVehicleModal()">Đổi xe để kiểm tra</button></p>
+          </div>
+          <div id="fitDetail" style="min-width: 0;"></div>
+        </div>
+      </section>
+
+      <section class="pd-sec" id="mo-ta">
+        <div class="wrap pd-sec-grid">
+          <div><h2>Mô tả sản phẩm</h2></div>
+          <div>
+            <p class="pd-desc" id="description"></p>
+            <div class="pd-desc-points" id="descPoints"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="pd-sec alt" id="huong-dan">
+        <div class="wrap guide">
+          <div>
+            <h2>Video hướng dẫn</h2>
+            <div class="video-box" id="video"></div>
+          </div>
+          <article class="install" id="install"></article>
+        </div>
+      </section>
+
+      <section class="pd-sec" id="reviews">
+        <div class="wrap pd-sec-grid">
+          <div><h2>Đánh giá</h2><p class="pd-sec-intro">Điểm trung bình theo dữ liệu hiện có của sản phẩm.</p></div>
+          <div class="rv">
+            <div class="rv-score" id="reviewScore"></div>
+            <div>
+              <div class="rv-list" id="reviewList"></div>
+              <form class="rv-form" id="reviewForm">
+                <div class="field"><label for="rvRating">Điểm của bạn</label>
+                  <select id="rvRating" name="rating"><option value="5">5 sao - Rất hài lòng</option><option value="4">4 sao - Hài lòng</option><option value="3">3 sao - Bình thường</option><option value="2">2 sao - Chưa hài lòng</option><option value="1">1 sao - Kém</option></select>
+                </div>
+                <div class="field"><label for="rvText">Nội dung</label><textarea id="rvText" name="text" rows="3" maxlength="600" placeholder="Chia sẻ trải nghiệm lắp đặt và sử dụng"></textarea></div>
+                <button type="submit" class="v-btn v-btn-dark v-btn-sm">Gửi đánh giá</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec sec-mist" id="lien-quan">
+        <div class="wrap">
+          <div class="sec-head">
+            <div><p class="eyebrow">Có thể bạn cần</p><h2>Sản phẩm liên quan</h2></div>
+            <a class="more" id="relatedLink" href="products.html">Xem cùng danh mục <span data-icon="arrow"></span></a>
+          </div>
+          <div class="pgrid" id="related"></div>
+        </div>
+      </section>
+
+      <div class="buybar" id="buybar">
+        <div class="wrap">
+          <img id="buybarImage" alt="">
+          <div class="buybar-info"><b id="buybarName"></b><span id="buybarFit"></span></div>
+          <strong id="buybarPrice"></strong>
+          <button type="button" class="v-btn v-btn-gold" id="buybarAdd"><span data-icon="bag"></span> Thêm vào giỏ</button>
+        </div>
+      </div>
+
+      <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Xem ảnh phóng to">
+        <div class="lightbox-top"><span id="lightboxCount"></span><button type="button" data-close aria-label="Đóng"><span data-icon="close"></span></button></div>
+        <div class="lightbox-stage"><img id="lightboxImage" alt=""></div>
+        <div class="lightbox-bottom">
+          <button type="button" data-step="-1" aria-label="Ảnh trước"><span data-icon="left"></span></button>
+          <button type="button" data-step="1" aria-label="Ảnh sau"><span data-icon="right"></span></button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="footer-container"></div>
+  <div id="floating-container"></div>
+
+  <script src="../data/vehicles.js"></script>
+  <script src="../data/products.js"></script>
+  <script src="../data/services.js"></script>
+  <script src="../data/branches.js"></script>
+  <script src="../data/brands.js"></script>
+  <script src="../data/news.js"></script>
+  <script src="../data/videos.js"></script>
+  <script src="../data/categories.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../js/garage.js"></script>
+  <script src="../js/cart.js"></script>
+  <script src="../js/booking.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/store.js"></script>
+  <script src="../js/fitment.js"></script>
+  <script src="../js/pricing.js"></script>
+  <script src="../js/search.js"></script>
+  <script src="../js/icons.js"></script>
+  <script src="../js/components.js"></script>
+  <script src="../js/layout.js"></script>
+  <script src="../js/product-card.js"></script>
+  <script src="../js/vehicle-selector.js"></script>
+  <script src="../js/product-detail.js"></script>
+</body>
+</html>

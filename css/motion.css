@@ -1,0 +1,367 @@
+@charset "UTF-8";
+/* ==========================================================================
+   5 SAO CAR SERVICE — motion.css
+   Hệ thống chuyển động dùng chung. Đi cùng js/motion.js, nạp SAU CÙNG.
+
+   Quy tắc:
+   - Mọi hiệu ứng nằm dưới .motion (motion.js thêm vào <html>). Không có JS,
+     hoặc người dùng bật “giảm chuyển động”, thì giao diện giữ nguyên.
+   - Ưu tiên transform (translate / scale / rotate) và opacity.
+   - Trạng thái cuối của mọi hiệu ứng là đúng giao diện đã duyệt.
+   ========================================================================== */
+
+/* ---------- 1. THÔNG SỐ ---------- */
+.motion {
+  --m-k: 1;                                   /* hệ số tốc độ (trang demo dùng để quay chậm) */
+  --m-ease: cubic-bezier(.22, 1, .36, 1);
+  --m-fast: calc(220ms * var(--m-k));
+  --m-mid: calc(400ms * var(--m-k));
+  --m-dur: calc(680ms * var(--m-k));
+  --m-dist: 28px;
+}
+
+/* ---------- 2. KEYFRAMES ---------- */
+@keyframes m-up    { from { opacity: 0; translate: 0 var(--m-dist, 28px); } }
+@keyframes m-fade  { from { opacity: 0; } }
+@keyframes m-left  { from { opacity: 0; translate: calc(var(--m-dist, 28px) * -1.4) 0; } }
+@keyframes m-right { from { opacity: 0; translate: calc(var(--m-dist, 28px) * 1.4) 0; } }
+@keyframes m-scale { from { opacity: 0; scale: .92; } }
+@keyframes m-clip  { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes m-zoom  { from { scale: 1.12; } }
+@keyframes m-hero-zoom { from { scale: 1.09; } }
+@keyframes m-page  { from { opacity: .35; } }
+@keyframes m-drop  { from { opacity: 0; translate: 0 -8px; } }
+@keyframes m-imgin { from { opacity: 0; scale: 1.035; } }
+@keyframes m-ghost { to { opacity: 0; } }
+@keyframes m-pop   { 35% { scale: 1.26; } 65% { scale: .93; } }
+@keyframes m-unpop { 40% { scale: .82; } }
+@keyframes m-burst { from { opacity: .85; scale: .8; } to { opacity: 0; scale: 1.75; } }
+@keyframes m-bump  { 30% { scale: 1.45; } 55% { scale: .9; } 75% { scale: 1.08; } }
+@keyframes m-swing { 20% { rotate: -14deg; } 45% { rotate: 11deg; } 65% { rotate: -6deg; } 82% { rotate: 3deg; } }
+@keyframes m-beat  { 25% { scale: 1.22; } 45% { scale: 1; } 65% { scale: 1.13; } }
+@keyframes m-drive { 35% { translate: 4px 0; } 70% { translate: -2px 0; } }
+@keyframes m-hop   { 40% { translate: 0 -3px; } 75% { translate: 0 1px; } }
+@keyframes m-ring  { 15% { rotate: 18deg; } 30% { rotate: -16deg; } 45% { rotate: 12deg; } 60% { rotate: -8deg; } 75% { rotate: 4deg; } }
+@keyframes m-select { 45% { scale: 1.016; } }
+@keyframes m-spin  { to { rotate: 360deg; } }
+@keyframes m-done  { 0% { clip-path: inset(0 100% 0 0); } 18% { clip-path: inset(0 0 0 0); opacity: 1; } 82% { clip-path: inset(0 0 0 0); opacity: 1; } 100% { clip-path: inset(0 0 0 0); opacity: 0; } }
+@keyframes m-toast { from { opacity: 0; translate: 48px 0; scale: .96; } }
+@keyframes m-timer { to { transform: scaleX(0); } }
+@keyframes m-pop-in { 0% { opacity: 0; scale: .4; } 60% { opacity: 1; scale: 1.1; } }
+@keyframes m-ripple { from { opacity: .7; scale: 1; } to { opacity: 0; scale: 1.7; } }
+@keyframes m-draw  { from { stroke-dashoffset: 24; } }
+@keyframes m-grow  { from { transform: scaleX(0); } }
+@keyframes m-progress { 0% { transform: scaleX(.04); } 40% { transform: scaleX(.6); } 100% { transform: scaleX(.92); } }
+
+/* ---------- 3. SCROLL REVEAL (motion.js gắn lớp khi phần tử vào khung nhìn) ---------- */
+.motion .m-wait { opacity: 0 !important; }
+.motion .m-in { animation: m-up var(--m-dur) var(--m-ease) var(--m-delay, 0ms) backwards !important; }
+.motion .m-in[data-m="fade"]  { animation-name: m-fade !important; }
+.motion .m-in[data-m="left"]  { animation-name: m-left !important; }
+.motion .m-in[data-m="right"] { animation-name: m-right !important; }
+.motion .m-in[data-m="scale"] { animation-name: m-scale !important; }
+.motion .m-in[data-m="clip"]  { animation-name: m-clip !important; animation-duration: calc(850ms * var(--m-k)) !important; }
+.motion .m-in.m-quick { animation-duration: calc(440ms * var(--m-k)) !important; }
+.motion .m-zoom { animation: m-zoom calc(1300ms * var(--m-k)) var(--m-ease) var(--m-delay, 0ms) backwards; }
+.motion .m-badge { animation: m-left var(--m-mid) var(--m-ease) var(--m-delay, 0ms) backwards; }
+
+/* ---------- 4. CHUYỂN TRANG ---------- */
+.motion body > main,
+.motion body > .container,
+.motion body > .dept-hero { animation: m-page var(--m-mid) ease backwards; }
+.motion .m-progress { position: fixed; z-index: 3000; top: 0; left: 0; right: 0; height: 3px; background: #f5d400; transform-origin: left; animation: m-progress 2.4s var(--m-ease) forwards; pointer-events: none; }
+
+/* ---------- 5. HEADER & ĐIỀU HƯỚNG ---------- */
+.motion .ds-v2 #header-container { transition: box-shadow var(--m-mid) ease; }
+.motion .ds-v2 .tb a { transition: color var(--m-fast); }
+
+/* Thu gọn khi cuộn: chỉ dịch chuyển bằng transform, chiều cao bố cục không đổi */
+@media (min-width: 1100px) {
+  .motion .ds-v2 #header-container { background: transparent; pointer-events: none; }
+  .motion .ds-v2 #header-container > * { pointer-events: auto; }
+  .motion .ds-v2 .hd { background: #fff; }
+  .motion .ds-v2 .hd-search { z-index: 5; }
+  .motion .ds-v2 .hd .wrap > * { transition: translate var(--m-mid) var(--m-ease); }
+  .motion .ds-v2 .hd-logo img { transition: scale var(--m-mid) var(--m-ease); }
+  .motion .ds-v2 .nv { transition: translate var(--m-mid) var(--m-ease), box-shadow var(--m-mid) ease; }
+  .motion .ds-v2.m-scrolled .hd .wrap > * { translate: 0 -10px; }
+  .motion .ds-v2.m-scrolled .hd-logo img { scale: .82; }
+  .motion .ds-v2.m-scrolled .nv { translate: 0 -20px; box-shadow: 0 14px 26px -20px rgba(9, 11, 15, .5); }
+  /* Các thanh dính bên dưới bám theo header đã thu gọn */
+  .motion .ds-v2 .pd-nav, .motion .ds-v2 .azbar { transition: top var(--m-mid) var(--m-ease); }
+  .motion .ds-v2.m-scrolled .pd-nav, .motion .ds-v2.m-scrolled .azbar { top: 120px; }
+  .motion .ds-v2 .pd-gallery { transition: top var(--m-mid) var(--m-ease); }
+  .motion .ds-v2.m-scrolled .pd-gallery { top: 136px; }
+}
+@media (max-width: 1099px) {
+  .motion .ds-v2.m-scrolled #header-container { box-shadow: 0 12px 24px -18px rgba(9, 11, 15, .55); }
+}
+
+/* Gạch chân menu chính chạy từ trái sang */
+.motion .ds-v2 .nv-link { position: relative; border-bottom-color: transparent !important; }
+.motion .ds-v2 .nv-link::after { content: ""; position: absolute; left: 0; right: 0; bottom: -3px; height: 3px; background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform var(--m-mid) var(--m-ease); }
+.motion .ds-v2 .nv-item:hover > .nv-link::after,
+.motion .ds-v2 .nv-item:focus-within > .nv-link::after,
+.motion .ds-v2 .nv-item.active > .nv-link::after { transform: scaleX(1); }
+
+/* Mega menu: mờ + trượt, các cột xuất hiện lần lượt, ảnh thu nhẹ về đúng khung */
+.motion .ds-v2 .mega { transform: translateY(14px); transition: opacity var(--m-fast), transform var(--m-mid) var(--m-ease), visibility 0s var(--m-fast); }
+.motion .ds-v2 .nv-item:hover > .mega,
+.motion .ds-v2 .nv-item:focus-within > .mega { transform: none; transition-delay: .06s, .06s, .06s; }
+.motion .ds-v2 .mega > *, .motion .ds-v2 .mega-thumb { opacity: 0; translate: 0 12px; transition: opacity var(--m-mid) ease, translate var(--m-mid) var(--m-ease), background-color var(--m-fast); }
+.motion .ds-v2 .nv-item:hover > .mega > *, .motion .ds-v2 .nv-item:focus-within > .mega > *,
+.motion .ds-v2 .nv-item:hover .mega-thumb, .motion .ds-v2 .nv-item:focus-within .mega-thumb { opacity: 1; translate: none; }
+.motion .ds-v2 .nv-item:hover > .mega > :nth-child(1), .motion .ds-v2 .nv-item:focus-within > .mega > :nth-child(1) { transition-delay: calc(90ms * var(--m-k)); }
+.motion .ds-v2 .nv-item:hover > .mega > :nth-child(2), .motion .ds-v2 .nv-item:focus-within > .mega > :nth-child(2) { transition-delay: calc(140ms * var(--m-k)); }
+.motion .ds-v2 .nv-item:hover > .mega > :nth-child(3), .motion .ds-v2 .nv-item:focus-within > .mega > :nth-child(3) { transition-delay: calc(190ms * var(--m-k)); }
+.motion .ds-v2 .nv-item:hover > .mega > :nth-child(4), .motion .ds-v2 .nv-item:focus-within > .mega > :nth-child(4) { transition-delay: calc(240ms * var(--m-k)); }
+.motion .ds-v2 .nv-item:hover > .mega > :nth-child(5), .motion .ds-v2 .nv-item:focus-within > .mega > :nth-child(5) { transition-delay: calc(290ms * var(--m-k)); }
+.motion .ds-v2 .nv-item:hover .mega-thumb:nth-child(2) { transition-delay: calc(130ms * var(--m-k)), calc(130ms * var(--m-k)), 0s; }
+.motion .ds-v2 .nv-item:hover .mega-thumb:nth-child(3) { transition-delay: calc(170ms * var(--m-k)), calc(170ms * var(--m-k)), 0s; }
+.motion .ds-v2 .nv-item:hover .mega-thumb:nth-child(4) { transition-delay: calc(210ms * var(--m-k)), calc(210ms * var(--m-k)), 0s; }
+.motion .ds-v2 .nv-item:hover .mega-thumb:nth-child(5) { transition-delay: calc(250ms * var(--m-k)), calc(250ms * var(--m-k)), 0s; }
+.motion .ds-v2 .nv-item:hover .mega-thumb:nth-child(6) { transition-delay: calc(290ms * var(--m-k)), calc(290ms * var(--m-k)), 0s; }
+.motion .ds-v2 .mega-feature img { scale: 1.1; transition: scale calc(900ms * var(--m-k)) var(--m-ease), transform .5s var(--m-ease); }
+.motion .ds-v2 .nv-item:hover .mega-feature img, .motion .ds-v2 .nv-item:focus-within .mega-feature img { scale: 1; }
+.motion .ds-v2 .mega li a { transition: color var(--m-fast), translate var(--m-fast) var(--m-ease); }
+.motion .ds-v2 .mega li a:hover { translate: 4px 0; }
+
+/* Tìm kiếm */
+.motion .ds-v2 .hd-search form { transition: background-color var(--m-fast), border-color var(--m-fast), box-shadow var(--m-mid) var(--m-ease); }
+.motion .ds-v2 .hd-search form:focus-within { box-shadow: 0 0 0 4px rgba(245, 212, 0, .38); }
+.motion .ds-v2 .hd-search form > .ic { transition: scale var(--m-mid) var(--m-ease), rotate var(--m-mid) var(--m-ease), color var(--m-fast); }
+.motion .ds-v2 .hd-search form:focus-within > .ic { scale: 1.16; rotate: -12deg; color: var(--ink); }
+.motion .ds-v2 .search-results-dropdown.active { animation: m-drop var(--m-mid) var(--m-ease) backwards; }
+
+/* Icon trên header: mỗi loại một động tác riêng */
+.motion .ds-v2 .hd-icon-wrap > .ic { transform-origin: 50% 18%; }
+@media (hover: hover) {
+  .motion .ds-v2 .hd-act[aria-label="Giỏ hàng"]:hover .hd-icon-wrap > .ic { animation: m-swing calc(700ms * var(--m-k)) ease; }
+  .motion .ds-v2 .hd-act[aria-label="Chọn xe"]:hover .hd-icon-wrap > .ic { animation: m-drive calc(600ms * var(--m-k)) ease; }
+  .motion .ds-v2 .hd-act-user:hover .hd-icon-wrap > .ic { animation: m-hop calc(500ms * var(--m-k)) ease; }
+  .motion .ds-v2 .hd-act-wish:hover .hd-icon-wrap > .ic { transform-origin: center; animation: m-beat calc(700ms * var(--m-k)) ease; }
+  .motion .ds-v2 .floating-btn.hotline:hover .ic { animation: m-ring calc(800ms * var(--m-k)) ease; }
+}
+.motion .ds-v2 .hd-burger .ic, .motion .ds-v2 .mnav-close .ic { transition: scale var(--m-fast), rotate var(--m-mid) var(--m-ease); }
+.motion .ds-v2 .hd-burger:active .ic { scale: .82; }
+.motion .ds-v2 .mnav-close:hover .ic { rotate: 90deg; }
+.motion .ds-v2 .hd-badge.m-bump { animation: m-bump calc(650ms * var(--m-k)) var(--m-ease); }
+.motion .ds-v2 .hd-icon-wrap.m-swing > .ic { animation: m-swing calc(700ms * var(--m-k)) ease; }
+
+/* Menu di động: trượt ra, các mục xuất hiện lần lượt */
+.motion .ds-v2 .mnav { transition: transform var(--m-mid) var(--m-ease), visibility 0s var(--m-mid); }
+.motion .ds-v2.menu-open .mnav { transition-delay: 0s; }
+.motion .ds-v2.menu-open .mnav-body > * { animation: m-left var(--m-mid) var(--m-ease) backwards; }
+.motion .ds-v2.menu-open .mnav-body > :nth-child(1)  { animation-delay: calc(90ms * var(--m-k)); }
+.motion .ds-v2.menu-open .mnav-body > :nth-child(2)  { animation-delay: calc(130ms * var(--m-k)); }
+.motion .ds-v2.menu-open .mnav-body > :nth-child(3)  { animation-delay: calc(170ms * var(--m-k)); }
+.motion .ds-v2.menu-open .mnav-body > :nth-child(4)  { animation-delay: calc(210ms * var(--m-k)); }
+.motion .ds-v2.menu-open .mnav-body > :nth-child(5)  { animation-delay: calc(250ms * var(--m-k)); }
+.motion .ds-v2.menu-open .mnav-body > :nth-child(6)  { animation-delay: calc(290ms * var(--m-k)); }
+.motion .ds-v2.menu-open .mnav-body > :nth-child(7)  { animation-delay: calc(330ms * var(--m-k)); }
+.motion .ds-v2.menu-open .mnav-body > :nth-child(8)  { animation-delay: calc(370ms * var(--m-k)); }
+.motion .ds-v2.menu-open .mnav-body > :nth-child(n+9) { animation-delay: calc(410ms * var(--m-k)); }
+.motion .ds-v2.menu-open .mnav-foot { animation: m-up var(--m-mid) var(--m-ease) calc(300ms * var(--m-k)) backwards; }
+
+/* ---------- 6. HERO (chạy bằng CSS ngay từ khung hình đầu, không chờ JS) ---------- */
+.motion .ds-v2 .hero-media, .motion .ds-v2 .page-hero-media { overflow: hidden; }
+.motion .ds-v2 .hero-media img { animation: m-hero-zoom calc(7s * var(--m-k)) var(--m-ease) backwards; }
+.motion .ds-v2 .hero-kicker       { animation: m-up var(--m-dur) var(--m-ease) calc(80ms * var(--m-k)) backwards; }
+.motion .ds-v2 .hero h1 span      { animation: m-up calc(820ms * var(--m-k)) var(--m-ease) calc(170ms * var(--m-k)) backwards; }
+.motion .ds-v2 .hero h1 span + span { animation-delay: calc(290ms * var(--m-k)); }
+.motion .ds-v2 .hero-lead         { animation: m-up var(--m-dur) var(--m-ease) calc(420ms * var(--m-k)) backwards; }
+.motion .ds-v2 .hero-cta          { animation: m-up var(--m-dur) var(--m-ease) calc(520ms * var(--m-k)) backwards; }
+.motion .ds-v2 .hero-proof li     { animation: m-up var(--m-dur) var(--m-ease) calc(640ms * var(--m-k)) backwards; }
+.motion .ds-v2 .hero-proof li:nth-child(2) { animation-delay: calc(740ms * var(--m-k)); }
+.motion .ds-v2 .hero-proof li:nth-child(3) { animation-delay: calc(840ms * var(--m-k)); }
+.motion .ds-v2 .hero-chip         { animation: m-right var(--m-dur) var(--m-ease) calc(980ms * var(--m-k)) backwards; }
+.motion .ds-v2 .finder-box        { animation: m-up var(--m-dur) var(--m-ease) calc(560ms * var(--m-k)) backwards; }
+.motion .ds-v2 .page-hero-media img { animation: m-hero-zoom calc(2.4s * var(--m-k)) var(--m-ease) backwards; }
+.motion .ds-v2 .page-hero-inner > *, .motion .ds-v2 .search-hero .wrap > * { animation: m-up var(--m-dur) var(--m-ease) backwards; }
+.motion .ds-v2 .page-hero-inner > :nth-child(2), .motion .ds-v2 .search-hero .wrap > :nth-child(2) { animation-delay: calc(90ms * var(--m-k)); }
+.motion .ds-v2 .page-hero-inner > :nth-child(3), .motion .ds-v2 .search-hero .wrap > :nth-child(3) { animation-delay: calc(180ms * var(--m-k)); }
+.motion .ds-v2 .page-hero-inner > :nth-child(4), .motion .ds-v2 .search-hero .wrap > :nth-child(4) { animation-delay: calc(260ms * var(--m-k)); }
+.motion .ds-v2 .page-hero-art img { animation: m-up calc(900ms * var(--m-k)) var(--m-ease) calc(160ms * var(--m-k)) backwards; }
+.motion .ds-v2 .page-hero-art img + img { animation-delay: calc(300ms * var(--m-k)); }
+
+/* Quay lại bằng nút Back: giữ nguyên vị trí cuộn, không diễn lại phần mở đầu */
+.motion.m-return body > main, .motion.m-return body > .container, .motion.m-return body > .dept-hero,
+.motion.m-return .ds-v2 .hero *, .motion.m-return .ds-v2 .finder-box,
+.motion.m-return .ds-v2 .page-hero * { animation: none; }
+
+/* ---------- 7. NÚT BẤM ---------- */
+.motion .ds-v2 .v-btn { transition: background-color var(--m-fast), color var(--m-fast), border-color var(--m-fast), translate var(--m-fast) var(--m-ease), scale .12s, box-shadow var(--m-mid) var(--m-ease), opacity var(--m-fast); }
+@media (hover: hover) {
+  .motion .ds-v2 .v-btn:hover:not(:disabled), .motion .ds-v2 .btn:hover:not(:disabled) { translate: 0 -2px; box-shadow: 0 14px 24px -14px rgba(9, 11, 15, .55); }
+}
+.motion .ds-v2 .v-btn:active:not(:disabled), .motion .ds-v2 .btn:active:not(:disabled),
+.motion .ds-v2 .tab:active, .motion .ds-v2 .pager button:active:not(:disabled), .motion .ds-v2 .qty button:active { translate: 0 0; scale: .96; }
+.motion .ds-v2 .v-btn:disabled, .motion .ds-v2 .btn:disabled { opacity: .45; cursor: not-allowed; }
+.motion .ds-v2 .tab, .motion .ds-v2 .pager button, .motion .ds-v2 .fchip, .motion .ds-v2 .viewmode button, .motion .ds-v2 .qty button, .motion .ds-v2 .garage-tab, .motion .ds-v2 .suggest a { transition: background-color var(--m-fast), color var(--m-fast), border-color var(--m-fast), scale .12s, translate var(--m-fast) var(--m-ease); }
+.motion .ds-v2 .stab, .motion .ds-v2 .pd-nav a { transition: color var(--m-fast), border-color var(--m-mid) var(--m-ease); }
+.motion .ds-v2 .more { transition: border-color var(--m-fast); }
+.motion .ds-v2 .pager button:hover:not(:disabled), .motion .ds-v2 .suggest a:hover { translate: 0 -2px; }
+.motion .ds-v2 .pager .ic, .motion .ds-v2 .link-btn, .motion .ds-v2 .viewmode .ic { transition: translate var(--m-fast) var(--m-ease), scale var(--m-fast); }
+.motion .ds-v2 .pager button:first-child:hover:not(:disabled) .ic { translate: -3px 0; }
+.motion .ds-v2 .pager button:last-child:hover:not(:disabled) .ic { translate: 3px 0; }
+.motion .ds-v2 .viewmode button:hover .ic { scale: 1.15; }
+
+/* Trạng thái đang xử lý và đã xong (gọi Motion.loading / Motion.done) */
+.motion .ds-v2 .m-loading { position: relative; color: transparent !important; pointer-events: none; }
+.motion .ds-v2 .m-loading > * { opacity: 0; }
+.motion .ds-v2 .m-loading::after { content: ""; position: absolute; left: calc(50% - 10px); top: calc(50% - 10px); width: 20px; height: 20px; border-radius: 50%; border: 2.5px solid #101216; border-top-color: transparent; animation: m-spin .7s linear infinite; }
+.motion .ds-v2 .v-btn-dark.m-loading::after, .motion .ds-v2 .v-btn-ghost.m-loading::after { border-color: #fff; border-top-color: transparent; }
+.motion .ds-v2 .m-done { position: relative; }
+.motion .ds-v2 .m-done-layer { position: absolute; inset: -1px; display: flex; align-items: center; justify-content: center; gap: 8px; border-radius: inherit; background: var(--gold); color: var(--ink); font-weight: 700; white-space: nowrap; pointer-events: none; animation: m-done calc(1600ms * var(--m-k)) var(--m-ease) both; }
+.motion .ds-v2 .v-btn-gold > .m-done-layer { background: var(--ink); color: var(--gold); }
+
+/* ---------- 8. THẺ SẢN PHẨM, DANH MỤC, BỘ LỌC ---------- */
+.motion .ds-v2 .pcard { transition: box-shadow var(--m-mid) ease, border-color var(--m-mid), translate var(--m-mid) var(--m-ease); }
+.motion .ds-v2 .subtile { transition: border-color var(--m-fast), box-shadow var(--m-mid), translate var(--m-mid) var(--m-ease); }
+.motion .ds-v2 .hit, .motion .ds-v2 .review { transition: box-shadow var(--m-mid), translate var(--m-mid) var(--m-ease); }
+@media (hover: hover) {
+  .motion .ds-v2 .pcard:hover { translate: 0 -5px; }
+  .motion .ds-v2 .subtile:hover, .motion .ds-v2 .hit:hover { translate: 0 -3px; }
+}
+.motion .ds-v2 .pcard-tool { position: relative; transition: background-color var(--m-fast), color var(--m-fast), translate var(--m-fast) var(--m-ease); }
+.motion .ds-v2 .pcard-tool .ic { transition: rotate var(--m-mid) var(--m-ease), fill var(--m-fast); }
+@media (hover: hover) {
+  .motion .ds-v2 .pcard-tool:hover { translate: -2px 0; }
+  .motion .ds-v2 .pcard-tool.wish:hover .ic, .motion .ds-v2 .pd-link[data-act="wish"]:hover .ic { animation: m-beat calc(700ms * var(--m-k)) ease; }
+  .motion .ds-v2 .pcard-tool.cmp:hover .ic, .motion .ds-v2 .pd-link[data-act="compare"]:hover .ic { rotate: 180deg; }
+}
+.motion .ds-v2 .pcard-tool.m-pop { animation: m-pop calc(560ms * var(--m-k)) var(--m-ease); }
+.motion .ds-v2 .pcard-tool.m-unpop { animation: m-unpop var(--m-mid) ease; }
+.motion .ds-v2 .pcard-tool.m-pop::after { content: ""; position: absolute; inset: -2px; border-radius: 50%; border: 2px solid currentColor; animation: m-burst calc(560ms * var(--m-k)) ease-out forwards; pointer-events: none; }
+.motion .ds-v2 .pd-link .ic { transition: rotate var(--m-mid) var(--m-ease); }
+.motion .ds-v2 .pd-link.m-pop .ic { animation: m-pop calc(560ms * var(--m-k)) var(--m-ease); }
+
+.motion .ds-v2 .fgroup > summary .ic, .motion .ds-v2 .mnav-body summary .ic { transition: transform var(--m-mid) var(--m-ease); }
+.motion .ds-v2 .fgroup.m-closing > summary .ic, .motion .ds-v2 .mnav-body details.m-closing summary .ic { transform: none; }
+.motion .ds-v2 details.m-opening > summary + * { animation: m-drop var(--m-mid) var(--m-ease) backwards; }
+.motion .ds-v2 .fchip { animation: m-scale var(--m-mid) var(--m-ease) backwards; }
+.motion .ds-v2 .toolbar-count b { display: inline-block; animation: m-up var(--m-mid) var(--m-ease) backwards; --m-dist: 10px; }
+.motion .ds-v2 .empty:not([hidden]) { animation: m-up var(--m-mid) var(--m-ease) backwards; }
+.motion .ds-v2 .fopt { transition: color var(--m-fast), opacity var(--m-mid), translate var(--m-fast) var(--m-ease); }
+.motion .ds-v2 .fopt:hover { translate: 3px 0; }
+.motion .ds-v2 .filters { transition: transform var(--m-mid) var(--m-ease), visibility 0s var(--m-mid); }
+.motion .ds-v2.filters-open .filters { transition-delay: 0s; }
+
+/* ---------- 9. CHI TIẾT SẢN PHẨM ---------- */
+.motion .ds-v2 .pd-thumb { transition: border-color var(--m-fast), box-shadow var(--m-mid) var(--m-ease), translate var(--m-fast) var(--m-ease); }
+.motion .ds-v2 .pd-thumb img { transition: scale var(--m-mid) var(--m-ease); }
+@media (hover: hover) {
+  .motion .ds-v2 .pd-thumb:hover { translate: 0 -2px; }
+  .motion .ds-v2 .pd-thumb:hover img { scale: 1.08; }
+}
+.motion .ds-v2 .pd-stage img { transition: transform var(--m-mid) var(--m-ease); }
+.motion .ds-v2 .pd-stage.is-zoom img { transition: transform .22s ease-out; }
+.motion .ds-v2 .pd-stage img.m-imgin, .motion .ds-v2 .lightbox-stage img.m-imgin { animation: m-imgin var(--m-mid) var(--m-ease) backwards; }
+.motion .ds-v2 .pd-stage img.m-ghost { position: absolute; inset: 0; transform: none; pointer-events: none; animation: m-ghost var(--m-mid) ease forwards; }
+.motion .ds-v2 .lightbox.open { animation: m-fade var(--m-fast) ease backwards; }
+.motion .ds-v2 .lightbox.open .lightbox-stage img { transition: width var(--m-mid), height var(--m-mid); }
+.motion .ds-v2 .fitcard { animation: m-fade var(--m-mid) ease backwards; }
+.motion .ds-v2 .fitcard-icon { animation: m-pop-in calc(560ms * var(--m-k)) var(--m-ease) calc(180ms * var(--m-k)) backwards; }
+.motion .ds-v2 .buybar { transition: transform var(--m-mid) var(--m-ease), visibility 0s var(--m-mid); }
+.motion .ds-v2 .buybar.show { transition-delay: 0s; }
+.motion .ds-v2 .buybar.show .wrap > * { animation: m-up var(--m-mid) var(--m-ease) calc(80ms * var(--m-k)) backwards; --m-dist: 14px; }
+.motion .ds-v2 .buybar.show .wrap > :nth-child(2) { animation-delay: calc(130ms * var(--m-k)); }
+.motion .ds-v2 .buybar.show .wrap > :nth-child(3) { animation-delay: calc(180ms * var(--m-k)); }
+.motion .ds-v2 .buybar.show .wrap > :nth-child(4) { animation-delay: calc(230ms * var(--m-k)); }
+
+/* ---------- 10. HÌNH ẢNH & BANNER ---------- */
+.motion .ds-v2 .install > img, .motion .ds-v2 .garage-photo img { transition: transform calc(900ms * var(--m-k)) var(--m-ease); }
+.motion .ds-v2 .garage-photo { overflow: hidden; }
+.motion .ds-v2 .service-card-full-img { transition: transform calc(700ms * var(--m-k)) var(--m-ease); }
+.motion .ds-v2 .service-card-full-body { position: relative; background: #fff; }
+.motion .ds-v2 .camp-tire-art img, .motion .ds-v2 .camp-oil-art img { transition: translate calc(700ms * var(--m-k)) var(--m-ease), rotate calc(700ms * var(--m-k)) var(--m-ease); }
+@media (hover: hover) {
+  .motion .ds-v2 .install:hover > img, .motion .ds-v2 .garage-photo:hover img, .motion .ds-v2 .service-card-full:hover .service-card-full-img { transform: scale(1.045); }
+  .motion .ds-v2 .camp:hover .camp-tire-art img:last-child, .motion .ds-v2 .camp:hover .camp-oil-art img:last-child { translate: -8px -8px; rotate: -2deg; }
+}
+.motion [data-parallax] > img { scale: 1.18; }
+
+/* ---------- 11. GIỎ HÀNG MINI, HỘP THOẠI, THÔNG BÁO ---------- */
+.motion .ds-v2 .mini-cart-drawer { right: 0; translate: 105% 0; visibility: hidden; transition: translate calc(460ms * var(--m-k)) var(--m-ease), visibility 0s calc(460ms * var(--m-k)); }
+.motion .ds-v2 .mini-cart-drawer.open { translate: 0 0; visibility: visible; transition-delay: 0s; }
+.motion .ds-v2 .drawer-overlay { display: block; opacity: 0; visibility: hidden; transition: opacity var(--m-mid) ease, visibility 0s var(--m-mid); }
+.motion .ds-v2 .drawer-overlay.active { opacity: 1; visibility: visible; transition-delay: 0s; }
+.motion .ds-v2 .mini-cart-drawer.m-opening .cart-item-row { animation: m-right var(--m-mid) var(--m-ease) calc(140ms * var(--m-k)) backwards; }
+.motion .ds-v2 .mini-cart-drawer.m-opening .cart-item-row:nth-child(2) { animation-delay: calc(210ms * var(--m-k)); }
+.motion .ds-v2 .mini-cart-drawer.m-opening .cart-item-row:nth-child(3) { animation-delay: calc(280ms * var(--m-k)); }
+.motion .ds-v2 .mini-cart-drawer.m-opening .cart-item-row:nth-child(n+4) { animation-delay: calc(350ms * var(--m-k)); }
+.motion .ds-v2 .mini-cart-drawer.m-opening .drawer-footer { animation: m-up var(--m-mid) var(--m-ease) calc(220ms * var(--m-k)) backwards; }
+.motion .ds-v2 .qty-num { display: inline-block; min-width: 14px; text-align: center; }
+.motion .ds-v2 .qty-num.m-bump { animation: m-bump calc(550ms * var(--m-k)) var(--m-ease); }
+.motion .ds-v2 .cart-item-row.m-new { animation: m-right var(--m-mid) var(--m-ease) backwards; }
+.motion .ds-v2 .qty-btn { transition: background-color var(--m-fast), scale .12s; }
+.motion .ds-v2 .qty-btn:hover { background: var(--mist); }
+.motion .ds-v2 .qty-btn:active { scale: .88; }
+.motion .m-fly { position: fixed; z-index: 2150; margin: 0; padding: 0; object-fit: contain; pointer-events: none; border-radius: 12px; }
+
+.motion .ds-v2 .modal-wrapper { display: flex; opacity: 0; visibility: hidden; transition: opacity var(--m-fast) ease, visibility 0s var(--m-fast); }
+.motion .ds-v2 .modal-wrapper.active { opacity: 1; visibility: visible; transition-delay: 0s; }
+.motion .ds-v2 .modal-box { animation: none; scale: .95; translate: 0 18px; transition: scale var(--m-mid) var(--m-ease), translate var(--m-mid) var(--m-ease); }
+.motion .ds-v2 .modal-wrapper.active .modal-box { scale: 1; translate: 0 0; }
+
+/* Đặt thông báo dưới header để không che biểu tượng giỏ hàng đang cập nhật */
+.motion .ds-v2 .toast-container { top: 134px; }
+.motion .ds-v2 .toast { position: relative; overflow: hidden; animation: m-toast var(--m-mid) var(--m-ease) backwards; }
+.motion .ds-v2 .toast::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--gold); transform-origin: left; animation: m-timer 2.8s linear forwards; }
+
+/* ---------- 12. ĐẶT LỊCH, HOÀN TẤT, TÀI KHOẢN, ĐƠN HÀNG ---------- */
+.motion .ds-v2 .oil-option-card, .motion .ds-v2 .branch-radio-card, .motion .ds-v2 .time-slot-btn { transition: background-color var(--m-fast), border-color var(--m-fast), box-shadow var(--m-mid) var(--m-ease), translate var(--m-fast) var(--m-ease); }
+@media (hover: hover) {
+  .motion .ds-v2 .oil-option-card:hover, .motion .ds-v2 .branch-radio-card:hover, .motion .ds-v2 .time-slot-btn:hover, .motion .ds-v2 .oil .oil-radio-option:hover { translate: 0 -2px; }
+}
+.motion .ds-v2 .oil .oil-radio-option { transition: border-color var(--m-fast), translate var(--m-fast) var(--m-ease); }
+.motion .ds-v2 .oil-option-card.selected, .motion .ds-v2 .branch-radio-card.selected, .motion .ds-v2 .time-slot-btn.selected, .motion .ds-v2 .oil .oil-radio-option.selected { animation: m-select var(--m-mid) var(--m-ease); }
+.motion .ds-v2 .oil .oil-radio-option.selected::after { animation: m-clip var(--m-mid) var(--m-ease) backwards; }
+.motion .ds-v2 #oilSection { animation: m-up var(--m-mid) var(--m-ease) backwards; }
+.motion .m-counting { position: relative; -webkit-text-fill-color: transparent; }
+.motion .m-counting::after { content: attr(data-m-num); position: absolute; top: 0; right: 0; white-space: nowrap; -webkit-text-fill-color: currentColor; }
+.motion .m-counting.m-align-left::after { left: 0; right: auto; }
+
+.motion .ds-v2 .success-icon-wrap, .motion .ds-v2 .order-success-icon { position: relative; animation: m-pop-in calc(620ms * var(--m-k)) var(--m-ease) calc(120ms * var(--m-k)) backwards; }
+.motion .ds-v2 .success-icon-wrap::after, .motion .ds-v2 .order-success-icon::after { content: ""; position: absolute; inset: -2px; border-radius: 50%; border: 2px solid currentColor; opacity: 0; animation: m-ripple calc(900ms * var(--m-k)) ease-out calc(620ms * var(--m-k)); }
+.motion .m-check path { stroke-dasharray: 24; animation: m-draw calc(600ms * var(--m-k)) var(--m-ease) calc(420ms * var(--m-k)) backwards; }
+.motion .ds-v2 .success-card-box > :not(.success-icon-wrap), .motion .ds-v2 .order-success-card > :not(.order-success-icon) { animation: m-up var(--m-mid) var(--m-ease) calc(320ms * var(--m-k)) backwards; --m-dist: 16px; }
+
+.motion .ds-v2 .acc-nav-item { transition: background-color var(--m-fast), color var(--m-fast), border-color var(--m-fast), padding-left var(--m-mid) var(--m-ease); }
+.motion .ds-v2 .acc-nav-item.active { padding-left: 18px; }
+.motion .ds-v2 .acc-panel > div { animation: m-up var(--m-mid) var(--m-ease) backwards; --m-dist: 18px; }
+
+.motion .ds-v2 #trackingResultArea { animation: m-up var(--m-mid) var(--m-ease) backwards; }
+.motion .ds-v2 .otl-step { animation: m-up var(--m-mid) var(--m-ease) calc(250ms * var(--m-k)) backwards; --m-dist: 14px; }
+.motion .ds-v2 .otl-step:nth-child(2) { animation-delay: calc(430ms * var(--m-k)); }
+.motion .ds-v2 .otl-step:nth-child(3) { animation-delay: calc(610ms * var(--m-k)); }
+.motion .ds-v2 .otl-step:nth-child(4) { animation-delay: calc(790ms * var(--m-k)); }
+.motion .ds-v2 .otl-step + .otl-step::before { transform-origin: left top; animation: m-fade var(--m-mid) ease calc(500ms * var(--m-k)) backwards; }
+
+/* ---------- 13. THÀNH PHẦN DÙNG LẠI: carousel, các bước, nội dung chuyển tab ---------- */
+.m-carousel { position: relative; overflow: hidden; }
+.m-carousel .m-slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; }
+.m-carousel .m-slide.is-active { opacity: 1; visibility: visible; }
+.motion .m-carousel .m-slide { scale: 1.06; transition: opacity calc(700ms * var(--m-k)) ease, scale calc(1100ms * var(--m-k)) var(--m-ease), visibility 0s calc(700ms * var(--m-k)); }
+.motion .m-carousel .m-slide.is-active { scale: 1; transition-delay: 0s; }
+.m-track { height: 4px; border-radius: 4px; background: #e4e4df; overflow: hidden; }
+.m-track > i { display: block; height: 100%; background: #f5d400; transform-origin: left; transform: scaleX(var(--m-p, 0)); }
+.motion .m-track > i { transition: transform calc(560ms * var(--m-k)) var(--m-ease); }
+.motion .m-pane { animation: m-right var(--m-mid) var(--m-ease) backwards; }
+.motion .m-pane.m-back { animation-name: m-left; }
+.motion .m-swap { animation: m-up var(--m-mid) var(--m-ease) backwards; --m-dist: 14px; }
+
+/* ---------- 14. NHÃN XEM THỬ ---------- */
+.m-pill { position: fixed; z-index: 1050; left: 14px; bottom: 14px; display: flex; align-items: center; gap: 12px; padding: 9px 10px 9px 16px; border-radius: 99px; background: #101216; color: #fff; font: 600 12.5px/1.2 Inter, "Segoe UI", sans-serif; box-shadow: 0 12px 30px -12px rgba(0, 0, 0, .55); }
+.m-pill a { color: #f5d400; }
+.m-pill button { padding: 5px 12px; border: 0; border-radius: 99px; background: #f5d400; color: #101216; font: 700 12px Inter, "Segoe UI", sans-serif; cursor: pointer; }
+.has-buybar .m-pill { bottom: 96px; }
+
+/* ---------- 15. DI ĐỘNG: quãng đường ngắn, nhanh hơn, bỏ hiệu ứng nặng ---------- */
+@media (max-width: 767px) {
+  .motion { --m-dur: calc(520ms * var(--m-k)); --m-dist: 18px; }
+  .motion .ds-v2 .hero-media img { animation-duration: calc(3s * var(--m-k)); }
+  .motion .ds-v2 .hero-chip { animation: none; }
+  .motion .m-pill { bottom: 70px; left: 10px; }
+  .motion .ds-v2.has-buybar .m-pill { bottom: 84px; }
+}

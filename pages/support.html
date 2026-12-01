@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trung Tâm Hỗ Trợ & Chính Sách - 5 Sao Car Service</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/design-system.css">
+  <link rel="stylesheet" href="../css/icons.css">
+  <link rel="stylesheet" href="../css/header.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/footer.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <style>
+    .support-layout {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 36px;
+      margin-bottom: 60px;
+    }
+    .support-nav {
+      position: sticky;
+      top: 90px;
+      background: #FFFFFF;
+      border: 1px solid var(--color-gray-border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      height: fit-content;
+    }
+    .support-nav a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--color-gray-dark);
+      border-radius: var(--radius-sm);
+      margin-bottom: 4px;
+    }
+    .support-nav a:hover {
+      background-color: #FEFCE8;
+      color: var(--color-dark);
+    }
+    .policy-block {
+      background: #FFFFFF;
+      border: 1px solid var(--color-gray-border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      margin-bottom: 28px;
+    }
+    .policy-block h3 {
+      font-size: 20px;
+      font-weight: 900;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--color-primary);
+    }
+    .policy-block p, .policy-block li {
+      font-size: 14px;
+      color: #4B5563;
+      line-height: 1.7;
+      margin-bottom: 10px;
+    }
+    .faq-item {
+      border-bottom: 1px solid #E5E7EB;
+      padding: 14px 0;
+    }
+    .faq-q {
+      font-size: 15px;
+      font-weight: 800;
+      color: #171717;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+    }
+    .faq-a {
+      font-size: 13px;
+      color: #555;
+      margin-top: 8px;
+      line-height: 1.6;
+    }
+    @media (max-width: 900px) {
+      .support-layout { grid-template-columns: 1fr; }
+      .support-nav { position: static; }
+    }
+  </style>
+</head>
+<body class="ds-v2">
+  <div id="header-container"></div>
+
+  <div class="container" style="padding-top: 24px;">
+    <!-- Breadcrumb -->
+    <nav class="breadcrumb-nav">
+      <a href="../index.html">Trang chủ</a>
+      <span data-icon="chevron-right" data-size="xs" class="ic-muted"></span>
+      <strong>Trung tâm hỗ trợ & Chính sách</strong>
+    </nav>
+
+    <div class="support-layout">
+      <!-- Menu điều hướng nhanh -->
+      <aside class="support-nav">
+        <h4 style="font-size: 14px; font-weight: 900; margin-bottom: 10px; padding-left: 12px;">Mục lục chính sách</h4>
+        <a href="#faq"><span data-icon="circle-question-mark" data-size="sm"></span> Câu hỏi thường gặp (FAQ)</a>
+        <a href="#guide-buy"><span data-icon="shopping-cart" data-size="sm"></span> Hướng dẫn mua hàng COD</a>
+        <a href="#guide-booking"><span data-icon="calendar-days" data-size="sm"></span> Hướng dẫn đặt lịch xưởng</a>
+        <a href="#warranty"><span data-icon="shield-check" data-size="sm"></span> Chính sách bảo hành</a>
+        <a href="#returns"><span data-icon="refresh-cw" data-size="sm"></span> Chính sách đổi trả trong 7 ngày</a>
+        <a href="#shipping"><span data-icon="truck" data-size="sm"></span> Chính sách vận chuyển & COD</a>
+        <a href="#privacy"><span data-icon="lock" data-size="sm"></span> Chính sách bảo mật</a>
+        <a href="#terms"><span data-icon="scroll-text" data-size="sm"></span> Điều khoản sử dụng</a>
+        <a href="#reviews"><span data-icon="star" data-size="sm"></span> Đánh giá khách hàng</a>
+      </aside>
+
+      <!-- Nội dung chi tiết các mục -->
+      <main>
+        <!-- FAQ -->
+        <section class="policy-block" id="faq">
+          <h3>Câu Hỏi Thường Gặp (FAQ)</h3>
+          <div class="faq-item">
+            <div class="faq-q">1. Làm sao tôi biết phụ tùng có vừa với xe của mình không? <span data-icon="plus" data-size="sm" class="ic-muted"></span></div>
+            <div class="faq-a">Website của 5 Sao Car Service tích hợp công cụ kiểm tra độ tương thích (Vehicle Fitment). Bạn chỉ cần chọn Năm - Hãng - Dòng xe, hệ thống sẽ lọc ra các sản phẩm vừa vặn 100%. Nếu có thắc mắc, vui lòng gọi hotline 024 7305 5555.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q">2. Đặt lịch thay dầu trước có mất tiền đặt cọc không? <span data-icon="plus" data-size="sm" class="ic-muted"></span></div>
+            <div class="faq-a">Hoàn toàn không. Bạn chỉ cần chọn ngày giờ và nhãn dầu nhớt, hệ thống sẽ giữ cầu nâng và chuẩn bị sẵn vật tư. Bạn thanh toán tiền mặt hoặc quẹt thẻ tại xưởng sau khi kỹ thuật viên hoàn tất công việc.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q">3. Mua phụ tùng COD có được kiểm tra hàng trước khi trả tiền không? <span data-icon="plus" data-size="sm" class="ic-muted"></span></div>
+            <div class="faq-a">Có. 5 Sao Car Service áp dụng chính sách đồng kiểm: Bạn được quyền bóc hộp kiểm tra tem chống hàng giả, nguyên đai nguyên kiện trước khi thanh toán tiền mặt cho bưu tá.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q">4. Định mức dầu nhớt tính như thế nào? <span data-icon="plus" data-size="sm" class="ic-muted"></span></div>
+            <div class="faq-a">Định mức dầu được khóa cố định theo thông số kỹ thuật động cơ của nhà sản xuất (Ví dụ: Kia K3 2.0L = 4.0L nhớt; Ranger 2.0L Bi-Turbo = 7.0L). Giá tiền được tính tự động giúp bạn không phải trả tiền thừa cho lượng nhớt không sử dụng.</div>
+          </div>
+        </section>
+
+        <!-- Hướng dẫn mua hàng -->
+        <section class="policy-block" id="guide-buy">
+          <h3>Hướng dẫn mua hàng COD</h3>
+          <p><strong>Bước 1:</strong> Chọn đúng dòng xe của bạn trên thanh công cụ hoặc duyệt danh mục sản phẩm.</p>
+          <p><strong>Bước 2:</strong> Kiểm tra thẻ xanh <em>"<span data-icon="check" class="ic-inline ic-ok"></span> Vừa vặn chuẩn xác với xe của bạn"</em> trên trang chi tiết sản phẩm.</p>
+          <p><strong>Bước 3:</strong> Bấm <em>"Thêm vào giỏ hàng"</em> hoặc <em>"Đặt hàng COD ngay"</em>.</p>
+          <p><strong>Bước 4:</strong> Điền họ tên, số điện thoại và địa chỉ nhận hàng. Nhập mã giảm giá <strong>5SAO</strong> nếu có.</p>
+          <p><strong>Bước 5:</strong> Bấm <em>"Xác nhận đặt hàng"</em>. Bưu tá sẽ giao hàng trong vòng 1-3 ngày làm việc.</p>
+        </section>
+
+        <!-- Hướng dẫn đặt lịch -->
+        <section class="policy-block" id="guide-booking">
+          <h3>Hướng dẫn đặt lịch dịch vụ garage</h3>
+          <p><strong>Bước 1:</strong> Vào mục <em>"Đặt lịch dịch vụ"</em> trên menu chính.</p>
+          <p><strong>Bước 2:</strong> Chọn gói dịch vụ cần thực hiện (Thay dầu, Bảo dưỡng định kỳ, Thay lốp, Chăm sóc xe).</p>
+          <p><strong>Bước 3:</strong> Chọn loại vật tư phụ tùng mong muốn (Castrol, Mobil 1, Shell...). Giá tạm tính sẽ tự động nhảy theo định mức động cơ xe.</p>
+          <p><strong>Bước 4:</strong> Chọn cơ sở garage gần bạn nhất (Long Biên hoặc Cầu Diễn), chọn ngày giờ và nhập số điện thoại.</p>
+          <p><strong>Bước 5:</strong> Nhận mã lịch hẹn. Kỹ thuật viên sẽ tiếp đón xe ngay khi bạn tới xưởng.</p>
+        </section>
+
+        <!-- Chính sách bảo hành -->
+        <section class="policy-block" id="warranty">
+          <h3>Chính sách bảo hành phụ tùng & dịch vụ</h3>
+          <ul>
+            <li><strong>Ắc quy ô tô:</strong> Bảo hành chính hãng 12 tháng (đổi bình mới ngay lập tức nếu sụt áp, chết ngăn do lỗi sản xuất).</li>
+            <li><strong>Lốp xe Michelin, Bridgestone:</strong> Bảo hành chính hãng từ 6 đến 7 năm theo quy chuẩn nhà sản xuất.</li>
+            <li><strong>Dầu nhớt động cơ:</strong> Cam kết 100% dầu nguyên can chính hãng, đền tiền gấp 10 lần nếu phát hiện nhớt giả.</li>
+            <li><strong>Công việc sửa chữa tại xưởng:</strong> Bảo hành kỹ thuật từ 3 đến 6 tháng hoặc 5.000 – 10.000 km.</li>
+          </ul>
+        </section>
+
+        <!-- Đổi trả -->
+        <section class="policy-block" id="returns">
+          <h3>Chính sách đổi trả trong 7 ngày</h3>
+          <p>Quý khách mua phụ tùng mang về tự lắp nếu phát hiện không vừa chân ren, sai kích cỡ hoặc xe không nhận cảm biến có quyền đổi sang mã phụ tùng khác hoặc nhận hoàn tiền 100% trong vòng 7 ngày kể từ ngày nhận hàng với điều kiện sản phẩm còn nguyên bao bì và tem chống hàng giả.</p>
+        </section>
+
+        <!-- Vận chuyển -->
+        <section class="policy-block" id="shipping">
+          <h3>Chính sách vận chuyển & Thanh toán COD</h3>
+          <p>Miễn phí vận chuyển toàn quốc cho đơn hàng phụ kiện ô tô từ 500.000 đ. Đơn hàng dưới 500.000 đ áp dụng phí ship cố định 30.000 đ. Thời gian giao hàng từ 24h - 48h tại Hà Nội và 2 - 4 ngày với các tỉnh thành khác.</p>
+        </section>
+
+        <!-- Bảo mật -->
+        <section class="policy-block" id="terms">
+          <h3>Điều khoản sử dụng</h3>
+          <p>Nội dung đang được cập nhật. Vui lòng liên hệ hotline 024 7305 5555 nếu cần giải đáp.</p>
+        </section>
+
+        <section class="policy-block" id="reviews">
+          <h3>Đánh giá khách hàng</h3>
+          <p>Danh sách đánh giá đang được cập nhật. Bạn có thể xem và gửi đánh giá tại trang chi tiết từng sản phẩm.</p>
+        </section>
+
+        <section class="policy-block" id="privacy">
+          <h3>Chính sách bảo mật thông tin</h3>
+          <p>5 Sao Car Service cam kết bảo mật tuyệt đối số điện thoại, biển số xe và địa chỉ nhận hàng của quý khách. Thông tin xe chỉ dùng cho mục đích nhắc lịch bảo dưỡng định kỳ và tra cứu phụ tùng tương thích.</p>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="footer-container"></div>
+  <div id="floating-container"></div>
+
+  <script src="../data/vehicles.js"></script>
+  <script src="../data/products.js"></script>
+  <script src="../data/services.js"></script>
+  <script src="../data/branches.js"></script>
+  <script src="../data/brands.js"></script>
+  <script src="../data/news.js"></script>
+  <script src="../data/videos.js"></script>
+  <script src="../data/categories.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../js/garage.js"></script>
+  <script src="../js/cart.js"></script>
+  <script src="../js/booking.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/store.js"></script>
+  <script src="../js/fitment.js"></script>
+  <script src="../js/pricing.js"></script>
+  <script src="../js/search.js"></script>
+  <script src="../js/icons.js"></script>
+  <script src="../js/components.js"></script>
+  <script src="../js/layout.js"></script>
+  <script src="../js/product-card.js"></script>
+  <script src="../js/vehicle-selector.js"></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      UI.init();
+    });
+  </script>
+</body>
+</html>

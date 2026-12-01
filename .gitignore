@@ -1,0 +1,32 @@
+# Bản sao lưu cục bộ trước mỗi đợt sửa (lịch sử phiên bản đã có trong Git)
+_backup*/
+
+# Ảnh chụp màn hình dùng để duyệt giao diện, không phải mã nguồn
+review-*/
+
+# Ảnh chụp thử và ảnh tham chiếu cũ, website không dùng
+/assets/images/
+
+# Tài liệu khách hàng và ảnh logo gốc để ở thư mục gốc (repository công khai)
+/*.docx
+/*.jpg
+
+# Phụ thuộc, cache, file tạm
+node_modules/
+__pycache__/
+*.log
+*.tmp
+*.bak
+~$*
+
+# Cấu hình riêng của máy, công cụ và thông tin bí mật
+.env
+.env.*
+*.pem
+*.key
+.vscode/
+.idea/
+.claude/
+.DS_Store
+Thumbs.db
+desktop.ini

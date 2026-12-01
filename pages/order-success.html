@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đặt Hàng Thành Công - 5 Sao Car Service</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/design-system.css">
+  <link rel="stylesheet" href="../css/icons.css">
+  <link rel="stylesheet" href="../css/header.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/footer.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <style>
+    .order-success-card {
+      max-width: 640px;
+      margin: 40px auto 60px auto;
+      background: #FFFFFF;
+      border: 2px solid var(--color-primary);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+    }
+    .order-success-icon {
+      width: 70px;
+      height: 70px;
+      border-radius: var(--radius-full);
+      background-color: #ECFDF5;
+      color: #10B981;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 36px;
+      margin: 0 auto 18px auto;
+      border: 2px solid #10B981;
+    }
+    .order-info-table {
+      width: 100%;
+      text-align: left;
+      margin: 20px 0;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    .order-info-table td {
+      padding: 10px 14px;
+      border-bottom: 1px solid #F3F4F6;
+    }
+    .order-info-table td:first-child {
+      color: #6B7280;
+      width: 40%;
+      font-weight: 600;
+    }
+    .ds-v2 .order-success-icon .ic { width: var(--icon-display); height: var(--icon-display); stroke-width: var(--icon-stroke-bold); }
+  </style>
+</head>
+<body class="ds-v2">
+  <div id="header-container"></div>
+
+  <div class="container">
+    <div class="order-success-card">
+      <div class="order-success-icon"><span data-icon="check"></span></div>
+      <h1 style="font-size: 26px; font-weight: 900; margin-bottom: 8px;">Đặt Hàng COD Thành Công!</h1>
+      <p style="font-size: 14px; color: #555;">
+        Cảm ơn bạn đã tin tưởng mua sắm tại hệ thống phụ tùng 5 Sao Car Service.
+      </p>
+
+      <div style="background: #FEFCE8; border: 1px dashed #FACC15; padding: 12px; border-radius: 8px; margin: 20px 0; display: inline-block;">
+        <span style="font-size: 12px; color: #854D0E; font-weight: 700;">MÃ ĐƠN HÀNG:</span>
+        <strong style="font-size: 22px; color: #171717; margin-left: 8px;" id="dispOrderCode">5S-20261130-102</strong>
+      </div>
+
+      <table class="order-info-table">
+        <tr>
+          <td>Người nhận:</td>
+          <td><strong id="dispOrderName">Anh Nguyễn Minh Đức</strong></td>
+        </tr>
+        <tr>
+          <td>Số điện thoại:</td>
+          <td><strong id="dispOrderPhone">0912 345 678</strong></td>
+        </tr>
+        <tr>
+          <td>Địa chỉ nhận hàng:</td>
+          <td><span id="dispOrderAddress">Số 15 ngõ 124 Hoàng Hoa Thám, Ba Đình, Hà Nội</span></td>
+        </tr>
+        <tr>
+          <td>Mã vận đơn bưu tá:</td>
+          <td><strong style="color: #2563EB;" id="dispTrackingNum">VNPOST-8839210</strong></td>
+        </tr>
+        <tr>
+          <td>Phương thức:</td>
+          <td><span>Thanh toán khi nhận hàng (COD)</span></td>
+        </tr>
+        <tr>
+          <td>Tổng tiền thanh toán:</td>
+          <td><strong style="color: #B45309; font-size: 18px;" id="dispOrderTotal">350.000 đ</strong></td>
+        </tr>
+      </table>
+
+      <div style="background: #F8F9FA; padding: 14px; border-radius: 6px; font-size: 12px; color: #555; margin-bottom: 24px; text-align: left;">
+        <span data-icon="package" class="ic-inline"></span> Đơn hàng sẽ được nhân viên kho kiểm tra đóng gói và giao cho đơn vị vận chuyển trong 24h. Bạn có thể mở hộp kiểm tra phụ tùng trước khi trả tiền.
+      </div>
+
+      <div style="display: flex; gap: 12px; justify-content: center;">
+        <a href="order-tracking.html" class="btn btn-primary" id="btnTrackLink">
+          Tra cứu hành trình đơn hàng <span data-icon="arrow-right"></span>
+        </a>
+        <a href="products.html" class="btn btn-outline-dark">
+          Tiếp tục mua hàng
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div id="footer-container"></div>
+  <div id="floating-container"></div>
+
+  <script src="../data/vehicles.js"></script>
+  <script src="../data/products.js"></script>
+  <script src="../data/services.js"></script>
+  <script src="../data/branches.js"></script>
+  <script src="../data/brands.js"></script>
+  <script src="../data/news.js"></script>
+  <script src="../data/videos.js"></script>
+  <script src="../data/categories.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../js/garage.js"></script>
+  <script src="../js/cart.js"></script>
+  <script src="../js/booking.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/store.js"></script>
+  <script src="../js/fitment.js"></script>
+  <script src="../js/pricing.js"></script>
+  <script src="../js/search.js"></script>
+  <script src="../js/icons.js"></script>
+  <script src="../js/components.js"></script>
+  <script src="../js/layout.js"></script>
+  <script src="../js/product-card.js"></script>
+  <script src="../js/vehicle-selector.js"></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      UI.init();
+      const urlParams = new URLSearchParams(window.location.search);
+      const code = urlParams.get("code");
+      const orders = window.store.getOrders();
+      const order = orders.find(o => o.orderCode === code) || orders[0];
+
+      if (order) {
+        document.getElementById("dispOrderCode").textContent = order.orderCode;
+        document.getElementById("dispOrderName").textContent = order.customer.name;
+        document.getElementById("dispOrderPhone").textContent = order.customer.phone;
+        document.getElementById("dispOrderAddress").textContent = order.customer.address;
+        document.getElementById("dispTrackingNum").textContent = order.trackingNumber || "VNPOST-" + Math.floor(1000000 + Math.random() * 9000000);
+        document.getElementById("dispOrderTotal").textContent = window.store.formatCurrency(order.total);
+        document.getElementById("btnTrackLink").href = `order-tracking.html?orderCode=${order.orderCode}`;
+      }
+    });
+  </script>
+</body>
+</html>

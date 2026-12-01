@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hệ Thống Garage & Chi Nhánh - 5 Sao Car Service</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/design-system.css">
+  <link rel="stylesheet" href="../css/icons.css">
+  <link rel="stylesheet" href="../css/header.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/footer.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <style>
+    .branch-full-card {
+      background: #FFFFFF;
+      border: 1px solid var(--color-gray-border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      margin-bottom: 36px;
+      box-shadow: var(--shadow-sm);
+    }
+    .branch-card-media {
+      height: 100%;
+      min-height: 320px;
+      position: relative;
+    }
+    .branch-card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .branch-card-content {
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .branch-feature-list {
+      list-style: none;
+      margin: 16px 0;
+      font-size: 13px;
+    }
+    .branch-feature-list li {
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #374151;
+    }
+    @media (max-width: 900px) {
+      .branch-full-card { grid-template-columns: 1fr; }
+      .branch-card-media { min-height: 220px; }
+    }
+  </style>
+</head>
+<body class="ds-v2">
+  <div id="header-container"></div>
+
+  <div class="container" style="padding-top: 24px;">
+    <!-- Breadcrumb -->
+    <nav class="breadcrumb-nav">
+      <a href="../index.html">Trang chủ</a>
+      <span data-icon="chevron-right" data-size="xs" class="ic-muted"></span>
+      <strong>Hệ thống xưởng dịch vụ 5 Sao Car Service</strong>
+    </nav>
+
+    <div class="section-title" id="contact">
+      <h2>Mạng lưới chi nhánh xưởng dịch vụ tại Hà Nội</h2>
+      <a href="service-booking.html" class="btn btn-primary btn-sm">Đặt lịch dịch vụ xưởng <span data-icon="arrow-right"></span></a>
+    </div>
+
+    <p style="font-size: 14px; color: #555; margin-bottom: 30px;">
+      Hệ thống garage tiêu chuẩn của 5 Sao Car Service được trang bị cầu nâng hiện đại, máy chẩn đoán điện tử chuyên sâu và đội ngũ kỹ thuật viên tay nghề cao, sẵn sàng phục vụ quý khách.
+    </p>
+
+    <!-- Chi nhánh 1: Long Biên -->
+    <div class="branch-full-card">
+      <div class="branch-card-media">
+        <img src="../assets/img/branches/workshop.webp" alt="Ảnh minh họa xưởng dịch vụ">
+      </div>
+      <div class="branch-card-content">
+        <div>
+          <span class="product-fitment-tag" style="margin-bottom: 8px; display: inline-block;"><span data-icon="star" class="ic-inline ic-filled"></span> Trụ sở chính & Xưởng trung tâm</span>
+          <h3 style="font-size: 22px; font-weight: 900; margin-bottom: 8px;">Gara 5 Sao – Long Biên (Hà Nội)</h3>
+          <p style="font-size: 14px; color: #555;"><span data-icon="map-pin" class="ic-inline"></span> Số 8 Nguyễn Văn Cừ, P. Bồ Đề, Q. Long Biên, TP. Hà Nội</p>
+          <p style="font-size: 14px; font-weight: 700; color: #171717; margin-top: 4px;"><span data-icon="phone" class="ic-inline"></span> Hotline: 024 7305 5555 | Zalo: 0988 555 555</p>
+          <p style="font-size: 13px; color: #666; margin-top: 4px;"><span data-icon="clock" class="ic-inline"></span> Giờ mở cửa: 8:00 – 19:00 (Từ Thứ 2 đến Chủ Nhật, cả ngày lễ)</p>
+
+          <ul class="branch-feature-list">
+            <li><span data-icon="check" class="ic-inline ic-ok"></span> Diện tích xưởng hơn 600m² với 8 cầu nâng hiện đại</li>
+            <li><span data-icon="check" class="ic-inline ic-ok"></span> Máy cân chỉnh góc đặt bánh xe Hunter 3D Hoa Kỳ</li>
+            <li><span data-icon="check" class="ic-inline ic-ok"></span> Phòng chờ VIP máy lạnh, cà phê và Wi-Fi tốc độ cao miễn phí</li>
+            <li><span data-icon="check" class="ic-inline ic-ok"></span> Bãi đỗ xe rộng rãi chứa hơn 20 xe ô tô cùng lúc</li>
+          </ul>
+        </div>
+
+        <div style="display: flex; gap: 12px; margin-top: 20px;">
+          <a href="service-booking.html?branch=lb" class="btn btn-primary">Đặt lịch tại cơ sở này <span data-icon="arrow-right"></span></a>
+          <a href="https://maps.google.com" target="_blank" class="btn btn-outline-dark">Chỉ đường Google Maps</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chi nhánh 2: Cầu Diễn (Theo đúng Brief) -->
+    <div class="branch-full-card">
+      <div class="branch-card-media">
+        <img src="../assets/img/services/maintenance.webp" alt="Ảnh minh họa kỹ thuật viên tại xưởng">
+      </div>
+      <div class="branch-card-content">
+        <div>
+          <span class="product-fitment-tag" style="margin-bottom: 8px; display: inline-block; background-color: #FEF3C7; color: #92400E;"><span data-icon="star" class="ic-inline ic-filled"></span> Cơ sở nền móng đầu tiên</span>
+          <h3 style="font-size: 22px; font-weight: 900; margin-bottom: 8px;">Gara 5 Sao – Cầu Diễn (Hà Nội)</h3>
+          <p style="font-size: 14px; color: #555;"><span data-icon="map-pin" class="ic-inline"></span> Số 2, ngõ 31, phố Cầu Diễn, P. Phúc Diễn, Q. Bắc Từ Liêm, TP. Hà Nội</p>
+          <p style="font-size: 14px; font-weight: 700; color: #171717; margin-top: 4px;"><span data-icon="phone" class="ic-inline"></span> Hotline: 024 7305 5556 | Zalo: 0988 555 556</p>
+          <p style="font-size: 13px; color: #666; margin-top: 4px;"><span data-icon="clock" class="ic-inline"></span> Giờ mở cửa: 8:00 – 19:00 (Từ Thứ 2 đến Chủ Nhật)</p>
+
+          <ul class="branch-feature-list">
+            <li><span data-icon="check" class="ic-inline ic-ok"></span> Xưởng dịch vụ bảo dưỡng nhanh, thay dầu, ắc quy và thay lốp</li>
+            <li><span data-icon="check" class="ic-inline ic-ok"></span> Đội ngũ thợ trưởng hơn 10 năm kinh nghiệm các dòng xe Nhật - Hàn - Mỹ</li>
+            <li><span data-icon="check" class="ic-inline ic-ok"></span> Kho phụ tùng chính hãng sẵn hàng thay thế ngay không cần chờ đợi</li>
+            <li><span data-icon="check" class="ic-inline ic-ok"></span> Hỗ trợ cứu hộ ắc quy và lốp cơ động trong bán kính 5km</li>
+          </ul>
+        </div>
+
+        <div style="display: flex; gap: 12px; margin-top: 20px;">
+          <a href="service-booking.html?branch=cd" class="btn btn-primary">Đặt lịch tại cơ sở này <span data-icon="arrow-right"></span></a>
+          <a href="https://maps.google.com" target="_blank" class="btn btn-outline-dark">Chỉ đường Google Maps</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bản đồ trực quan -->
+    <div style="background: #FFFFFF; border: 1px solid var(--color-gray-border); border-radius: var(--radius-lg); padding: 24px; margin-bottom: 60px;">
+      <h3 style="font-size: 18px; font-weight: 800; margin-bottom: 16px;">Vị trí thực tế trên bản đồ Hà Nội</h3>
+      <div style="height: 380px; width: 100%; border-radius: 8px; overflow: hidden;">
+        <iframe 
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3723.924467389445!2d105.8679469!3d21.0357067!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3135abd451b6a7a5%3A0xbcf2f6ee3507d30f!2zOCBOZ3V54buFbiBWxINuIEPhu6ssIELhu5MgxJDhu4EsIExvbmcgQmnDqm4sIEjDoCBO4buZaSwgVmnhu4d0IE5hbQ!5e0!3m2!1svi!2s!4v1700000000000!5m2!1svi!2s" 
+          width="100%" 
+          height="100%" 
+          style="border:0;" 
+          loading="lazy">
+        </iframe>
+      </div>
+    </div>
+  </div>
+
+  <div id="footer-container"></div>
+  <div id="floating-container"></div>
+
+  <script src="../data/vehicles.js"></script>
+  <script src="../data/products.js"></script>
+  <script src="../data/services.js"></script>
+  <script src="../data/branches.js"></script>
+  <script src="../data/brands.js"></script>
+  <script src="../data/news.js"></script>
+  <script src="../data/videos.js"></script>
+  <script src="../data/categories.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../js/garage.js"></script>
+  <script src="../js/cart.js"></script>
+  <script src="../js/booking.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/store.js"></script>
+  <script src="../js/fitment.js"></script>
+  <script src="../js/pricing.js"></script>
+  <script src="../js/search.js"></script>
+  <script src="../js/icons.js"></script>
+  <script src="../js/components.js"></script>
+  <script src="../js/layout.js"></script>
+  <script src="../js/product-card.js"></script>
+  <script src="../js/vehicle-selector.js"></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      UI.init();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thư Viện Video Quy Trình Xưởng - 5 Sao Car Service</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/design-system.css">
+  <link rel="stylesheet" href="../css/icons.css">
+  <link rel="stylesheet" href="../css/header.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/footer.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <style>
+    .video-featured-hero {
+      background: #FFFFFF;
+      border: 1px solid var(--color-gray-border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      margin-bottom: 40px;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 24px;
+    }
+    .video-player-wrap {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: #000000;
+    }
+    .video-player-wrap iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    @media (max-width: 900px) {
+      .video-featured-hero { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body class="ds-v2">
+  <div id="header-container"></div>
+
+  <div class="container" style="padding-top: 24px;">
+    <!-- Breadcrumb -->
+    <nav class="breadcrumb-nav">
+      <a href="../index.html">Trang chủ</a>
+      <span data-icon="chevron-right" data-size="xs" class="ic-muted"></span>
+      <strong>Thư viện video quy trình xưởng & Review</strong>
+    </nav>
+
+    <!-- Video Spotlight -->
+    <div class="video-featured-hero">
+      <div class="video-player-wrap" id="spotlightPlayer" style="position: relative; min-height: 300px;">
+      </div>
+      <div style="display: flex; flex-direction: column; justify-content: center;">
+        <span class="product-fitment-tag" style="align-self: flex-start; margin-bottom: 8px;" id="spotlightBadge">Quy trình chuẩn</span>
+        <h2 style="font-size: 22px; font-weight: 900; line-height: 1.3; margin-bottom: 12px;" id="spotlightTitle">
+          Quy trình thay dầu tại 5 Sao Car Service
+        </h2>
+        <p style="font-size: 13px; color: #555; line-height: 1.6; margin-bottom: 16px;" id="spotlightDesc">
+          Thao tác tiêu chuẩn 6 bước: xả đáy cacte, kiểm tra que thăm, thay long-đen mới và đong chính xác số lít dầu theo định mức của từng động cơ xe.
+        </p>
+        <div style="font-size: 12px; color: #888; margin-bottom: 20px;" id="spotlightMeta">
+          54K lượt xem • 1 tháng trước • Thời lượng: 06:37
+        </div>
+        <a href="service-booking.html" class="btn btn-primary" style="align-self: flex-start;">
+          Đặt lịch làm dịch vụ này ngay <span data-icon="arrow-right"></span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Danh sách video -->
+    <div class="section-title">
+      <h2>Tất cả video kỹ thuật & Đánh giá xe</h2>
+    </div>
+    <div class="videos-grid" id="videosFullGrid">
+      <!-- Rendered via JS -->
+    </div>
+  </div>
+
+  <div id="footer-container"></div>
+  <div id="floating-container"></div>
+
+  <script src="../data/vehicles.js"></script>
+  <script src="../data/products.js"></script>
+  <script src="../data/services.js"></script>
+  <script src="../data/branches.js"></script>
+  <script src="../data/brands.js"></script>
+  <script src="../data/news.js"></script>
+  <script src="../data/videos.js"></script>
+  <script src="../data/categories.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../js/garage.js"></script>
+  <script src="../js/cart.js"></script>
+  <script src="../js/booking.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/store.js"></script>
+  <script src="../js/fitment.js"></script>
+  <script src="../js/pricing.js"></script>
+  <script src="../js/search.js"></script>
+  <script src="../js/icons.js"></script>
+  <script src="../js/components.js"></script>
+  <script src="../js/layout.js"></script>
+  <script src="../js/product-card.js"></script>
+  <script src="../js/vehicle-selector.js"></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      UI.init();
+      renderVideosPage();
+      const requested = new URLSearchParams(location.search).get("id");
+      playSpotlightVideo(requested || "vid-02", !!requested);
+    });
+
+    function renderVideosPage() {
+      const grid = document.getElementById("videosFullGrid");
+      if (!grid) return;
+
+      const videos = window.VIDEOS_DATA || [];
+      let html = "";
+      videos.forEach((v, idx) => {
+        html += `
+          <div class="video-card" style="cursor: pointer;" onclick="playSpotlightVideo('${v.id}')">
+            <div class="video-thumb-wrap">
+              <span class="video-badge">${v.badge}</span>
+              <img src="${v.thumbnail}" alt="${v.title}">
+              <span class="video-duration">${v.duration}</span>
+              <div class="video-play-btn">${Icons.svg("play", { cls: "ic-filled" })}</div>
+            </div>
+            <div class="video-card-body">
+              <div class="video-card-title">${v.title}</div>
+              <div class="video-meta">${v.views} • ${v.publishedTime}</div>
+            </div>
+          </div>
+        `;
+      });
+      grid.innerHTML = html;
+    }
+
+    function playSpotlightVideo(id, scroll = true) {
+      const v = (window.VIDEOS_DATA || []).find(item => item.id === id);
+      if (!v) return;
+
+      document.getElementById("spotlightTitle").textContent = v.title;
+      document.getElementById("spotlightDesc").textContent = v.description;
+      document.getElementById("spotlightBadge").textContent = v.badge;
+      document.getElementById("spotlightMeta").textContent = `${v.views} • ${v.publishedTime} • Thời lượng: ${v.duration}`;
+      document.getElementById("spotlightPlayer").innerHTML = UI.videoEmbed(v.videoUrl, v.title, v.thumbnail);
+
+      if (scroll) window.scrollTo({ top: 120, behavior: "smooth" });
+    }
+  </script>
+</body>
+</html>

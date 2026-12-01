@@ -1,0 +1,259 @@
+/* ==========================================================================
+   5 SAO CAR SERVICE — home.css
+   Các khối riêng của trang chủ.
+   ========================================================================== */
+
+/* ---------- 4. HERO ---------- */
+.ds-v2 .hero { position: relative; background: var(--graphite); color: #fff; overflow: hidden; isolation: isolate; }
+.ds-v2 .hero-media { position: absolute; top: 0; right: 0; bottom: 0; width: 66%; z-index: -2; }
+.ds-v2 .hero-media img { width: 100%; height: 100%; object-fit: cover; object-position: 78% 62%; }
+.ds-v2 .hero-media::after { content: ""; position: absolute; inset: 0; background:
+  linear-gradient(90deg, var(--graphite) 0%, rgba(11,12,14,.72) 14%, rgba(11,12,14,0) 42%),
+  linear-gradient(0deg, rgba(11,12,14,.72) 0%, rgba(11,12,14,0) 26%); }
+.ds-v2 .hero::before { content: ""; position: absolute; z-index: -1; left: -10%; top: -30%; width: 55%; height: 90%; background: radial-gradient(closest-side, rgba(245,212,0,.11), rgba(245,212,0,0)); pointer-events: none; }
+.ds-v2 .hero-inner { position: relative; display: flex; align-items: center; min-height: clamp(560px, 38vw, 720px); padding-block: 44px 112px; }
+.ds-v2 .hero-copy { width: min(640px, 48%); }
+.ds-v2 .hero-kicker { display: flex; align-items: center; gap: 12px; font-size: 14px; font-weight: 500; color: #c3c7ce; margin-bottom: 24px; }
+.ds-v2 .hero-kicker::before { content: ""; width: 36px; height: 3px; background: var(--gold); transform: skewX(-30deg); }
+.ds-v2 .hero h1 { font-size: clamp(40px, 4.5vw, 76px); font-weight: 800; line-height: 1.08; letter-spacing: -.035em; }
+.ds-v2 .hero h1 span { display: block; white-space: nowrap; }
+.ds-v2 .hero h1 span + span { color: var(--gold); }
+.ds-v2 .hero-lead { margin-top: 22px; max-width: 480px; font-size: 17px; line-height: 1.65; color: #b9bdc5; }
+.ds-v2 .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+.ds-v2 .hero-cta .v-btn { min-height: 56px; padding: 0 30px; }
+.ds-v2 .hero-proof { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 34px; border-top: 1px solid rgba(255,255,255,.14); }
+.ds-v2 .hero-proof li { padding: 16px 16px 0 0; }
+.ds-v2 .hero-proof li + li { padding-left: 18px; border-left: 1px solid rgba(255,255,255,.14); }
+.ds-v2 .hero-proof .ic { color: var(--gold); width: var(--icon-lg); height: var(--icon-lg); margin-bottom: 10px; }
+.ds-v2 .hero-proof b { display: block; font-size: 14px; font-weight: 600; line-height: 1.4; }
+.ds-v2 .hero-proof span { display: block; font-size: 12.5px; color: #9298a2; margin-top: 2px; }
+.ds-v2 .hero-chip { position: absolute; right: 0; top: 32px; display: flex; align-items: center; gap: 16px; padding: 16px 20px 16px 16px; border-radius: var(--r-lg); background: rgba(18,20,24,.74); border: 1px solid rgba(255,255,255,.14); backdrop-filter: blur(12px); }
+.ds-v2 .hero-chip-time { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 60px; height: 60px; border-radius: var(--r); background: var(--gold); color: var(--ink); font: 800 22px/1 var(--f-head); text-align: center; }
+.ds-v2 .hero-chip-time small { display: block; font: 600 11px var(--f-body); margin-top: 3px; }
+.ds-v2 .hero-chip b { display: block; font-size: 15px; font-weight: 600; color: #fff; }
+.ds-v2 .hero-chip > span:not(.hero-chip-time) { font-size: 12.5px; color: #b4b9c1; }
+.ds-v2 .hero-chip > .ic { margin-left: 8px; color: var(--gold); }
+
+/* Vehicle finder */
+.ds-v2 .finder { position: relative; z-index: 20; margin-top: -76px; }
+.ds-v2 .finder-box { background: #fff; border-radius: var(--r-lg); box-shadow: 0 30px 60px -24px rgba(9,11,15,.34), 0 0 0 1px rgba(16,18,22,.06); overflow: hidden; }
+.ds-v2 .finder-top { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 18px 28px; border-bottom: 1px solid var(--line); }
+.ds-v2 .finder-title { display: flex; align-items: center; gap: 14px; }
+.ds-v2 .finder-title .finder-mark { width: 44px; height: 44px; display: grid; place-items: center; background: var(--gold); border-radius: var(--r); }
+.ds-v2 .finder-title h2 { font-size: 19px; font-weight: 700; }
+.ds-v2 .finder-title p { font-size: 13px; color: var(--ink-3); line-height: 1.4; }
+.ds-v2 .finder-current { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: flex-end; font-size: 13px; color: var(--ink-3); }
+.ds-v2 .finder-current b { color: var(--ink); font-weight: 600; }
+.ds-v2 .finder-current .chip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 99px; background: var(--mist); white-space: nowrap; }
+.ds-v2 .finder-current .chip-ok { background: #e7f4ed; color: var(--ok); }
+.ds-v2 .finder-current .chip .ic { width: var(--icon-xs); height: var(--icon-xs); }
+.ds-v2 .finder-fields { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)) minmax(0,1.5fr) minmax(0,1fr) auto; align-items: stretch; }
+.ds-v2 .finder-field { padding: 16px 20px 18px 28px; border-right: 1px solid var(--line); min-width: 0; }
+.ds-v2 .finder-field:focus-within { background: #fffbe0; }
+.ds-v2 .finder-field label { display: block; font-size: 12px; font-weight: 500; color: var(--ink-3); margin-bottom: 2px; }
+.ds-v2 .finder-field select { width: 100%; height: 30px; background: transparent; font: 700 16px var(--f-head); color: var(--ink); cursor: pointer; text-overflow: ellipsis; }
+.ds-v2 .finder-submit { padding: 14px; display: flex; }
+.ds-v2 .finder-submit .v-btn { min-height: 56px; height: 100%; }
+
+/* ---------- 5. THƯƠNG HIỆU ---------- */
+.ds-v2 .brands { display: grid; grid-template-columns: 330px minmax(0, 1fr); gap: 56px; align-items: center; }
+.ds-v2 .brands h2 { font-size: clamp(26px, 2.2vw, 34px); font-weight: 700; }
+.ds-v2 .brands p { margin: 14px 0 22px; color: var(--ink-3); }
+.ds-v2 .brand-wall { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+.ds-v2 .brand-cell { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; height: 128px; padding: 18px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); background: #fff; transition: box-shadow .25s, transform .25s var(--ease); position: relative; }
+.ds-v2 .brand-cell:hover { box-shadow: 0 18px 36px -18px rgba(9,11,15,.35); transform: translateY(-3px); z-index: 2; }
+.ds-v2 .brand-logo-box { height: 48px; width: 100%; display: flex; align-items: center; justify-content: center; }
+.ds-v2 .brand-cell img { max-width: min(136px, 100%); max-height: 40px; width: auto; height: auto; object-fit: contain; }
+.ds-v2 .brand-cell img[data-brand="3M"] { max-height: 38px; }
+.ds-v2 .brand-cell img[data-brand="GS"] { max-height: 48px; }
+.ds-v2 .brand-cell img[data-brand="Shell"] { max-height: 34px; }
+.ds-v2 .brand-cell img[data-brand="Michelin"] { width: 134px; }
+.ds-v2 .brand-cell img[data-brand="Bridgestone"] { width: 138px; }
+.ds-v2 .brand-cell img[data-brand="Castrol"] { width: 122px; max-height: 44px; }
+.ds-v2 .brand-cell small { font-size: 12px; color: var(--ink-3); text-align: center; line-height: 1.35; }
+
+/* ---------- 6. DANH MỤC ---------- */
+.ds-v2 .cats { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: 290px; gap: 16px; }
+.ds-v2 .cat { position: relative; overflow: hidden; border-radius: var(--r-lg); display: flex; flex-direction: column; justify-content: flex-end; padding: 28px; color: #fff; background: var(--graphite-2); isolation: isolate; }
+.ds-v2 .cat > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform .7s var(--ease); }
+.ds-v2 .cat::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(7,8,10,0) 30%, rgba(7,8,10,.55) 62%, rgba(7,8,10,.9) 100%); }
+.ds-v2 .cat:hover > img { transform: scale(1.06); }
+.ds-v2 .cat h3 { font-size: 24px; font-weight: 700; }
+.ds-v2 .cat p { font-size: 13.5px; color: rgba(255,255,255,.76); margin-top: 4px; }
+.ds-v2 .cat-go { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; font-size: 13.5px; font-weight: 600; color: var(--gold); }
+.ds-v2 .cat-go .ic { width: var(--icon-sm); height: var(--icon-sm); transition: transform .25s var(--ease); }
+.ds-v2 .cat:hover .cat-go .ic { transform: translateX(6px); }
+.ds-v2 .cat-dim > img { filter: brightness(.78) saturate(.9); }
+.ds-v2 .cat-count { position: absolute; top: 18px; right: 18px; font-size: 12px; font-weight: 600; padding: 4px 11px; border-radius: 99px; background: rgba(10,11,14,.6); color: #fff; backdrop-filter: blur(6px); }
+.ds-v2 .cat-xl { grid-column: span 6; grid-row: span 2; padding: 40px; }
+.ds-v2 .cat-xl h3 { font-size: clamp(30px, 3vw, 46px); }
+.ds-v2 .cat-xl p { font-size: 15.5px; }
+.ds-v2 .cat-tall { grid-column: span 3; grid-row: span 2; }
+.ds-v2 .cat-sm { grid-column: span 3; }
+.ds-v2 .cat-md { grid-column: span 4; }
+.ds-v2 .cat-light { background: #fff; color: var(--ink); }
+.ds-v2 .cat-light > img { inset: 6px 10px auto; width: calc(100% - 20px); height: 64%; object-fit: contain; }
+.ds-v2 .cat-light::after { display: none; }
+.ds-v2 .cat-light { padding: 22px 28px; }
+.ds-v2 .cat-light p { color: var(--ink-3); }
+.ds-v2 .cat-light .cat-go { color: var(--ink); margin-top: 6px; }
+.ds-v2 .cat-light h3 { font-size: 21px; }
+
+/* ---------- 7. CHIẾN DỊCH ---------- */
+.ds-v2 .camps { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-template-rows: 360px 320px; gap: 16px; }
+.ds-v2 .camp { position: relative; overflow: hidden; border-radius: var(--r-lg); isolation: isolate; }
+.ds-v2 .camp-copy { position: relative; z-index: 3; height: 100%; display: flex; flex-direction: column; align-items: flex-start; }
+.ds-v2 .camp-tag { font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 10px; }
+.ds-v2 .camp-note { font-size: 12px; opacity: .7; }
+
+.ds-v2 .camp-tire { grid-row: span 2; background: var(--gold); color: var(--ink); }
+.ds-v2 .camp-tire .camp-copy { padding: 48px; }
+.ds-v2 .camp-tire::before { content: "205/55R16"; position: absolute; z-index: 0; right: -14px; bottom: -.2em; font: 800 clamp(80px, 9.4vw, 164px)/1 var(--f-head); letter-spacing: -.05em; color: rgba(16,18,22,.07); white-space: nowrap; }
+.ds-v2 .camp-tire::after { content: ""; position: absolute; z-index: 0; width: 76%; aspect-ratio: 1; right: -18%; bottom: -14%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,255,255,.7), rgba(255,255,255,0)); }
+.ds-v2 .camp-tire h3 { margin-top: 22px; font-size: clamp(44px, 5.2vw, 88px); font-weight: 800; line-height: .98; letter-spacing: -.04em; }
+.ds-v2 .camp-tire .camp-sub { margin-top: 16px; font: 700 clamp(19px, 1.7vw, 27px)/1.35 var(--f-head); max-width: 430px; }
+.ds-v2 .camp-tire .camp-desc { margin-top: 14px; max-width: 330px; font-size: 14.5px; line-height: 1.6; }
+.ds-v2 .camp-tire .camp-actions { margin-top: auto; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+.ds-v2 .camp-tire .camp-link { font-size: 14px; font-weight: 600; border-bottom: 2px solid var(--ink); }
+.ds-v2 .camp-value { display: inline-block; margin-top: 18px; background: var(--ink); color: #fff; padding: 8px 14px; font-size: 13px; font-weight: 600; transform: skewX(-8deg); }
+.ds-v2 .camp-value b { color: var(--gold); }
+.ds-v2 .camp-tire-art { position: absolute; z-index: 1; right: -4%; bottom: -3%; width: 62%; height: 66%; pointer-events: none; }
+.ds-v2 .camp-tire-art img { position: absolute; bottom: 0; width: 76%; filter: drop-shadow(0 26px 22px rgba(60,48,0,.32)); }
+.ds-v2 .camp-tire-art img:first-child { left: 0; bottom: 8%; width: 58%; opacity: .96; }
+.ds-v2 .camp-tire-art img:last-child { right: 0; width: 80%; }
+
+.ds-v2 .camp-oil { background: radial-gradient(120% 130% at 82% 40%, #2a2d34 0%, #101114 56%, #08090a 100%); color: #fff; }
+.ds-v2 .camp-oil .camp-copy { padding: 36px 40px; width: 62%; }
+.ds-v2 .camp-oil .camp-tag { color: var(--gold); }
+.ds-v2 .camp-oil .camp-big { font: 800 clamp(72px, 7vw, 116px)/.95 var(--f-head); letter-spacing: -.06em; color: var(--gold); margin-top: 12px; }
+.ds-v2 .camp-oil .camp-big small { font-size: .46em; letter-spacing: -.02em; margin-left: 6px; }
+.ds-v2 .camp-oil h3 { font-size: clamp(19px, 1.6vw, 24px); font-weight: 700; margin-top: 8px; }
+.ds-v2 .camp-oil .v-btn { margin-top: auto; }
+.ds-v2 .camp-oil-art { position: absolute; z-index: 1; top: 0; bottom: 0; right: 0; width: 46%; }
+.ds-v2 .camp-oil-art img { position: absolute; filter: drop-shadow(0 24px 26px rgba(0,0,0,.55)); }
+.ds-v2 .camp-oil-art img:first-child { width: 72%; right: 38%; top: 16%; opacity: .92; }
+.ds-v2 .camp-oil-art img:last-child { width: 96%; right: -8%; bottom: -3%; }
+
+.ds-v2 .camp-care { background: var(--graphite); color: #fff; }
+.ds-v2 .camp-care > img { position: absolute; z-index: -2; right: 0; top: 0; width: 66%; height: 100%; object-fit: cover; object-position: 50% 34%; transition: transform .7s var(--ease); }
+.ds-v2 .camp-care::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, #0b0c0e 36%, rgba(11,12,14,.55) 56%, rgba(11,12,14,0) 82%); }
+.ds-v2 .camp-care:hover > img { transform: scale(1.04); }
+.ds-v2 .camp-care .camp-copy { padding: 36px 40px; width: 72%; }
+.ds-v2 .camp-care h3 { font-size: clamp(24px, 2.2vw, 34px); font-weight: 700; margin-top: 14px; }
+.ds-v2 .camp-price { display: flex; align-items: baseline; gap: 12px; margin-top: 12px; }
+.ds-v2 .camp-price strong { font: 800 28px var(--f-head); color: var(--gold); }
+.ds-v2 .camp-price del { color: #9ba0a9; font-size: 15px; }
+.ds-v2 .camp-care .v-btn { margin-top: auto; }
+
+/* ---------- 9. DỊCH VỤ ---------- */
+.ds-v2 .svc { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 16px; }
+.ds-v2 .svc-feature { position: relative; border-radius: var(--r-lg); overflow: hidden; min-height: 660px; display: flex; flex-direction: column; justify-content: flex-end; color: #fff; isolation: isolate; background: var(--graphite); }
+.ds-v2 .svc-feature > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform .8s var(--ease); }
+.ds-v2 .svc-feature::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(8,9,11,.05) 26%, rgba(8,9,11,.66) 56%, rgba(8,9,11,.96) 100%); }
+.ds-v2 .svc-feature:hover > img { transform: scale(1.035); }
+.ds-v2 .svc-flag { position: absolute; top: 24px; left: 24px; background: var(--gold); color: var(--ink); font-size: 13px; font-weight: 700; padding: 7px 14px; border-radius: 3px; }
+.ds-v2 .svc-feature-body { padding: 40px; }
+.ds-v2 .svc-feature h3 { font-size: clamp(28px, 2.8vw, 42px); font-weight: 700; }
+.ds-v2 .svc-feature p { margin-top: 10px; max-width: 520px; color: #c7cbd1; font-size: 15.5px; }
+.ds-v2 .svc-stats { display: flex; margin-top: 26px; border-block: 1px solid rgba(255,255,255,.16); }
+.ds-v2 .svc-stats div { flex: 1; padding: 16px 0; }
+.ds-v2 .svc-stats div + div { padding-left: 22px; border-left: 1px solid rgba(255,255,255,.16); }
+.ds-v2 .svc-stats b { display: block; font: 800 24px var(--f-head); }
+.ds-v2 .svc-stats span { font-size: 12.5px; color: #a9aeb7; }
+.ds-v2 .svc-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+.ds-v2 .svc-list { display: grid; grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.ds-v2 .svc-row { display: grid; grid-template-columns: minmax(0, 44%) minmax(0, 1fr); background: #fff; border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; transition: box-shadow .3s; }
+.ds-v2 .svc-row:hover { box-shadow: 0 24px 46px -28px rgba(9,11,15,.4); }
+.ds-v2 .svc-row-media { position: relative; overflow: hidden; min-height: 200px; }
+.ds-v2 .svc-row-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease); }
+.ds-v2 .svc-row:hover .svc-row-media img { transform: scale(1.05); }
+.ds-v2 .svc-row-body { display: flex; flex-direction: column; padding: 22px 26px; }
+.ds-v2 .svc-row h3 { font-size: 20px; font-weight: 700; }
+.ds-v2 .svc-row p { margin-top: 8px; font-size: 13.5px; color: var(--ink-3); line-height: 1.55; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.ds-v2 .svc-meta { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 12px; font-size: 12.5px; color: var(--ink-2); font-weight: 500; }
+.ds-v2 .svc-meta span { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+.ds-v2 .svc-meta .ic { width: var(--icon-sm); height: var(--icon-sm); }
+.ds-v2 .svc-row .more { align-self: flex-start; margin-top: auto; }
+.ds-v2 .svc-cta { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 16px; padding: 28px 40px; border-radius: var(--r-lg); background: var(--graphite); color: #fff; }
+.ds-v2 .svc-cta h3 { font-size: 22px; font-weight: 700; }
+.ds-v2 .svc-cta p { font-size: 14px; color: #a9aeb7; }
+.ds-v2 .svc-cta-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+/* ---------- 10. TÍNH PHÍ THAY DẦU ---------- */
+.ds-v2 .oil { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 1fr); background: #fff; border-radius: var(--r-lg); overflow: hidden; box-shadow: 0 0 0 1px var(--line); }
+.ds-v2 .oil-intro { padding: 44px 40px; }
+.ds-v2 .oil-intro h2 { font-size: clamp(26px, 2.3vw, 36px); font-weight: 700; }
+.ds-v2 .oil-intro > p { margin-top: 12px; color: var(--ink-3); }
+.ds-v2 .oil-spec { margin-top: 28px; border-top: 1px solid var(--line); }
+.ds-v2 .oil-spec li { display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; border-bottom: 1px solid var(--line); font-size: 13.5px; color: var(--ink-3); }
+.ds-v2 .oil-spec b { color: var(--ink); font-weight: 600; text-align: right; }
+.ds-v2 .oil-choose { padding: 32px; background: var(--mist); display: flex; flex-direction: column; justify-content: center; }
+.ds-v2 .oil-choose > h3, .ds-v2 .oil-sum h3 { font-size: 15px; font-weight: 700; margin-bottom: 16px; }
+.ds-v2 .oil .oil-radio-option { display: grid; grid-template-columns: 84px minmax(0,1fr) auto; align-items: center; gap: 16px; padding: 12px 20px 12px 12px; margin-bottom: 12px; background: #fff; border: 2px solid transparent; border-radius: var(--r-lg); cursor: pointer; position: relative; }
+.ds-v2 .oil .oil-radio-option:last-child { margin-bottom: 0; }
+.ds-v2 .oil .oil-radio-option:hover { border-color: #cfcfc8; background: #fff; }
+.ds-v2 .oil .oil-radio-option.selected { border-color: var(--ink); background: #fff; }
+.ds-v2 .oil .oil-radio-option.selected::after { content: ""; position: absolute; left: -2px; top: 18px; bottom: 18px; width: 5px; background: var(--gold); border-radius: 0 3px 3px 0; }
+.ds-v2 .oil .oil-radio-option input { position: absolute; opacity: 0; pointer-events: none; }
+.ds-v2 .oil .oil-radio-option:focus-within { outline: 2px solid #2f6fed; }
+.ds-v2 .oil-thumb { width: 84px; height: 84px; object-fit: contain; }
+.ds-v2 .oil .oil-option-name { font-size: 14.5px; font-weight: 600; }
+.ds-v2 .oil .oil-option-sub { font-size: 12.5px; color: var(--ink-3); }
+.ds-v2 .oil .oil-option-price { font: 800 17px var(--f-head); white-space: nowrap; }
+.ds-v2 .oil-sum { padding: 44px 40px; background: var(--graphite); color: #fff; display: flex; flex-direction: column; justify-content: center; }
+.ds-v2 .oil-sum .cost-row { color: #aeb3bc; gap: 16px; font-size: 13.5px; margin-bottom: 12px; }
+.ds-v2 .oil-sum .cost-row strong, .ds-v2 .oil-sum .cost-row span:last-child { color: #fff; font-weight: 600; white-space: nowrap; }
+.ds-v2 .oil-sum .cost-row.total { display: block; margin-top: 8px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.16); }
+.ds-v2 .oil-sum .cost-row.total span:first-child { display: block; font-size: 13px; font-weight: 500; color: #aeb3bc; }
+.ds-v2 .oil-sum .cost-row.total #totalCostLabel { display: block; font: 800 clamp(30px, 2.8vw, 42px) var(--f-head); color: var(--gold); letter-spacing: -.03em; }
+.ds-v2 .oil-sum .v-btn { margin-top: 24px; width: 100%; }
+
+/* ---------- 11. VIDEO ---------- */
+.ds-v2 .vids { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 32px; }
+.ds-v2 .vid-thumb { position: relative; display: block; overflow: hidden; border-radius: var(--r-lg); background: var(--graphite); aspect-ratio: 16 / 9; }
+.ds-v2 .vid-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease), opacity .3s; opacity: .92; }
+.ds-v2 .vid:hover .vid-thumb img { transform: scale(1.045); opacity: 1; }
+.ds-v2 .vid-play { position: absolute; top: 50%; left: 50%; translate: -50% -50%; width: 68px; height: 68px; border-radius: 50%; display: grid; place-items: center; background: var(--gold); color: var(--ink); }
+.ds-v2 .vid-play .ic { fill: currentColor; stroke: none; width: var(--icon-lg); height: var(--icon-lg); margin-left: 3px; }
+.ds-v2 .vid-time { position: absolute; right: 10px; bottom: 10px; font-size: 12px; font-weight: 600; background: rgba(0,0,0,.76); color: #fff; padding: 2px 8px; border-radius: 3px; }
+.ds-v2 .vid-cat { display: block; font-size: 12.5px; font-weight: 600; color: var(--warn); }
+.ds-v2 .vid-meta { display: block; font-size: 12.5px; color: var(--ink-3); }
+.ds-v2 .vid-main h3 { font-size: clamp(20px, 1.9vw, 28px); font-weight: 700; margin: 4px 0 8px; }
+.ds-v2 .vid-main .vid-info { padding-top: 20px; }
+.ds-v2 .vid-main .vid-desc { color: var(--ink-3); max-width: 720px; margin-bottom: 8px; }
+.ds-v2 .vid-side { display: flex; flex-direction: column; }
+.ds-v2 .vid-row { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 20px; align-items: center; padding: 20px 0; border-bottom: 1px solid var(--line); }
+.ds-v2 .vid-row:first-child { padding-top: 0; }
+.ds-v2 .vid-row .vid-play { width: 40px; height: 40px; }
+.ds-v2 .vid-row .vid-play .ic { width: var(--icon-sm); height: var(--icon-sm); }
+.ds-v2 .vid-row h3 { font-family: var(--f-body); font-size: 15px; font-weight: 600; line-height: 1.45; margin: 4px 0 6px; }
+
+/* ---------- 12. GARAGE & ĐÁNH GIÁ ---------- */
+.ds-v2 .garage { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); border-radius: var(--r-lg); overflow: hidden; background: var(--graphite); color: #fff; }
+.ds-v2 .garage-photo { position: relative; min-height: 600px; }
+.ds-v2 .garage-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ds-v2 .garage-photo small { position: absolute; left: 16px; bottom: 14px; font-size: 11px; color: #fff; background: rgba(0,0,0,.55); padding: 3px 9px; border-radius: 3px; }
+.ds-v2 .garage-panel { display: flex; flex-direction: column; }
+.ds-v2 .garage-tabs { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid rgba(255,255,255,.12); }
+.ds-v2 .garage-tab { height: 60px; color: #a9aeb7; font: 700 15px var(--f-head); border-bottom: 3px solid transparent; }
+.ds-v2 .garage-tab[aria-pressed="true"] { color: #fff; border-bottom-color: var(--gold); }
+.ds-v2 .garage-info { padding: 32px 36px; }
+.ds-v2 .garage-info h3 { font-size: 24px; font-weight: 700; }
+.ds-v2 .garage-info ul { margin-top: 18px; display: grid; gap: 12px; }
+.ds-v2 .garage-info li { display: flex; gap: 12px; font-size: 14px; color: #c7cbd1; }
+.ds-v2 .garage-info li .ic { color: var(--gold); margin-top: 1px; }
+.ds-v2 .garage-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+.ds-v2 .garage-map { flex: 1; min-height: 220px; border: 0; width: 100%; filter: grayscale(.35); background: #1b1d22; }
+
+.ds-v2 .reviews { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.ds-v2 .review { background: #fff; border-radius: var(--r-lg); padding: 36px; display: flex; flex-direction: column; box-shadow: 0 0 0 1px var(--line); }
+.ds-v2 .review blockquote { margin: 18px 0 28px; font: 500 18px/1.65 var(--f-head); }
+.ds-v2 .review figcaption { display: flex; align-items: center; gap: 14px; margin-top: auto; padding-top: 22px; border-top: 1px solid var(--line); }
+.ds-v2 .avatar { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: var(--ink); color: var(--gold); font: 800 15px var(--f-head); flex: none; }
+.ds-v2 .review figcaption b { display: block; font-size: 14.5px; font-weight: 600; }
+.ds-v2 .review figcaption span span { display: block; font-size: 12.5px; color: var(--ink-3); }
+
+/* Dòng ưu đãi trong bảng tính phí & chip nhắc chọn phiên bản */
+.ds-v2 .oil-sum .cost-row.discount span { color: #6fd6a0; }
+.ds-v2 .oil-sum .cost-row[hidden] { display: none; }
+.ds-v2 .finder-current .chip-warn { background: #fdf3dc; color: var(--warn); }

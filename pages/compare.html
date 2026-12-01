@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>So Sánh Kỹ Thuật Sản Phẩm - 5 Sao Car Service</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/design-system.css">
+  <link rel="stylesheet" href="../css/icons.css">
+  <link rel="stylesheet" href="../css/header.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/footer.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <style>
+    .compare-table-wrap {
+      overflow-x: auto;
+      background: #FFFFFF;
+      border: 1px solid var(--color-gray-border);
+      border-radius: var(--radius-md);
+      margin-bottom: 60px;
+    }
+    .compare-table {
+      width: 100%;
+      min-width: 720px;
+      border-collapse: collapse;
+    }
+    .compare-table th, .compare-table td {
+      padding: 16px;
+      border: 1px solid var(--color-gray-border);
+      vertical-align: top;
+      text-align: center;
+      font-size: 13px;
+    }
+    .compare-table th:first-child, .compare-table td:first-child {
+      text-align: left;
+      font-weight: 800;
+      width: 180px;
+      background-color: #F8F9FA;
+    }
+    .compare-prod-head {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+    .compare-remove-btn {
+      position: absolute;
+      top: 0;
+      right: 0;
+      background: #FEE2E2;
+      color: #DC2626;
+      border-radius: 50%;
+      width: 24px;
+      height: 24px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .compare-img {
+      height: 120px;
+      width: 120px;
+      object-fit: contain;
+      margin-bottom: 10px;
+    }
+    .compare-prod-title {
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1.3;
+      margin-bottom: 8px;
+    }
+    .compare-prod-price {
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--color-dark);
+      margin-bottom: 12px;
+    }
+  </style>
+</head>
+<body class="ds-v2">
+  <div id="header-container"></div>
+
+  <div class="container" style="padding-top: 24px;">
+    <div class="section-title">
+      <h2>So sánh thông số kỹ thuật sản phẩm</h2>
+      <button class="btn btn-outline-dark btn-sm" onclick="clearCompare()">Xóa bảng so sánh</button>
+    </div>
+
+    <!-- Active Vehicle Banner -->
+    <div class="active-vehicle-banner">
+      <div class="active-vehicle-info">
+        <span class="tag-viewing">Đối chiếu tính tương thích với:</span>
+        <span class="car-name"><span data-icon="car-front" class="ic-inline"></span> <span id="activeBannerCarName">Kia K3 2016</span></span>
+      </div>
+      <div class="active-vehicle-actions">
+        <button onclick="UI.openVehicleModal()">Đổi xe khác <span data-icon="arrow-right"></span></button>
+      </div>
+    </div>
+
+    <div class="compare-table-wrap">
+      <table class="compare-table" id="compareTable">
+        <!-- Rendered dynamically -->
+      </table>
+    </div>
+  </div>
+
+  <div id="footer-container"></div>
+  <div id="floating-container"></div>
+
+  <script src="../data/vehicles.js"></script>
+  <script src="../data/products.js"></script>
+  <script src="../data/services.js"></script>
+  <script src="../data/branches.js"></script>
+  <script src="../data/brands.js"></script>
+  <script src="../data/news.js"></script>
+  <script src="../data/videos.js"></script>
+  <script src="../data/categories.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../js/garage.js"></script>
+  <script src="../js/cart.js"></script>
+  <script src="../js/booking.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/store.js"></script>
+  <script src="../js/fitment.js"></script>
+  <script src="../js/pricing.js"></script>
+  <script src="../js/search.js"></script>
+  <script src="../js/icons.js"></script>
+  <script src="../js/components.js"></script>
+  <script src="../js/layout.js"></script>
+  <script src="../js/product-card.js"></script>
+  <script src="../js/vehicle-selector.js"></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      UI.init();
+      // Đảm bảo có ít nhất 2 sản phẩm mẫu để so sánh nếu list trống
+      let compareIds = window.store.getCompareList();
+      if (compareIds.length < 2) {
+        compareIds = ["sp-01", "sp-07", "sp-08"]; // 3 loại dầu nhớt Castrol, Mobil 1, Shell
+        localStorage.setItem("5sao_compare_ids", JSON.stringify(compareIds));
+      }
+      renderCompareTable();
+      window.addEventListener("5sao:vehicle_changed", renderCompareTable);
+    });
+
+    function renderCompareTable() {
+      const table = document.getElementById("compareTable");
+      const compareIds = window.store.getCompareList();
+      const products = (window.PRODUCTS_DATA || []).filter(p => compareIds.includes(p.id));
+      const vehicle = window.store.getCurrentVehicle();
+
+      if (products.length === 0) {
+        table.innerHTML = `<tr><td colspan="5" style="text-align: center; padding: 40px;">Chưa có sản phẩm nào trong bảng so sánh. <a href="products.html" style="color: #B45309; font-weight: 700;">Xem danh mục ${Icons.svg("arrow-right", { cls: "ic-inline" })}</a></td></tr>`;
+        return;
+      }
+
+      // 1. Header Row
+      let headerRow = `<tr><th>Sản phẩm</th>`;
+      products.forEach(p => {
+        headerRow += `
+          <td>
+            <div class="compare-prod-head">
+              <button class="compare-remove-btn" onclick="removeCompareItem('${p.id}')" aria-label="Bỏ khỏi so sánh">${Icons.svg("x", { size: "sm" })}</button>
+              <img src="${p.image}" alt="${p.name}" class="compare-img">
+              <a href="product-detail.html?id=${p.id}" class="compare-prod-title">${p.name}</a>
+              <div class="compare-prod-price">${window.store.formatCurrency(p.price)}</div>
+              <button class="btn btn-primary btn-sm btn-block" onclick="window.store.addToCart('${p.id}', 1); UI.showToast('Đã thêm vào giỏ hàng!'); UI.toggleMiniCart(true);">Thêm vào giỏ</button>
+            </div>
+          </td>
+        `;
+      });
+      headerRow += `</tr>`;
+
+      // 2. Thương hiệu
+      let brandRow = `<tr><td>Thương hiệu</td>`;
+      products.forEach(p => brandRow += `<td><strong>${p.brand}</strong></td>`);
+      brandRow += `</tr>`;
+
+      // 3. Tương thích xe
+      let fitRow = `<tr><td>Tương thích xe hiện tại</td>`;
+      products.forEach(p => {
+        const fit = Fitment.check(p, vehicle);
+        const style = { fit: "", universal: "color:#374151;background:#F3F4F6;border-color:#E5E7EB;", unverified: "color:#92400E;background:#FEF3C7;border-color:#FDE68A;", nofit: "color:#B91C1C;background:#FEE2E2;border-color:#FECACA;" }[fit.status];
+        fitRow += `<td><span class="product-fitment-tag" style="justify-content:center;${style}" title="${fit.reason}">${fit.label}</span></td>`;
+      });
+      fitRow += `</tr>`;
+
+      // 4. Đánh giá
+      let ratingRow = `<tr><td>Đánh giá khách hàng</td>`;
+      products.forEach(p => ratingRow += `<td><span class="stars" style="--v:${p.rating}" aria-hidden="true"></span> <strong>${p.rating}</strong> (${p.reviewCount} lượt)</td>`);
+      ratingRow += `</tr>`;
+
+      // 5. Specs Rows
+      let specKeys = ["Độ nhớt SAE", "Tiêu chuẩn", "Dung tích", "Chu kỳ thay", "Xuất xứ"];
+      let specsRows = "";
+      specKeys.forEach(k => {
+        let row = `<tr><td>${k}</td>`;
+        products.forEach(p => {
+          const val = (p.specs && p.specs[k]) ? p.specs[k] : "Tiêu chuẩn OEM";
+          row += `<td>${val}</td>`;
+        });
+        row += `</tr>`;
+        specsRows += row;
+      });
+
+      table.innerHTML = headerRow + brandRow + fitRow + ratingRow + specsRows;
+    }
+
+    function removeCompareItem(id) {
+      window.store.toggleCompare(id);
+      renderCompareTable();
+      UI.showToast("Đã xóa sản phẩm khỏi so sánh");
+    }
+
+    function clearCompare() {
+      localStorage.setItem("5sao_compare_ids", JSON.stringify([]));
+      renderCompareTable();
+      UI.showToast("Đã xóa sạch bảng so sánh");
+    }
+  </script>
+</body>
+</html>

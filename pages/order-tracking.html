@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tra Cứu Hành Trình Đơn Hàng - 5 Sao Car Service</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/design-system.css">
+  <link rel="stylesheet" href="../css/icons.css">
+  <link rel="stylesheet" href="../css/header.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/footer.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <style>
+    .tracking-search-box {
+      background: #FFFFFF;
+      border: 1px solid var(--color-gray-border);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      max-width: 680px;
+      margin: 0 auto 40px auto;
+      box-shadow: var(--shadow-sm);
+    }
+  </style>
+</head>
+<body class="ds-v2">
+  <div id="header-container"></div>
+
+  <div class="container" style="padding-top: 24px; margin-bottom: 60px;">
+    <!-- Breadcrumb -->
+    <nav class="breadcrumb-nav">
+      <a href="../index.html">Trang chủ</a>
+      <span data-icon="chevron-right" data-size="xs" class="ic-muted"></span>
+      <strong>Tra cứu hành trình đơn hàng</strong>
+    </nav>
+
+    <div class="tracking-search-box">
+      <h2 style="font-size: 22px; font-weight: 900; margin-bottom: 8px; text-align: center;">
+        Tra Cứu Vận Đơn Phụ Tùng
+      </h2>
+      <p style="font-size: 13px; color: #666; text-align: center; margin-bottom: 24px;">
+        Nhập mã đơn hàng (Ví dụ: <strong>5S-20261128-091</strong>) hoặc số điện thoại đặt hàng của bạn.
+      </p>
+
+      <div style="display: flex; gap: 10px;">
+        <input 
+          type="text" 
+          id="trackingInput" 
+          placeholder="Nhập mã đơn hàng hoặc SĐT..." 
+          style="flex: 1; padding: 12px 16px; border: 1px solid #D1D5DB; border-radius: var(--radius-md); font-size: 15px; font-weight: 600;"
+        >
+        <button class="btn btn-primary btn-lg" onclick="handleTrackOrder()">
+          <span data-icon="search"></span>
+          <span>Tra cứu</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Kết quả tra cứu -->
+    <div id="trackingResultArea" style="max-width: 800px; margin: 0 auto; display: none;">
+      <div style="background: #FFFFFF; border: 1px solid var(--color-gray-border); border-radius: var(--radius-lg); padding: 28px; box-shadow: var(--shadow-sm);">
+        <div style="display: flex; flex-wrap: wrap; gap: 10px 16px; justify-content: space-between; align-items: center; border-bottom: 1px solid #F0F0F0; padding-bottom: 16px;">
+          <div>
+            <span style="font-size: 12px; color: #666; font-weight: 700;">MÃ ĐƠN HÀNG:</span>
+            <strong style="font-size: 20px; color: #171717; margin-left: 6px; white-space: nowrap;" id="trkOrderCode">5S-20261128-091</strong>
+          </div>
+          <div>
+            <span class="product-fitment-tag" style="font-size: 13px;" id="trkStatus">Đang vận chuyển</span>
+          </div>
+        </div>
+
+        <!-- Dòng thời gian đơn hàng (UI.orderTimeline) -->
+        <div id="trkTimeline"></div>
+
+        <!-- Chi tiết sản phẩm -->
+        <div style="background: #FAFAFA; border: 1px solid #E5E5E5; border-radius: 8px; padding: 18px; margin-top: 24px;">
+          <h4 style="font-size: 14px; font-weight: 800; margin-bottom: 12px;">Sản phẩm trong kiện hàng:</h4>
+          <div id="trkItemsList"></div>
+          <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-top: 14px; border-top: 1px dashed #DDD; padding-top: 10px; font-size: 14px;">
+            <span>Tổng tiền thu hộ COD:</span>
+            <strong style="color: #B45309; font-size: 18px; white-space: nowrap;" id="trkTotal">350.000 đ</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="footer-container"></div>
+  <div id="floating-container"></div>
+
+  <script src="../data/vehicles.js"></script>
+  <script src="../data/products.js"></script>
+  <script src="../data/services.js"></script>
+  <script src="../data/branches.js"></script>
+  <script src="../data/brands.js"></script>
+  <script src="../data/news.js"></script>
+  <script src="../data/videos.js"></script>
+  <script src="../data/categories.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../js/garage.js"></script>
+  <script src="../js/cart.js"></script>
+  <script src="../js/booking.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/store.js"></script>
+  <script src="../js/fitment.js"></script>
+  <script src="../js/pricing.js"></script>
+  <script src="../js/search.js"></script>
+  <script src="../js/icons.js"></script>
+  <script src="../js/components.js"></script>
+  <script src="../js/layout.js"></script>
+  <script src="../js/product-card.js"></script>
+  <script src="../js/vehicle-selector.js"></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      UI.init();
+      const urlParams = new URLSearchParams(window.location.search);
+      const code = urlParams.get("orderCode");
+      if (code) {
+        document.getElementById("trackingInput").value = code;
+        handleTrackOrder();
+      }
+    });
+
+    function handleTrackOrder() {
+      const query = document.getElementById("trackingInput").value.trim().toLowerCase();
+      if (!query) {
+        alert("Vui lòng nhập mã đơn hoặc SĐT!");
+        return;
+      }
+
+      const orders = window.store.getOrders();
+      const found = orders.find(o => 
+        o.orderCode.toLowerCase().includes(query) || 
+        (o.customer && o.customer.phone.includes(query))
+      ) || orders[0];
+
+      if (!found) {
+        alert("Không tìm thấy đơn hàng phù hợp.");
+        return;
+      }
+
+      document.getElementById("trkOrderCode").textContent = found.orderCode;
+      document.getElementById("trkStatus").textContent = found.status || "Đang vận chuyển";
+      document.getElementById("trkTimeline").innerHTML = UI.orderTimeline(found);
+      document.getElementById("trkTotal").textContent = window.store.formatCurrency(found.total);
+
+      const itemsWrap = document.getElementById("trkItemsList");
+      let html = "";
+      (found.items || []).forEach(it => {
+        html += `
+          <div style="display: flex; justify-content: space-between; gap: 16px; font-size: 13px; margin-bottom: 6px;">
+            <span>${it.name} (x${it.qty})</span>
+            <strong style="white-space: nowrap;">${window.store.formatCurrency(it.price * it.qty)}</strong>
+          </div>
+        `;
+      });
+      itemsWrap.innerHTML = html;
+
+      document.getElementById("trackingResultArea").style.display = "block";
+    }
+  </script>
+</body>
+</html>

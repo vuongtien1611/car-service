@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đặt Hàng COD - 5 Sao Car Service</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/design-system.css">
+  <link rel="stylesheet" href="../css/icons.css">
+  <link rel="stylesheet" href="../css/header.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/footer.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <style>
+    .checkout-layout {
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      gap: 36px;
+      margin-bottom: 60px;
+    }
+    .checkout-section {
+      background: #FFFFFF;
+      border: 1px solid var(--color-gray-border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+    .form-group-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .input-field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .input-field input, .input-field select, .input-field textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid #D1D5DB;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+    }
+    .input-field input:focus, .input-field select:focus, .input-field textarea:focus {
+      border-color: var(--color-dark);
+      box-shadow: 0 0 0 2px rgba(245, 212, 0, 0.4);
+    }
+    .payment-method-card {
+      border: 2px solid var(--color-primary);
+      background-color: #FEFCE8;
+      border-radius: var(--radius-md);
+      padding: 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    @media (max-width: 900px) {
+      .checkout-layout { grid-template-columns: 1fr; }
+      .form-group-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body class="ds-v2">
+  <div id="header-container"></div>
+
+  <div class="container" style="padding-top: 24px;">
+    <!-- Breadcrumb -->
+    <nav class="breadcrumb-nav">
+      <a href="../index.html">Trang chủ</a>
+      <span data-icon="chevron-right" data-size="xs" class="ic-muted"></span>
+      <a href="cart.html">Giỏ hàng</a>
+      <span data-icon="chevron-right" data-size="xs" class="ic-muted"></span>
+      <strong>Thanh toán khi nhận hàng (COD)</strong>
+    </nav>
+
+    <div class="checkout-layout">
+      <!-- Cột Trái: Thông tin giao hàng & Thanh toán -->
+      <div>
+        <div class="checkout-section">
+          <h2 style="font-size: 20px; font-weight: 900; margin-bottom: 18px;">
+            1. Địa chỉ giao nhận hàng hóa
+          </h2>
+          <div class="form-group-grid">
+            <div class="input-field">
+              <label>Họ và tên người nhận *</label>
+              <input type="text" id="shipName" value="Anh Nguyễn Minh Đức" placeholder="Nhập họ và tên">
+            </div>
+            <div class="input-field">
+              <label>Số điện thoại liên hệ *</label>
+              <input type="tel" id="shipPhone" value="0912 345 678" placeholder="Nhập số điện thoại">
+            </div>
+          </div>
+
+          <div class="form-group-grid">
+            <div class="input-field">
+              <label>Tỉnh / Thành phố *</label>
+              <select id="shipCity">
+                <option value="Hà Nội" selected>Hà Nội</option>
+                <option value="TP. Hồ Chí Minh">TP. Hồ Chí Minh</option>
+                <option value="Hải Phòng">Hải Phòng</option>
+                <option value="Đà Nẵng">Đà Nẵng</option>
+                <option value="Quảng Ninh">Quảng Ninh</option>
+                <option value="Khác">Các tỉnh thành khác</option>
+              </select>
+            </div>
+            <div class="input-field">
+              <label>Quận / Huyện *</label>
+              <input type="text" id="shipDistrict" value="Ba Đình" placeholder="Nhập quận/huyện">
+            </div>
+          </div>
+
+          <div class="input-field" style="margin-bottom: 16px;">
+            <label>Địa chỉ số nhà, tên đường, phường/xã *</label>
+            <input type="text" id="shipAddress" value="Số 15 ngõ 124 Hoàng Hoa Thám, P. Ngọc Hà" placeholder="Số nhà, ngõ, tên đường">
+          </div>
+
+          <div class="input-field">
+            <label>Ghi chú cho bưu tá giao hàng (nếu có)</label>
+            <textarea id="shipNote" rows="2" placeholder="Ví dụ: Giao trong giờ hành chính, gọi trước khi đến 15 phút"></textarea>
+          </div>
+        </div>
+
+        <div class="checkout-section">
+          <h2 style="font-size: 20px; font-weight: 900; margin-bottom: 18px;">
+            2. Phương thức thanh toán
+          </h2>
+          <div class="payment-method-card">
+            <input type="radio" name="paymentMethod" checked style="transform: scale(1.3); accent-color: #171717;">
+            <div>
+              <strong style="font-size: 15px;">Thanh toán khi nhận hàng (COD)</strong>
+              <div style="font-size: 13px; color: #555; margin-top: 2px;">
+                Quý khách được quyền bóc gói hàng kiểm tra tem mác chính hãng trước khi thanh toán tiền mặt cho nhân viên giao hàng.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cột Phải: Tóm tắt đơn hàng -->
+      <div>
+        <div class="cart-summary-box" style="position: sticky; top: 90px;">
+          <h3 style="font-size: 18px; font-weight: 900; margin-bottom: 16px; border-bottom: 2px solid var(--color-primary); padding-bottom: 8px;">
+            Đơn hàng của bạn
+          </h3>
+          <div id="checkoutItemsList" style="max-height: 280px; overflow-y: auto; margin-bottom: 16px;">
+            <!-- Rendered via JS -->
+          </div>
+
+          <div style="border-top: 1px solid var(--color-gray-border); padding-top: 14px;">
+            <div class="cost-row">
+              <span>Tạm tính:</span>
+              <strong id="chkSubtotal">0 đ</strong>
+            </div>
+            <div class="cost-row">
+              <span>Phí giao bưu điện:</span>
+              <span style="color: #10B981; font-weight: 700;">Miễn phí (Toàn quốc)</span>
+            </div>
+            <div class="cost-row total">
+              <span>Tổng thanh toán COD:</span>
+              <span id="chkTotal" style="color: #B45309; font-size: 22px;">0 đ</span>
+            </div>
+          </div>
+
+          <button class="btn btn-primary btn-block btn-lg" style="margin-top: 20px;" onclick="handlePlaceOrder()">
+            <span data-icon="package-check"></span>
+            <span>Xác nhận đặt hàng COD</span>
+          </button>
+          <div style="font-size: 12px; color: #666; text-align: center; margin-top: 10px;">
+            Cam kết phụ tùng chính hãng 100% • Bảo hành 12 tháng
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="footer-container"></div>
+  <div id="floating-container"></div>
+
+  <script src="../data/vehicles.js"></script>
+  <script src="../data/products.js"></script>
+  <script src="../data/services.js"></script>
+  <script src="../data/branches.js"></script>
+  <script src="../data/brands.js"></script>
+  <script src="../data/news.js"></script>
+  <script src="../data/videos.js"></script>
+  <script src="../data/categories.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../js/garage.js"></script>
+  <script src="../js/cart.js"></script>
+  <script src="../js/booking.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/store.js"></script>
+  <script src="../js/fitment.js"></script>
+  <script src="../js/pricing.js"></script>
+  <script src="../js/search.js"></script>
+  <script src="../js/icons.js"></script>
+  <script src="../js/components.js"></script>
+  <script src="../js/layout.js"></script>
+  <script src="../js/product-card.js"></script>
+  <script src="../js/vehicle-selector.js"></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      UI.init();
+      renderCheckoutPreview();
+    });
+
+    function renderCheckoutPreview() {
+      const items = window.store.getCartItemsDetailed();
+      const list = document.getElementById("checkoutItemsList");
+      if (!list) return;
+
+      if (items.length === 0) {
+        alert("Giỏ hàng của bạn đang trống!");
+        window.location.href = "products.html";
+        return;
+      }
+
+      let html = "";
+      items.forEach(item => {
+        html += `
+          <div style="display: flex; gap: 10px; margin-bottom: 12px; font-size: 13px;">
+            <img src="${item.image}" alt="${item.name}" style="width: 50px; height: 50px; object-fit: cover; border-radius: 4px;">
+            <div style="flex: 1;">
+              <div style="font-weight: 700;">${item.name}</div>
+              <div style="color: #666;">Số lượng: ${item.qty}</div>
+            </div>
+            <strong style="color: #B45309;">${window.store.formatCurrency(item.itemTotal)}</strong>
+          </div>
+        `;
+      });
+      list.innerHTML = html;
+
+      const total = window.store.getCartTotal();
+      document.getElementById("chkSubtotal").textContent = window.store.formatCurrency(total);
+      document.getElementById("chkTotal").textContent = window.store.formatCurrency(total);
+    }
+
+    function handlePlaceOrder() {
+      const name = document.getElementById("shipName").value.trim();
+      const phone = document.getElementById("shipPhone").value.trim();
+      const city = document.getElementById("shipCity").value;
+      const district = document.getElementById("shipDistrict").value.trim();
+      const address = document.getElementById("shipAddress").value.trim();
+      const note = document.getElementById("shipNote").value.trim();
+
+      if (!name || !phone || !address) {
+        alert("Vui lòng điền đầy đủ Họ tên, Số điện thoại và Địa chỉ giao nhận!");
+        return;
+      }
+
+      const items = window.store.getCartItemsDetailed();
+      const total = window.store.getCartTotal();
+
+      const orderData = {
+        customer: {
+          name: name,
+          phone: phone,
+          address: `${address}, ${district}, ${city}`,
+          note: note
+        },
+        items: items,
+        total: total,
+        paymentMethod: "COD (Thanh toán khi nhận hàng)"
+      };
+
+      const newOrder = window.store.createOrder(orderData);
+      window.location.href = `order-success.html?code=${newOrder.orderCode}`;
+    }
+  </script>
+</body>
+</html>

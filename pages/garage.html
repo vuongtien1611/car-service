@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Garage - Quản Lý Xe Của Bạn - 5 Sao Car Service</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/design-system.css">
+  <link rel="stylesheet" href="../css/icons.css">
+  <link rel="stylesheet" href="../css/header.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/footer.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <style>
+    /* Garage Department Header */
+    .dept-hero {
+      background: linear-gradient(135deg, #171717 0%, #262626 60%, #171717 100%);
+      color: #FFFFFF;
+      padding: 36px 0 28px 0;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 24px;
+      border-bottom: 3px solid var(--color-primary);
+    }
+    .dept-hero::before {
+      content: "";
+      position: absolute;
+      top: 0; right: 0; bottom: 0; left: 0;
+      background: radial-gradient(circle at 85% 50%, rgba(245, 212, 0, 0.12) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .dept-title-wrap h1 {
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .dept-title-wrap h1 span.badge-pill {
+      background: var(--color-primary);
+      color: #171717;
+      font-size: 13px;
+      padding: 3px 10px;
+      border-radius: var(--radius-full);
+      font-weight: 800;
+    }
+    .dept-title-wrap p {
+      font-size: 14px;
+      color: #D1D5DB;
+      max-width: 680px;
+      line-height: 1.5;
+    }
+
+    .garage-layout {
+      display: grid;
+      grid-template-columns: 1fr 360px;
+      gap: 30px;
+      margin-bottom: 60px;
+    }
+    .garage-car-card {
+      background-color: #FFFFFF;
+      border: 1px solid var(--color-gray-border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      margin-bottom: 20px;
+      display: flex;
+      gap: 24px;
+      position: relative;
+      transition: var(--transition);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    }
+    .garage-car-card.active-car {
+      border: 2px solid var(--color-primary);
+      background: linear-gradient(180deg, #FFFDF0 0%, #FFFFFF 100%);
+      box-shadow: 0 4px 14px rgba(245, 212, 0, 0.2);
+    }
+    .car-badge-active {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background-color: var(--color-primary);
+      color: #171717;
+      font-size: 11px;
+      font-weight: 900;
+      padding: 4px 10px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .car-avatar-box {
+      width: 140px;
+      height: 110px;
+      background: #F3F4F6;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 1px solid #E5E7EB;
+    }
+    .ds-v2 .car-avatar-box .ic {
+      width: var(--icon-2xl);
+      height: var(--icon-2xl);
+      stroke-width: var(--icon-stroke-display);
+      color: #4B5563;
+    }
+    .ds-v2 .garage-car-card.active-car .car-avatar-box .ic {
+      color: #171717;
+    }
+    .car-info-col {
+      flex: 1;
+    }
+    .car-info-title {
+      font-size: 22px;
+      font-weight: 900;
+      margin-bottom: 4px;
+      color: #171717;
+    }
+    .car-specs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px 16px;
+      margin: 14px 0 18px 0;
+      font-size: 13px;
+      background: #F9FAFB;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid #E5E7EB;
+    }
+    .spec-item {
+      display: flex;
+      gap: 6px;
+      color: #6B7280;
+    }
+    .spec-item strong {
+      color: #171717;
+    }
+    .car-actions-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    /* Add Car Box */
+    .add-car-box {
+      background-color: #FFFFFF;
+      border: 1px solid var(--color-gray-border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      height: fit-content;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    }
+    .add-car-title {
+      font-size: 16px;
+      font-weight: 900;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #171717;
+      text-transform: uppercase;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--color-primary);
+    }
+
+    @media (max-width: 900px) {
+      .garage-layout { grid-template-columns: 1fr; }
+      .garage-car-card { flex-direction: column; }
+      .car-avatar-box { width: 100%; height: 110px; }
+    }
+  </style>
+</head>
+<body class="ds-v2">
+  <div id="header-container"></div>
+
+  <!-- Department Hero Banner -->
+  <div class="dept-hero">
+    <div class="container">
+      <nav class="breadcrumb-nav" style="padding: 0 0 12px 0;">
+        <a href="../index.html" style="color: #9CA3AF;">Trang chủ</a>
+        <span data-icon="chevron-right" data-size="xs" class="ic-muted"></span>
+        <strong style="color: #F5D400;">My Garage</strong>
+      </nav>
+      <div class="dept-title-wrap">
+        <h1>
+          My Vehicle Garage – Quản Lý Xe Của Bạn
+          <span class="badge-pill">Fitment Engine</span>
+        </h1>
+        <p>Lưu trữ hồ sơ cấu hình xe để website tự động chuẩn hóa định mức dầu nhớt, kích thước lốp, mã lọc gió và hiển thị chính xác các phụ tùng tương thích 100%.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="garage-layout">
+      <!-- Cột Trái: Danh sách xe trong Garage -->
+      <div>
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+          <h2 style="font-size: 20px; font-weight: 900; color: #171717;">Danh sách xe đã lưu trong Garage</h2>
+          <a href="tire-search.html" class="view-all-link">Tìm kiếm theo kích thước lốp <span data-icon="arrow-right"></span></a>
+        </div>
+
+        <div id="garageListContainer">
+          <!-- Rendered via JS -->
+        </div>
+      </div>
+
+      <!-- Cột Phải: Form thêm xe mới vào Garage -->
+      <aside class="add-car-box">
+        <div class="add-car-title">
+          <span data-icon="plus"></span>
+          <span>Thêm xe mới vào Garage</span>
+        </div>
+        <p style="font-size: 13px; color: #6B7280; margin-bottom: 16px; line-height: 1.5;">
+          Hỗ trợ hơn 100+ mẫu xe phổ biến tại Việt Nam từ đời 2013 đến 2024+ (Toyota, Hyundai, Kia, Honda, Ford, Mazda...).
+        </p>
+        <div style="display: flex; flex-direction: column; gap: 14px;">
+          <div class="selector-field">
+            <label style="font-size: 12px; font-weight: 800; text-transform: uppercase;">1. Năm sản xuất</label>
+            <select id="garageYearSelect" style="width: 100%; padding: 10px; border: 1px solid #D1D5DB; border-radius: 6px; font-weight: 700;"></select>
+          </div>
+          <div class="selector-field">
+            <label style="font-size: 12px; font-weight: 800; text-transform: uppercase;">2. Hãng xe</label>
+            <select id="garageMakeSelect" style="width: 100%; padding: 10px; border: 1px solid #D1D5DB; border-radius: 6px; font-weight: 700;"></select>
+          </div>
+          <div class="selector-field">
+            <label style="font-size: 12px; font-weight: 800; text-transform: uppercase;">3. Dòng xe</label>
+            <select id="garageModelSelect" style="width: 100%; padding: 10px; border: 1px solid #D1D5DB; border-radius: 6px; font-weight: 700;"></select>
+          </div>
+          <div class="selector-field">
+            <label style="font-size: 12px; font-weight: 800; text-transform: uppercase;">4. Phiên bản / Động cơ</label>
+            <select id="garageTrimSelect" style="width: 100%; padding: 10px; border: 1px solid #D1D5DB; border-radius: 6px; font-weight: 700;"></select>
+          </div>
+          <div class="selector-field">
+            <label style="font-size: 12px; font-weight: 800; text-transform: uppercase;">5. Nhiên liệu</label>
+            <select id="garageFuelSelect" style="width: 100%; padding: 10px; border: 1px solid #D1D5DB; border-radius: 6px; font-weight: 700;">
+              <option value="Xăng">Động cơ Xăng</option>
+              <option value="Dầu (Diesel)">Động cơ Dầu (Diesel)</option>
+              <option value="Điện">Động cơ Điện</option>
+            </select>
+          </div>
+          <button class="btn btn-primary btn-block btn-lg" style="margin-top: 8px; font-weight: 900;" onclick="handleAddVehicleToGarage()">
+            Lưu xe vào Garage ngay
+          </button>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <div id="footer-container"></div>
+  <div id="floating-container"></div>
+
+  <script src="../data/vehicles.js"></script>
+  <script src="../data/products.js"></script>
+  <script src="../data/services.js"></script>
+  <script src="../data/branches.js"></script>
+  <script src="../data/brands.js"></script>
+  <script src="../data/news.js"></script>
+  <script src="../data/videos.js"></script>
+  <script src="../data/categories.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../js/garage.js"></script>
+  <script src="../js/cart.js"></script>
+  <script src="../js/booking.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/store.js"></script>
+  <script src="../js/fitment.js"></script>
+  <script src="../js/pricing.js"></script>
+  <script src="../js/search.js"></script>
+  <script src="../js/icons.js"></script>
+  <script src="../js/components.js"></script>
+  <script src="../js/layout.js"></script>
+  <script src="../js/product-card.js"></script>
+  <script src="../js/vehicle-selector.js"></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      UI.init("garage");
+      renderGarageList();
+      VehicleSelector.initInlineSelector("garage");
+      window.addEventListener("5sao:vehicle_changed", renderGarageList);
+    });
+
+    function renderGarageList() {
+      const container = document.getElementById("garageListContainer");
+      if (!container) return;
+
+      const garage = window.store.getGarage();
+      const current = window.store.getCurrentVehicle();
+
+      if (garage.length === 0) {
+        container.innerHTML = `
+          <div style="padding: 40px; text-align: center; background: #FFF; border: 1px dashed #DDD; border-radius: 8px;">
+            ${Icons.svg("car-front", { size: "2xl", cls: "ic-muted" })}
+            <h3 style="font-size: 16px; font-weight: 800;">Chưa có xe nào trong Garage</h3>
+            <p style="color: #666; font-size: 13px;">Hãy chọn cấu hình xe từ bảng bên cạnh để kích hoạt bộ lọc tương thích.</p>
+          </div>
+        `;
+        return;
+      }
+
+      let html = "";
+      garage.forEach((veh, idx) => {
+        const isActive = sameVehicle(current, veh);
+
+        html += `
+          <div class="garage-car-card ${isActive ? 'active-car' : ''}">
+            ${isActive ? `<span class="car-badge-active">${Icons.svg("star", { cls: "ic-inline ic-filled" })} Xe đang kích hoạt</span>` : ''}
+            <div class="car-avatar-box">
+              ${ICONS["car-front"]}
+            </div>
+            <div class="car-info-col">
+              <div class="car-info-title">${veh.year} ${veh.make} ${veh.model}</div>
+              <div style="font-size: 13px; color: #4B5563; font-weight: 700;">Phiên bản: ${veh.trim || "Chưa chọn"}</div>
+              
+              <div class="car-specs-grid">
+                <div class="spec-item">
+                  <span>Động cơ:</span> <strong>${veh.engine || "Chưa chọn phiên bản"}</strong>
+                </div>
+                <div class="spec-item">
+                  <span>Nhiên liệu:</span> <strong>${veh.fuel || "Chưa rõ"}</strong>
+                </div>
+                <div class="spec-item">
+                  <span>Định mức nhớt:</span> <strong style="color: #B45309;">${veh.oilCapacity ? veh.oilCapacity + " Lít" : "Chưa xác định"}</strong>
+                </div>
+                <div class="spec-item">
+                  <span>Kích thước lốp:</span> <strong>${veh.tireSize || "Chưa xác định"}</strong>
+                </div>
+              </div>
+
+              <div class="car-actions-row">
+                ${!isActive ? `
+                  <button class="btn btn-primary btn-sm" onclick="setActiveCar(${idx})">
+                    Chọn làm xe duyệt catalog
+                  </button>
+                ` : `
+                  <span style="font-size: 13px; font-weight: 800; color: #059669; display: flex; align-items: center; gap: 4px;">
+                    ${Icons.svg("check", { size: "sm" })}
+                    Đang duyệt phụ tùng theo xe này
+                  </span>
+                `}
+                <a href="service-booking.html" class="btn btn-dark btn-sm">
+                  Đặt lịch bảo dưỡng
+                </a>
+                <a href="products.html" class="btn btn-outline-dark btn-sm">
+                  Xem phụ tùng phù hợp
+                </a>
+                <button style="font-size: 12px; color: #DC2626; margin-left: auto; background: none; border: none; cursor: pointer; text-decoration: underline;" onclick="deleteCarFromGarage(${idx})">
+                  Xóa xe
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+      container.innerHTML = html;
+    }
+
+    function setActiveCar(index) {
+      const garage = window.store.getGarage();
+      if (garage[index]) {
+        window.store.setCurrentVehicle(garage[index]);
+        renderGarageList();
+        UI.showToast(`Đã chuyển sang xe: ${garage[index].make} ${garage[index].model} ${garage[index].year}!`);
+      }
+    }
+
+    function deleteCarFromGarage(index) {
+      if (confirm("Bạn có chắc muốn xóa xe này khỏi My Garage?")) {
+        window.store.removeFromGarage(index);
+        renderGarageList();
+        UI.showToast("Đã xóa xe khỏi Garage");
+      }
+    }
+
+    function handleAddVehicleToGarage() {
+      const year = document.getElementById("garageYearSelect").value;
+      const make = document.getElementById("garageMakeSelect").value;
+      const model = document.getElementById("garageModelSelect").value;
+      const trimName = document.getElementById("garageTrimSelect").value;
+      const fuel = document.getElementById("garageFuelSelect").value;
+
+      if (!year || !make || !model) {
+        alert("Vui lòng chọn đầy đủ Năm, Hãng và Dòng xe!");
+        return;
+      }
+
+      const newVehicle = VehicleSelector.readVehicle("garage");
+
+      window.store.addToGarage(newVehicle);
+      renderGarageList();
+      UI.showToast(`Đã thêm ${newVehicle.make} ${newVehicle.model} vào Garage!`);
+    }
+  </script>
+</body>
+</html>

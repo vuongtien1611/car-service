@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quy Trình Dịch Vụ - 5 Sao Car Service</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/design-system.css">
+  <link rel="stylesheet" href="../css/icons.css">
+  <link rel="stylesheet" href="../css/header.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/footer.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <style>
+    .service-detail-hero {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 36px;
+      margin-bottom: 40px;
+    }
+    .service-detail-img {
+      width: 100%;
+      height: 380px;
+      object-fit: cover;
+      border-radius: var(--radius-lg);
+    }
+    .steps-timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+    .step-card {
+      background: #FFFFFF;
+      border: 1px solid var(--color-gray-border);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+    .step-num {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-full);
+      background-color: var(--color-primary);
+      color: var(--color-dark);
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    @media (max-width: 900px) {
+      .service-detail-hero { grid-template-columns: 1fr; }
+      .service-detail-img { height: 260px; }
+    }
+  </style>
+</head>
+<body class="ds-v2">
+  <div id="header-container"></div>
+
+  <div class="container" style="padding-top: 24px;">
+    <!-- Breadcrumb -->
+    <nav class="breadcrumb-nav">
+      <a href="../index.html">Trang chủ</a>
+      <span data-icon="chevron-right" data-size="xs" class="ic-muted"></span>
+      <a href="services.html">Dịch vụ</a>
+      <span data-icon="chevron-right" data-size="xs" class="ic-muted"></span>
+      <strong id="breadcrumbServiceName">Chi tiết dịch vụ</strong>
+    </nav>
+
+    <!-- Active Vehicle Banner -->
+    <div class="active-vehicle-banner">
+      <div class="active-vehicle-info">
+        <span class="tag-viewing">Áp dụng cho xe:</span>
+        <span class="car-name"><span data-icon="car-front" class="ic-inline"></span> <span id="activeBannerCarName">Kia K3 2016 (2.0L Xăng)</span></span>
+      </div>
+      <div class="active-vehicle-actions">
+        <button onclick="UI.openVehicleModal()">Đổi xe khác <span data-icon="arrow-right"></span></button>
+      </div>
+    </div>
+
+    <!-- Hero Service Detail -->
+    <div class="service-detail-hero">
+      <img src="" id="serviceMainImg" alt="Dịch vụ" class="service-detail-img">
+      <div>
+        <div style="font-size: 13px; font-weight: 800; color: #B45309; text-transform: uppercase; margin-bottom: 8px;" id="serviceCategoryTag">
+          Bảo dưỡng động cơ
+        </div>
+        <h1 style="font-size: 28px; font-weight: 900; margin-bottom: 12px;" id="serviceTitle">
+          Thay dầu động cơ nhanh
+        </h1>
+        <p style="font-size: 14px; color: #555; line-height: 1.6; margin-bottom: 20px;" id="serviceDesc">
+          Dịch vụ thay dầu tiêu chuẩn xưởng 5 Sao...
+        </p>
+
+        <div style="background-color: #F8F9FA; border: 1px solid #E5E5E5; padding: 18px; border-radius: 8px; margin-bottom: 24px;">
+          <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+            <span>Thời gian thi công:</span>
+            <strong id="serviceDuration">~30 phút</strong>
+          </div>
+          <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+            <span>Công thợ niêm yết:</span>
+            <strong id="serviceLabor">150.000 đ</strong>
+          </div>
+          <div style="display: flex; justify-content: space-between; margin-bottom: 8px; color: #10B981; font-weight: 700;" id="serviceDiscountRow">
+            <span>Ưu đãi đặt lịch online:</span>
+            <span id="serviceDiscount"></span>
+          </div>
+          <div style="display: flex; justify-content: space-between; border-top: 1px dashed #DDD; padding-top: 8px; font-weight: 800;">
+            <span>Tiền công phải trả:</span>
+            <span id="serviceNet"></span>
+          </div>
+        </div>
+
+        <a href="" id="btnBookService" class="btn btn-primary btn-lg btn-block">
+          <span data-icon="calendar-days"></span>
+          <span>Đặt lịch dịch vụ này</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Quy trình chuẩn xưởng -->
+    <div class="section-title">
+      <h2>Quy trình kỹ thuật tiêu chuẩn tại xưởng</h2>
+    </div>
+    <div class="steps-timeline" id="stepsTimelineContainer">
+      <!-- Steps rendered via JS -->
+    </div>
+
+    <!-- Video Thực tế -->
+    <div style="margin-bottom: 60px;">
+      <h3 style="font-size: 18px; font-weight: 800; margin-bottom: 16px;">Video thực tế thao tác tại 5 Sao Car Service</h3>
+      <div class="video-box" id="serviceVideo"></div>
+    </div>
+  </div>
+
+  <div id="footer-container"></div>
+  <div id="floating-container"></div>
+
+  <script src="../data/vehicles.js"></script>
+  <script src="../data/products.js"></script>
+  <script src="../data/services.js"></script>
+  <script src="../data/branches.js"></script>
+  <script src="../data/brands.js"></script>
+  <script src="../data/news.js"></script>
+  <script src="../data/videos.js"></script>
+  <script src="../data/categories.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../js/garage.js"></script>
+  <script src="../js/cart.js"></script>
+  <script src="../js/booking.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/store.js"></script>
+  <script src="../js/fitment.js"></script>
+  <script src="../js/pricing.js"></script>
+  <script src="../js/search.js"></script>
+  <script src="../js/icons.js"></script>
+  <script src="../js/components.js"></script>
+  <script src="../js/layout.js"></script>
+  <script src="../js/product-card.js"></script>
+  <script src="../js/vehicle-selector.js"></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      UI.init("services");
+      const urlParams = new URLSearchParams(window.location.search);
+      const serviceId = urlParams.get("id") || "dv-01";
+      const service = (window.SERVICES_DATA || []).find(s => s.id === serviceId) || window.SERVICES_DATA[0];
+
+      // Populate UI
+      document.getElementById("serviceMainImg").src = service.image;
+      document.getElementById("serviceTitle").textContent = service.name;
+      document.getElementById("breadcrumbServiceName").textContent = service.name;
+      document.getElementById("serviceCategoryTag").textContent = service.categoryName;
+      document.getElementById("serviceDesc").textContent = service.shortDesc;
+      document.getElementById("serviceDuration").textContent = `~${service.durationMinutes} phút`;
+      const labor = Pricing.labor(service.id);
+      document.getElementById("serviceLabor").textContent = Pricing.money(labor.list);
+      document.getElementById("serviceDiscountRow").hidden = !labor.discount;
+      document.getElementById("serviceDiscount").textContent = `−${Pricing.money(labor.discount)}`;
+      document.getElementById("serviceNet").textContent = Pricing.money(labor.net);
+      document.getElementById("serviceVideo").innerHTML = UI.videoEmbed("", service.name, service.image);
+      document.getElementById("btnBookService").href = `service-booking.html?service=${service.id}`;
+
+      // Steps
+      const stepsContainer = document.getElementById("stepsTimelineContainer");
+      let html = "";
+      (service.steps || []).forEach((step, idx) => {
+        html += `
+          <div class="step-card">
+            <div class="step-num">${idx + 1}</div>
+            <div style="font-size: 14px; font-weight: 600; color: #374151;">${step}</div>
+          </div>
+        `;
+      });
+      stepsContainer.innerHTML = html;
+    });
+  </script>
+</body>
+</html>

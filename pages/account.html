@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tài Khoản Khách Hàng - 5 Sao Car Service</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/design-system.css">
+  <link rel="stylesheet" href="../css/icons.css">
+  <link rel="stylesheet" href="../css/header.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/footer.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <style>
+    .account-layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 32px;
+      margin-bottom: 60px;
+    }
+    .account-sidebar {
+      background: #FFFFFF;
+      border: 1px solid var(--color-gray-border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      height: fit-content;
+    }
+    .user-profile-summary {
+      text-align: center;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--color-gray-border);
+      margin-bottom: 18px;
+    }
+    .user-avatar-circle {
+      width: 70px;
+      height: 70px;
+      border-radius: var(--radius-full);
+      background-color: #FEF9C3;
+      color: var(--color-dark);
+      font-size: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 10px auto;
+      border: 2px solid var(--color-primary);
+    }
+    .acc-nav-list {
+      list-style: none;
+    }
+    .acc-nav-item {
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--color-gray-dark);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+      transition: var(--transition);
+    }
+    .acc-nav-item:hover, .acc-nav-item.active {
+      background-color: #FEFCE8;
+      color: var(--color-dark);
+      border-left: 3px solid var(--color-primary);
+    }
+
+    /* Main Tab Content Panel */
+    .acc-panel {
+      background: #FFFFFF;
+      border: 1px solid var(--color-gray-border);
+      border-radius: var(--radius-lg);
+      padding: 30px;
+    }
+    .stat-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 30px;
+    }
+    .stat-card {
+      background-color: #FAFAFA;
+      border: 1px solid #E5E5E5;
+      border-radius: var(--radius-md);
+      padding: 16px;
+      text-align: center;
+    }
+    .stat-card-num {
+      font-size: 26px;
+      font-weight: 900;
+      color: #B45309;
+      margin-bottom: 4px;
+    }
+    .stat-card-label {
+      font-size: 12px;
+      color: var(--color-gray-text);
+      font-weight: 700;
+    }
+
+    .order-history-card {
+      background: #FFFFFF;
+      border: 1px solid #E5E5E5;
+      border-radius: var(--radius-md);
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 900px) {
+      .account-layout { grid-template-columns: 1fr; }
+      .stat-cards-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body class="ds-v2">
+  <div id="header-container"></div>
+
+  <div class="container" style="padding-top: 24px;">
+    <!-- Breadcrumb -->
+    <nav class="breadcrumb-nav">
+      <a href="../index.html">Trang chủ</a>
+      <span data-icon="chevron-right" data-size="xs" class="ic-muted"></span>
+      <strong>Quản lý tài khoản cá nhân</strong>
+    </nav>
+
+    <div class="account-layout">
+      <!-- Cột Trái: Sidebar Menu -->
+      <aside class="account-sidebar">
+        <div class="user-profile-summary">
+          <div class="user-avatar-circle"><span data-icon="user-round" data-size="xl"></span></div>
+          <h3 style="font-size: 16px; font-weight: 800;" id="sidebarUserName">Anh Nguyễn Minh Đức</h3>
+          <div style="font-size: 12px; color: #666;" id="sidebarUserPhone">0912 345 678</div>
+          <span class="product-fitment-tag" style="display: inline-block; margin-top: 8px;"><span data-icon="star" class="ic-inline ic-filled"></span> Thành viên 5 Sao VIP</span>
+        </div>
+
+        <ul class="acc-nav-list">
+          <li class="acc-nav-item active" onclick="switchAccTab('overview', this)">
+            <span data-icon="layout-dashboard"></span> <span>Tổng quan tài khoản</span>
+          </li>
+          <li class="acc-nav-item" onclick="switchAccTab('orders', this)">
+            <span data-icon="package"></span> <span>Đơn hàng của tôi</span>
+          </li>
+          <li class="acc-nav-item" onclick="switchAccTab('bookings', this)">
+            <span data-icon="calendar-days"></span> <span>Lịch hẹn dịch vụ</span>
+          </li>
+          <li class="acc-nav-item" onclick="switchAccTab('garage', this)">
+            <span data-icon="car-front"></span> <span>Xe trong My Garage</span>
+          </li>
+          <li class="acc-nav-item" onclick="switchAccTab('warranty', this)">
+            <span data-icon="shield-check"></span> <span>Yêu cầu bảo hành & Đổi trả</span>
+          </li>
+          <li class="acc-nav-item" onclick="handleLogout()" style="color: #DC2626; margin-top: 20px;">
+            <span data-icon="log-out"></span> <span>Đăng xuất</span>
+          </li>
+        </ul>
+      </aside>
+
+      <!-- Cột Phải: Nội Dung Các Tab -->
+      <main class="acc-panel">
+        <!-- 1. Tab Overview -->
+        <div id="tab-overview">
+          <h2 style="font-size: 22px; font-weight: 900; margin-bottom: 20px;">
+            Chào mừng trở lại, <span id="welcomeUserName">Anh Nguyễn Minh Đức</span>!
+          </h2>
+
+          <div class="stat-cards-grid">
+            <div class="stat-card">
+              <div class="stat-card-num" id="statCarCount">2</div>
+              <div class="stat-card-label">Xe trong Garage</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card-num" id="statOrderCount">1</div>
+              <div class="stat-card-label">Đơn hàng phụ tùng</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card-num" id="statBookingCount">1</div>
+              <div class="stat-card-label">Lịch bảo dưỡng</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card-num" style="color: #10B981;">500</div>
+              <div class="stat-card-label">Điểm tích lũy VIP</div>
+            </div>
+          </div>
+
+          <!-- Thông tin cá nhân & Địa chỉ nhận hàng -->
+          <div style="background-color: #FAFAFA; border: 1px solid #E5E5E5; border-radius: var(--radius-md); padding: 20px; margin-bottom: 24px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+              <h3 style="font-size: 16px; font-weight: 800;">Thông tin cá nhân & Địa chỉ nhận hàng</h3>
+              <button class="btn btn-outline-dark btn-sm" onclick="savePersonalProfile()">Lưu thay đổi</button>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+              <div>
+                <label style="font-size: 12px; font-weight: 700; color: #555;">Họ và tên</label>
+                <input type="text" id="accInputName" value="Anh Nguyễn Minh Đức" style="width: 100%; padding: 8px 12px; border: 1px solid #DDD; border-radius: 4px; font-size: 14px;">
+              </div>
+              <div>
+                <label style="font-size: 12px; font-weight: 700; color: #555;">Số điện thoại</label>
+                <input type="tel" id="accInputPhone" value="0912 345 678" style="width: 100%; padding: 8px 12px; border: 1px solid #DDD; border-radius: 4px; font-size: 14px;">
+              </div>
+              <div style="grid-column: span 2;">
+                <label style="font-size: 12px; font-weight: 700; color: #555;">Địa chỉ mặc định nhận hàng COD</label>
+                <input type="text" id="accInputAddress" value="Số 15 ngõ 124 Hoàng Hoa Thám, Ba Đình, Hà Nội" style="width: 100%; padding: 8px 12px; border: 1px solid #DDD; border-radius: 4px; font-size: 14px;">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Tab Đơn Hàng -->
+        <div id="tab-orders" style="display: none;">
+          <h2 style="font-size: 20px; font-weight: 900; margin-bottom: 20px;">Lịch sử đơn hàng phụ tùng & phụ kiện COD</h2>
+          <div id="ordersHistoryContainer"></div>
+        </div>
+
+        <!-- 3. Tab Lịch Hẹn -->
+        <div id="tab-bookings" style="display: none;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <h2 style="font-size: 20px; font-weight: 900;">Lịch hẹn dịch vụ tại xưởng</h2>
+            <a href="service-booking.html" class="btn btn-primary btn-sm"><span data-icon="plus"></span> Đặt lịch mới</a>
+          </div>
+          <div id="bookingsHistoryContainer"></div>
+        </div>
+
+        <!-- 4. Tab Garage -->
+        <div id="tab-garage" style="display: none;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <h2 style="font-size: 20px; font-weight: 900;">Xe đã lưu trong My Garage</h2>
+            <a href="garage.html" class="btn btn-primary btn-sm">Quản lý Garage đầy đủ <span data-icon="arrow-right"></span></a>
+          </div>
+          <div id="accGarageContainer"></div>
+        </div>
+
+        <!-- 5. Tab Bảo hành & Đổi trả -->
+        <div id="tab-warranty" style="display: none;">
+          <h2 style="font-size: 20px; font-weight: 900; margin-bottom: 12px;">Gửi yêu cầu bảo hành hoặc đổi trả</h2>
+          <p style="font-size: 13px; color: #555; margin-bottom: 20px;">
+            5 Sao Car Service cam kết đổi trả sản phẩm phụ tùng trong 7 ngày nếu không lắp vừa hoặc bảo hành theo tiêu chuẩn chính hãng.
+          </p>
+          <div style="display: flex; flex-direction: column; gap: 14px; max-width: 500px;">
+            <div>
+              <label style="display: block; font-size: 13px; font-weight: 700; margin-bottom: 4px;">Mã đơn hàng hoặc mã lịch hẹn</label>
+              <input type="text" id="warrantyCode" placeholder="Ví dụ: 5S-20261128-091" style="width: 100%; padding: 10px; border: 1px solid #DDD; border-radius: 6px;">
+            </div>
+            <div>
+              <label style="display: block; font-size: 13px; font-weight: 700; margin-bottom: 4px;">Mô tả hiện tượng hoặc vấn đề gặp phải</label>
+              <textarea id="warrantyDesc" rows="3" placeholder="Mô tả chi tiết sản phẩm / dịch vụ cần hỗ trợ..." style="width: 100%; padding: 10px; border: 1px solid #DDD; border-radius: 6px;"></textarea>
+            </div>
+            <button class="btn btn-primary" onclick="submitWarrantyClaim()">Gửi yêu cầu bảo hành</button>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div id="footer-container"></div>
+  <div id="floating-container"></div>
+
+  <script src="../data/vehicles.js"></script>
+  <script src="../data/products.js"></script>
+  <script src="../data/services.js"></script>
+  <script src="../data/branches.js"></script>
+  <script src="../data/brands.js"></script>
+  <script src="../data/news.js"></script>
+  <script src="../data/videos.js"></script>
+  <script src="../data/categories.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../js/garage.js"></script>
+  <script src="../js/cart.js"></script>
+  <script src="../js/booking.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/store.js"></script>
+  <script src="../js/fitment.js"></script>
+  <script src="../js/pricing.js"></script>
+  <script src="../js/search.js"></script>
+  <script src="../js/icons.js"></script>
+  <script src="../js/components.js"></script>
+  <script src="../js/layout.js"></script>
+  <script src="../js/product-card.js"></script>
+  <script src="../js/vehicle-selector.js"></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      UI.init();
+      loadAccountData();
+      const tab = location.hash.slice(1);
+      const items = [...document.querySelectorAll(".acc-nav-item")];
+      const index = ["overview", "orders", "bookings", "garage", "warranty"].indexOf(tab);
+      if (index > 0) switchAccTab(tab, items[index]);
+    });
+
+    function loadAccountData() {
+      const user = window.store.getUser();
+      const orders = window.store.getOrders();
+      const bookings = window.store.getBookings();
+      const garage = window.store.getGarage();
+
+      // Header summary
+      if (user.name) {
+        document.getElementById("sidebarUserName").textContent = user.name;
+        document.getElementById("welcomeUserName").textContent = user.name;
+        document.getElementById("accInputName").value = user.name;
+      }
+      if (user.phone) {
+        document.getElementById("sidebarUserPhone").textContent = user.phone;
+        document.getElementById("accInputPhone").value = user.phone;
+      }
+      if (user.address) {
+        document.getElementById("accInputAddress").value = user.address;
+      }
+
+      document.getElementById("statCarCount").textContent = garage.length;
+      document.getElementById("statOrderCount").textContent = orders.length;
+      document.getElementById("statBookingCount").textContent = bookings.length;
+
+      // Render Orders List
+      renderOrdersHistory(orders);
+
+      // Render Bookings List
+      renderBookingsHistory(bookings);
+
+      // Render Garage
+      renderAccGarage(garage);
+    }
+
+    function renderOrdersHistory(orders) {
+      const container = document.getElementById("ordersHistoryContainer");
+      if (!container) return;
+
+      if (orders.length === 0) {
+        container.innerHTML = `<div style="padding: 30px; text-align: center; color: #888;">Bạn chưa có đơn hàng nào.</div>`;
+        return;
+      }
+
+      let html = "";
+      orders.forEach(o => {
+        html += `
+          <div class="order-history-card">
+            <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px;">
+              <div>
+                <strong>Mã đơn: ${o.orderCode}</strong>
+                <span style="font-size: 12px; color: #666; margin-left: 8px;">(${o.date})</span>
+              </div>
+              <span class="product-fitment-tag">${o.status || 'Đang chuẩn bị'}</span>
+            </div>
+            <div style="font-size: 13px; color: #555; margin-bottom: 8px;">
+              Giao đến: ${o.customer ? o.customer.address : 'Tại nhà'} • Vận đơn: <strong>${o.trackingNumber || 'VNPOST-8839210'}</strong>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px dashed #EEE; padding-top: 8px;">
+              <span style="font-size: 13px;">Tổng tiền thu COD: <strong style="color: #B45309;">${window.store.formatCurrency(o.total)}</strong></span>
+              <a href="order-tracking.html?orderCode=${o.orderCode}" class="btn btn-outline-dark btn-sm">Xem hành trình ${ICONS["arrow-right"]}</a>
+            </div>
+          </div>
+        `;
+      });
+      container.innerHTML = html;
+    }
+
+    function renderBookingsHistory(bookings) {
+      const container = document.getElementById("bookingsHistoryContainer");
+      if (!container) return;
+
+      if (bookings.length === 0) {
+        container.innerHTML = `<div style="padding: 30px; text-align: center; color: #888;">Bạn chưa có lịch hẹn bảo dưỡng nào.</div>`;
+        return;
+      }
+
+      container.innerHTML = bookings.map(b => `
+          <div class="order-history-card" data-booking="${escapeHtml(b.code)}">
+            <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 8px;">
+              <div>
+                <strong style="font-size: 15px;">${escapeHtml(b.service.name)}</strong>
+                <span style="font-size: 12px; color: #666; margin-left: 6px;">[${escapeHtml(b.code)}]</span>
+              </div>
+              <span class="product-fitment-tag">${escapeHtml(b.status)}</span>
+            </div>
+            <div style="font-size: 13px; color: #444; margin-bottom: 6px;">
+              Xe: <strong>${escapeHtml(b.vehicle.label)}</strong>${b.oil ? ` • Dầu: <strong>${escapeHtml(b.oil.name)}</strong>` : ""}
+            </div>
+            <div style="font-size: 13px; color: #555; margin-bottom: 6px;">
+              ${escapeHtml(b.branch.name)} • <strong>${escapeHtml(b.time)} ngày ${Booking.formatDate(b.date)}</strong>
+            </div>
+            <div style="font-size: 13px; color: #555; margin-bottom: 10px;">Khách hàng: ${escapeHtml(b.customer.name)} (${escapeHtml(b.customer.phone)})</div>
+            <div style="display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; border-top: 1px dashed #EEE; padding-top: 8px; font-size: 13px;">
+              <span>Chi phí tạm tính tại xưởng: <strong style="color: #B45309;">${Pricing.money(b.pricing.total)}</strong></span>
+              <a href="booking-success.html?code=${encodeURIComponent(b.code)}" style="font-weight: 700; text-decoration: underline;">Xem chi tiết</a>
+            </div>
+          </div>`).join("");
+    }
+
+    function renderAccGarage(garage) {
+      const container = document.getElementById("accGarageContainer");
+      if (!container) return;
+
+      let html = "";
+      garage.forEach(v => {
+        html += `
+          <div style="display: flex; justify-content: space-between; align-items: center; padding: 14px; border: 1px solid #E5E5E5; border-radius: 6px; margin-bottom: 10px;">
+            <div>
+              <strong style="font-size: 15px;">${Icons.svg("car-front", { cls: "ic-inline" })} ${v.make} ${v.model} ${v.year}</strong>
+              <div style="font-size: 12px; color: #666;">Động cơ: ${v.engine || "Chưa chọn phiên bản"} • Định mức nhớt: ${v.oilCapacity ? v.oilCapacity + "L" : "Chưa xác định"}</div>
+            </div>
+            <a href="service-booking.html" class="btn btn-primary btn-sm">Đặt lịch xưởng</a>
+          </div>
+        `;
+      });
+      container.innerHTML = html;
+    }
+
+    function switchAccTab(tabName, el) {
+      document.querySelectorAll(".acc-nav-item").forEach(item => item.classList.remove("active"));
+      el.classList.add("active");
+
+      const tabs = ["overview", "orders", "bookings", "garage", "warranty"];
+      tabs.forEach(t => {
+        const pane = document.getElementById(`tab-${t}`);
+        if (pane) pane.style.display = t === tabName ? "block" : "none";
+      });
+    }
+
+    function savePersonalProfile() {
+      const name = document.getElementById("accInputName").value;
+      const phone = document.getElementById("accInputPhone").value;
+      const address = document.getElementById("accInputAddress").value;
+
+      window.store.saveUser({
+        name: name,
+        phone: phone,
+        address: address,
+        isLoggedIn: true
+      });
+      loadAccountData();
+      UI.showToast("Đã lưu cập nhật thông tin cá nhân!");
+    }
+
+    function submitWarrantyClaim() {
+      const code = document.getElementById("warrantyCode").value.trim();
+      const desc = document.getElementById("warrantyDesc").value.trim();
+      if (!code || !desc) {
+        alert("Vui lòng điền mã đơn/lịch hẹn và mô tả vấn đề!");
+        return;
+      }
+      alert("Yêu cầu bảo hành đã được gửi tới bộ phận CSKH 5 Sao Car Service! Chúng tôi sẽ gọi lại trong 30 phút.");
+      document.getElementById("warrantyCode").value = "";
+      document.getElementById("warrantyDesc").value = "";
+    }
+
+    function handleLogout() {
+      window.store.saveUser({ isLoggedIn: false });
+      UI.showToast("Đã đăng xuất tài khoản");
+      setTimeout(() => {
+        window.location.href = "../index.html";
+      }, 500);
+    }
+  </script>
+</body>
+</html>

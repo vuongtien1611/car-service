@@ -1,0 +1,33 @@
+/* ==========================================================================
+   5 SAO CAR SERVICE — footer.css
+   Dải cam kết và footer.
+   ========================================================================== */
+
+/* ---------- 13. FOOTER ---------- */
+.ds-v2 .promise { border-block: 1px solid var(--line); }
+.ds-v2 .promise ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.ds-v2 .promise li { display: flex; align-items: center; gap: 16px; padding: 32px 24px; }
+.ds-v2 .promise li:first-child { padding-left: 0; }
+.ds-v2 .promise li + li { border-left: 1px solid var(--line); }
+.ds-v2 .promise .ic { width: var(--icon-xl); height: var(--icon-xl); stroke-width: var(--icon-stroke-display); }
+.ds-v2 .promise b { display: block; font: 700 15px var(--f-head); }
+.ds-v2 .promise span span { display: block; font-size: 13px; color: var(--ink-3); line-height: 1.45; }
+.ds-v2 .ft { background: var(--graphite); color: #a4a9b2; font-size: 13.5px; padding-top: 72px; }
+.ds-v2 .ft-grid { display: grid; grid-template-columns: 1.7fr 1fr 1fr 1.1fr 1.2fr; gap: 40px; padding-bottom: 56px; }
+.ds-v2 .ft-logo { height: 64px; width: auto; border-radius: 4px; margin-bottom: 20px; }
+.ds-v2 .ft h4 { color: #fff; font-size: 15px; font-weight: 700; margin-bottom: 18px; }
+.ds-v2 .ft p { margin-bottom: 12px; }
+.ds-v2 .ft strong { color: #fff; font-weight: 600; }
+.ds-v2 .ft li { margin-bottom: 10px; }
+.ds-v2 .ft li a:hover { color: var(--gold); }
+.ds-v2 .ft-addr li { display: flex; gap: 10px; }
+.ds-v2 .ft-addr .ic { width: var(--icon-sm); height: var(--icon-sm); color: var(--gold); margin-top: 3px; }
+.ds-v2 .ft-social { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.ds-v2 .ft-social a { height: 36px; padding: 0 14px; border: 1px solid rgba(255,255,255,.16); border-radius: var(--r); display: flex; align-items: center; font-size: 12.5px; font-weight: 600; color: #e4e6ea; }
+.ds-v2 .ft-social a:hover { border-color: var(--gold); color: var(--gold); }
+.ds-v2 .ft-hot { display: block; margin-top: 18px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.14); }
+.ds-v2 .ft-hot b { display: block; font: 800 26px var(--f-head); color: var(--gold); }
+.ds-v2 .ft-bottom { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; padding-block: 24px; border-top: 1px solid rgba(255,255,255,.1); font-size: 12.5px; }
+.ds-v2 .ft-pay { display: flex; flex-wrap: wrap; gap: 8px; }
+@media (max-width: 1599px) { .ds-v2 .ft-bottom { padding-right: 80px; } }
+.ds-v2 .ft-pay span { border: 1px solid rgba(255,255,255,.16); border-radius: 4px; padding: 4px 10px; color: #e4e6ea; font-size: 11.5px; font-weight: 600; }

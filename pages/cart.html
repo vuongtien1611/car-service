@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Giỏ Hàng Của Bạn - 5 Sao Car Service</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/design-system.css">
+  <link rel="stylesheet" href="../css/icons.css">
+  <link rel="stylesheet" href="../css/header.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/footer.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <style>
+    /* Cart Department Header */
+    .dept-hero {
+      background: linear-gradient(135deg, #171717 0%, #262626 60%, #171717 100%);
+      color: #FFFFFF;
+      padding: 32px 0 24px 0;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 24px;
+      border-bottom: 3px solid var(--color-primary);
+    }
+    .dept-hero::before {
+      content: "";
+      position: absolute;
+      top: 0; right: 0; bottom: 0; left: 0;
+      background: radial-gradient(circle at 85% 50%, rgba(245, 212, 0, 0.12) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .dept-title-wrap h1 {
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .dept-title-wrap h1 span.badge-pill {
+      background: var(--color-primary);
+      color: #171717;
+      font-size: 13px;
+      padding: 3px 10px;
+      border-radius: var(--radius-full);
+      font-weight: 800;
+    }
+
+    .cart-layout {
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 30px;
+      margin-bottom: 60px;
+    }
+    .cart-table-wrap {
+      background: #FFFFFF;
+      border: 1px solid var(--color-gray-border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    }
+    .cart-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .cart-table th, .cart-table td {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--color-gray-border);
+      font-size: 14px;
+    }
+    .cart-table th {
+      background-color: #F9FAFB;
+      font-weight: 800;
+      text-align: left;
+      text-transform: uppercase;
+      font-size: 12px;
+      letter-spacing: 0.5px;
+      color: #4B5563;
+    }
+    .cart-prod-cell {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .cart-prod-img {
+      width: 76px;
+      height: 76px;
+      object-fit: contain;
+      border-radius: var(--radius-sm);
+      background-color: #FAFAFA;
+      border: 1px solid #E5E7EB;
+      padding: 4px;
+    }
+    .cart-summary-box {
+      background-color: #FFFFFF;
+      border: 2px solid var(--color-primary);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      height: fit-content;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+      position: sticky;
+      top: 90px;
+    }
+    .coupon-box {
+      display: flex;
+      gap: 8px;
+      margin: 16px 0;
+    }
+    .coupon-box input {
+      flex: 1;
+      padding: 10px 14px;
+      border: 1px solid #D1D5DB;
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .coupon-box input:focus {
+      border-color: var(--color-primary);
+      outline: none;
+    }
+
+    @media (max-width: 900px) {
+      .cart-layout { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body class="ds-v2">
+  <div id="header-container"></div>
+
+  <!-- Department Hero Banner -->
+  <div class="dept-hero">
+    <div class="container">
+      <nav class="breadcrumb-nav" style="padding: 0 0 10px 0;">
+        <a href="../index.html" style="color: #9CA3AF;">Trang chủ</a>
+        <span data-icon="chevron-right" data-size="xs" class="ic-muted"></span>
+        <strong style="color: #F5D400;">Giỏ hàng của bạn</strong>
+      </nav>
+      <div class="dept-title-wrap">
+        <h1>
+          Giỏ Hàng Mua Sắm Phụ Tùng
+          <span class="badge-pill">Giao Hàng COD Toàn Quốc</span>
+        </h1>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+      <h2 style="font-size: 20px; font-weight: 900; color: #171717;">Danh sách phụ tùng trong đơn (<span id="cartCountTitle">1</span>)</h2>
+      <a href="products.html" class="view-all-link">Tiếp tục mua hàng <span data-icon="arrow-right"></span></a>
+    </div>
+
+    <div class="cart-layout" id="cartLayoutWrap">
+      <!-- Cột Trái: Danh sách sản phẩm -->
+      <div>
+        <div class="cart-table-wrap">
+          <table class="cart-table">
+            <thead>
+              <tr>
+                <th>Sản phẩm phụ tùng</th>
+                <th>Đơn giá</th>
+                <th style="text-align: center;">Số lượng</th>
+                <th>Thành tiền</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="cartTableBody">
+              <!-- Rendered via JS -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Trust Badges Under Cart -->
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 24px; padding: 18px; background: #FFFFFF; border: 1px solid var(--color-gray-border); border-radius: var(--radius-md);">
+          <div style="display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700;">
+            <span data-icon="shield-check" data-size="lg" class="ic-ok"></span>
+            <span>Cam kết chính hãng 100%</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700;">
+            <span data-icon="truck" data-size="lg" class="ic-warn"></span>
+            <span>Miễn phí giao hàng COD</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700;">
+            <span data-icon="refresh-cw" data-size="lg"></span>
+            <span>Đổi trả 7 ngày nếu không vừa</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cột Phải: Tổng thanh toán -->
+      <div>
+        <div class="cart-summary-box">
+          <h3 style="font-size: 18px; font-weight: 900; margin-bottom: 16px; border-bottom: 2px solid var(--color-primary); padding-bottom: 8px;">
+            Tóm tắt đơn hàng
+          </h3>
+          <div class="cost-row">
+            <span>Tạm tính hàng hóa:</span>
+            <strong id="cartSubtotalText">0 đ</strong>
+          </div>
+          <div class="cost-row">
+            <span>Phí giao hàng:</span>
+            <span style="color: #059669; font-weight: 700;">Miễn phí (COD)</span>
+          </div>
+          <div class="cost-row" id="couponRow" style="display: none; color: #DC2626;">
+            <span>Mã ưu đãi giảm giá:</span>
+            <strong id="couponDiscountText">-100.000 đ</strong>
+          </div>
+
+          <!-- Nhập mã giảm giá demo -->
+          <div class="coupon-box">
+            <input type="text" id="couponInput" placeholder="Mã giảm giá (ví dụ: 5SAO)">
+            <button class="btn btn-outline-dark btn-sm" onclick="applyCoupon()">Áp dụng</button>
+          </div>
+          <div style="font-size: 11px; color: #888; margin-top: -10px; margin-bottom: 14px;">
+            Mẹo: Nhập mã <strong>5SAO</strong> để được giảm ngay 100.000 đ
+          </div>
+
+          <div class="cost-row total">
+            <span>Tổng cộng thanh toán:</span>
+            <span id="cartFinalTotalText" style="color: #B45309; font-size: 22px; font-weight: 900;">0 đ</span>
+          </div>
+
+          <a href="checkout.html" class="btn btn-primary btn-block btn-lg" style="margin-top: 20px; font-weight: 900; display: flex; align-items: center; justify-content: center; gap: 8px;">
+            <span>Tiến hành đặt hàng COD</span>
+            <span data-icon="arrow-right"></span>
+          </a>
+          <div style="font-size: 12px; color: #6B7280; text-align: center; margin-top: 10px;">
+            Thanh toán tiền mặt khi bưu tá giao hàng tận nơi
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="footer-container"></div>
+  <div id="floating-container"></div>
+
+  <script src="../data/vehicles.js"></script>
+  <script src="../data/products.js"></script>
+  <script src="../data/services.js"></script>
+  <script src="../data/branches.js"></script>
+  <script src="../data/brands.js"></script>
+  <script src="../data/news.js"></script>
+  <script src="../data/videos.js"></script>
+  <script src="../data/categories.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../js/garage.js"></script>
+  <script src="../js/cart.js"></script>
+  <script src="../js/booking.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/store.js"></script>
+  <script src="../js/fitment.js"></script>
+  <script src="../js/pricing.js"></script>
+  <script src="../js/search.js"></script>
+  <script src="../js/icons.js"></script>
+  <script src="../js/components.js"></script>
+  <script src="../js/layout.js"></script>
+  <script src="../js/product-card.js"></script>
+  <script src="../js/vehicle-selector.js"></script>
+
+  <script>
+    let discountAmount = 0;
+
+    document.addEventListener("DOMContentLoaded", () => {
+      UI.init();
+      // Ensure there is at least 1 demo item in cart if empty so page looks active
+      if (window.store.getCartCount() === 0) {
+        window.store.addToCart("sp-01", 1);
+      }
+      renderCartPage();
+      window.addEventListener("5sao:cart_updated", renderCartPage);
+    });
+
+    function renderCartPage() {
+      const tbody = document.getElementById("cartTableBody");
+      const titleCount = document.getElementById("cartCountTitle");
+      const items = window.store.getCartItemsDetailed();
+      const count = window.store.getCartCount();
+
+      if (titleCount) titleCount.textContent = count;
+
+      if (items.length === 0) {
+        document.getElementById("cartLayoutWrap").innerHTML = `
+          <div style="grid-column: 1 / -1; text-align: center; padding: 60px 20px; background: #FFF; border: 1px dashed #DDD; border-radius: 8px;">
+            ${Icons.svg("shopping-cart", { size: "2xl", cls: "ic-muted" })}
+            <h2 style="font-size: 20px; font-weight: 800; margin-bottom: 8px;">Giỏ hàng của bạn đang trống</h2>
+            <p style="font-size: 14px; color: #666; margin-bottom: 24px;">Hãy thêm các sản phẩm phụ tùng, phụ kiện hoặc lốp xe để đặt hàng nhận tận nhà.</p>
+            <a href="products.html" class="btn btn-primary btn-lg">Khám phá sản phẩm ngay ${ICONS["arrow-right"]}</a>
+          </div>
+        `;
+        return;
+      }
+
+      let html = "";
+      items.forEach(item => {
+        const imgSrc = (item.image && /^([a-z]+:|\/)/i.test(item.image)) ? item.image : `../${item.image}`;
+        html += `
+          <tr>
+            <td>
+              <div class="cart-prod-cell">
+                <img src="${imgSrc}" alt="${item.name}" class="cart-prod-img">
+                <div>
+                  <a href="product-detail.html?id=${item.id}" style="font-weight: 800; color: #171717;">${item.name}</a>
+                  <div style="font-size: 12px; color: #6B7280; margin-top: 4px;">Mã SKU: ${item.sku || 'N/A'} • Hãng: ${item.brand || ''}</div>
+                </div>
+              </div>
+            </td>
+            <td><strong>${window.store.formatCurrency(item.price)}</strong></td>
+            <td style="text-align: center;">
+              <div class="qty-picker" style="display: inline-flex;">
+                <button aria-label="Giảm số lượng" onclick="window.store.updateCartQty('${item.id}', -1)">${Icons.svg("minus", { size: "xs" })}</button>
+                <input type="text" value="${item.qty}" readonly>
+                <button aria-label="Tăng số lượng" onclick="window.store.updateCartQty('${item.id}', 1)">${Icons.svg("plus", { size: "xs" })}</button>
+              </div>
+            </td>
+            <td><strong style="color: #B45309; font-size: 15px;">${window.store.formatCurrency(item.itemTotal)}</strong></td>
+            <td style="text-align: right;">
+              <button style="color: #9CA3AF; font-size: 18px; cursor: pointer; background: none; border: none; padding: 4px;" onclick="window.store.removeFromCart('${item.id}')" title="Xóa" aria-label="Xóa sản phẩm">${ICONS["trash-2"]}</button>
+            </td>
+          </tr>
+        `;
+      });
+      tbody.innerHTML = html;
+
+      updateSummary();
+    }
+
+    function updateSummary() {
+      const subtotal = window.store.getCartTotal();
+      const finalTotal = Math.max(0, subtotal - discountAmount);
+
+      document.getElementById("cartSubtotalText").textContent = window.store.formatCurrency(subtotal);
+      document.getElementById("cartFinalTotalText").textContent = window.store.formatCurrency(finalTotal);
+    }
+
+    function applyCoupon() {
+      const val = document.getElementById("couponInput").value.trim().toUpperCase();
+      if (val === "5SAO" || val === "GIAM20") {
+        discountAmount = 100000;
+        document.getElementById("couponRow").style.display = "flex";
+        document.getElementById("couponDiscountText").textContent = "-100.000 đ";
+        updateSummary();
+        UI.showToast("Áp dụng mã giảm giá 100.000 đ thành công!");
+      } else {
+        alert("Mã ưu đãi không hợp lệ. Vui lòng nhập '5SAO' để thử!");
+      }
+    }
+  </script>
+</body>
+</html>

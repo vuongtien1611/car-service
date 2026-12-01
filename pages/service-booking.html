@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đặt Lịch Bảo Dưỡng & Thay Dầu Định Mức Chuẩn Xe - 5 Sao Car Service</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/design-system.css">
+  <link rel="stylesheet" href="../css/icons.css">
+  <link rel="stylesheet" href="../css/header.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/footer.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <style>
+    /* Booking Department Header */
+    .dept-hero {
+      background: linear-gradient(135deg, #171717 0%, #262626 60%, #171717 100%);
+      color: #FFFFFF;
+      padding: 36px 0 28px 0;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 24px;
+      border-bottom: 3px solid var(--color-primary);
+    }
+    .dept-hero::before {
+      content: "";
+      position: absolute;
+      top: 0; right: 0; bottom: 0; left: 0;
+      background: radial-gradient(circle at 85% 50%, rgba(245, 212, 0, 0.12) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .dept-title-wrap h1 {
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .dept-title-wrap h1 span.badge-pill {
+      background: var(--color-primary);
+      color: #171717;
+      font-size: 13px;
+      padding: 3px 10px;
+      border-radius: var(--radius-full);
+      font-weight: 800;
+    }
+    .dept-title-wrap p {
+      font-size: 14px;
+      color: #D1D5DB;
+      max-width: 680px;
+      line-height: 1.5;
+    }
+
+    .booking-layout {
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 32px;
+      margin-bottom: 60px;
+    }
+    .booking-step-section {
+      background: #FFFFFF;
+      border: 1px solid var(--color-gray-border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    }
+    .booking-step-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .step-circle {
+      width: 34px;
+      height: 34px;
+      background-color: var(--color-primary);
+      color: #171717;
+      font-weight: 900;
+      border-radius: var(--radius-full);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+    .booking-step-title {
+      font-size: 18px;
+      font-weight: 900;
+      color: #171717;
+    }
+
+    /* Car selected box */
+    .booking-car-card {
+      background: linear-gradient(180deg, #FFFDF0 0%, #FFFFFF 100%);
+      border: 2px solid var(--color-primary);
+      border-radius: var(--radius-md);
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 8px rgba(245, 212, 0, 0.15);
+    }
+
+    /* Oil selection cards */
+    .oil-option-card {
+      border: 1px solid var(--color-gray-border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 12px;
+      cursor: pointer;
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      transition: var(--transition);
+      background: #FFFFFF;
+    }
+    .oil-option-card:hover, .oil-option-card.selected {
+      border-color: var(--color-primary);
+      background-color: #FEFCE8;
+      box-shadow: 0 2px 8px rgba(245, 212, 0, 0.2);
+    }
+    .oil-option-card input[type="radio"] {
+      accent-color: #171717;
+      transform: scale(1.3);
+      cursor: pointer;
+    }
+
+    /* Branch option */
+    .branch-radio-card {
+      border: 1px solid var(--color-gray-border);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: #FFFFFF;
+      transition: var(--transition);
+    }
+    .branch-radio-card:hover, .branch-radio-card.selected {
+      border-color: var(--color-primary);
+      background-color: #FEFCE8;
+    }
+    .branch-radio-card input[type="radio"] {
+      accent-color: #171717;
+      transform: scale(1.2);
+    }
+
+    /* Time slots grid */
+    .time-slots-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .time-slot-btn {
+      padding: 10px 8px;
+      font-size: 13px;
+      font-weight: 700;
+      border: 1px solid var(--color-gray-border);
+      border-radius: var(--radius-sm);
+      text-align: center;
+      cursor: pointer;
+      background: #FFFFFF;
+      transition: var(--transition);
+    }
+    .time-slot-btn:hover, .time-slot-btn.selected {
+      border-color: #171717;
+      background-color: var(--color-primary);
+      color: #171717;
+    }
+
+    /* Sticky Summary sidebar */
+    .booking-summary-sticky {
+      background: #FFFFFF;
+      border: 2px solid var(--color-primary);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      position: sticky;
+      top: 90px;
+      height: fit-content;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+    }
+
+    @media (max-width: 900px) {
+      .booking-layout { grid-template-columns: 1fr; }
+      .time-slots-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body class="ds-v2">
+  <div id="header-container"></div>
+
+  <!-- Department Hero Banner -->
+  <div class="dept-hero">
+    <div class="container">
+      <nav class="breadcrumb-nav" style="padding: 0 0 12px 0;">
+        <a href="../index.html" style="color: #9CA3AF;">Trang chủ</a>
+        <span data-icon="chevron-right" data-size="xs" class="ic-muted"></span>
+        <a href="services.html" style="color: #9CA3AF;">Dịch vụ gara</a>
+        <span data-icon="chevron-right" data-size="xs" class="ic-muted"></span>
+        <strong style="color: #F5D400;">Đặt lịch dịch vụ & Tự động tính định mức</strong>
+      </nav>
+      <div class="dept-title-wrap">
+        <h1>
+          Đặt Lịch Xưởng & Thay Dầu Định Mức Chuẩn Xe
+          <span class="badge-pill">Đặt Hẹn Giữ Chỗ</span>
+        </h1>
+        <p>Hệ thống tự động tính toán định mức dung tích nhớt theo thông số từng dòng xe, <span data-promo="on">miễn phí công thay dầu khi đặt lịch trực tuyến trước.</span><span data-promo="off" hidden>báo giá rõ tiền dầu và tiền công trước khi làm.</span></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- Notice Demo -->
+    <div style="background-color: #FEF3C7; border-left: 4px solid #F59E0B; padding: 14px 18px; border-radius: 6px; font-size: 13px; color: #92400E; margin-bottom: 24px; display: flex; align-items: center; gap: 10px;">
+      <span data-icon="info" class="ic-warn"></span>
+      <div>
+        <strong>Dữ liệu định mức kỹ thuật tự động:</strong> Chi phí được tính chính xác dựa theo đời xe của bạn. Thanh toán linh hoạt tại xưởng sau khi kiểm tra và nghiệm thu xe, cam kết không phát sinh phụ phí.
+      </div>
+    </div>
+
+    <div class="booking-layout">
+      <!-- Cột Trái: Các bước Đặt lịch -->
+      <div>
+        <!-- BƯỚC 1: XÁC NHẬN XE & ĐỊNH MỨC KỸ THUẬT -->
+        <div class="booking-step-section">
+          <div class="booking-step-header">
+            <div class="step-circle">1</div>
+            <h3 class="booking-step-title">Xác nhận cấu hình xe & Định mức kỹ thuật</h3>
+          </div>
+          <div class="booking-car-card">
+            <div>
+              <div style="font-size: 18px; font-weight: 900; color: #171717;" id="bookingCarTitle">
+                Kia K3 2016 (2.0L Xăng)
+              </div>
+              <div style="font-size: 13px; color: #4B5563; margin-top: 4px;">
+                Định mức nhớt động cơ: <strong style="color: #B45309; font-size: 14px;" id="bookingOilCapacity">4.0 Lít</strong> • Cấp độ nhớt: <strong>kỹ thuật viên xác nhận theo xe</strong>
+              </div>
+            </div>
+            <button class="btn btn-outline-dark btn-sm" onclick="UI.openVehicleModal()">
+              Đổi xe khác <span data-icon="arrow-right"></span>
+            </button>
+          </div>
+        </div>
+
+        <!-- BƯỚC 2: CHỌN GÓI DỊCH VỤ -->
+        <div class="booking-step-section">
+          <div class="booking-step-header">
+            <div class="step-circle">2</div>
+            <h3 class="booking-step-title">Gói dịch vụ gara</h3>
+          </div>
+          <select id="bookingServiceSelect" style="width: 100%; padding: 12px; font-size: 15px; font-weight: 700; border: 1px solid #D1D5DB; border-radius: 6px; cursor: pointer;" onchange="handleServiceChange(this.value)">
+            <option value="dv-01" selected>Thay dầu động cơ nhanh (Theo định mức lít xe)</option>
+            <option value="dv-02">Bảo dưỡng định kỳ toàn diện (30 hạng mục tiêu chuẩn)</option>
+            <option value="dv-03">Thay lốp & Cân bằng động mâm bấm chì</option>
+            <option value="dv-04">Chăm sóc nội thất chuyên sâu & Khử mùi Ozone</option>
+          </select>
+        </div>
+
+        <!-- BƯỚC 3: CHỌN LOẠI DẦU NHỚT / VẬT TƯ -->
+        <div class="booking-step-section" id="oilSection">
+          <div class="booking-step-header">
+            <div class="step-circle">3</div>
+            <div>
+              <h3 class="booking-step-title">Chọn nhãn hiệu dầu nhớt chính hãng</h3>
+              <p style="font-size: 12px; color: #6B7280;">Định mức xe của bạn: <strong id="carCapacitySub">4.0 Lít</strong> (Đơn giá tính theo dung tích thực tế)</p>
+            </div>
+          </div>
+          <div id="bookingOilOptions">
+            <!-- 3 loại dầu nhớt chuẩn -->
+          </div>
+        </div>
+
+        <!-- BƯỚC 4: CHỌN CƠ SỞ GARAGE -->
+        <div class="booking-step-section">
+          <div class="booking-step-header">
+            <div class="step-circle">4</div>
+            <h3 class="booking-step-title">Chọn chi nhánh xưởng dịch vụ gần bạn</h3>
+          </div>
+          <div id="bookingBranchesList">
+            <!-- Long Biên & Cầu Diễn -->
+          </div>
+        </div>
+
+        <!-- BƯỚC 5: CHỌN NGÀY & GIỜ HẸN -->
+        <div class="booking-step-section">
+          <div class="booking-step-header">
+            <div class="step-circle">5</div>
+            <h3 class="booking-step-title">Chọn ngày & khung giờ tiếp nhận xe</h3>
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px;">
+            <div>
+              <label style="display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px;">Ngày đặt hẹn</label>
+              <input type="date" id="bookingDateInput" style="width: 100%; padding: 10px; border: 1px solid #D1D5DB; border-radius: 6px; font-size: 14px; font-weight: 600;">
+            </div>
+            <div>
+              <label style="display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px;">Khung giờ tiếp nhận</label>
+              <input type="text" id="selectedTimeSlotInput" value="08:30 Sáng" readonly style="width: 100%; padding: 10px; border: 1px solid #D1D5DB; border-radius: 6px; font-size: 14px; font-weight: 700; background: #F3F4F6;">
+            </div>
+          </div>
+          <label style="display: block; font-size: 12px; color: #6B7280; margin-bottom: 6px;">Khung giờ còn chỗ tiếp nhận trong ngày:</label>
+          <div class="time-slots-grid">
+            <div class="time-slot-btn selected" onclick="selectTimeSlot('08:30 Sáng', this)">08:30 Sáng</div>
+            <div class="time-slot-btn" onclick="selectTimeSlot('09:30 Sáng', this)">09:30 Sáng</div>
+            <div class="time-slot-btn" onclick="selectTimeSlot('10:30 Sáng', this)">10:30 Sáng</div>
+            <div class="time-slot-btn" onclick="selectTimeSlot('11:30 Trưa', this)">11:30 Trưa</div>
+            <div class="time-slot-btn" onclick="selectTimeSlot('14:00 Chiều', this)">14:00 Chiều</div>
+            <div class="time-slot-btn" onclick="selectTimeSlot('15:00 Chiều', this)">15:00 Chiều</div>
+            <div class="time-slot-btn" onclick="selectTimeSlot('16:00 Chiều', this)">16:00 Chiều</div>
+            <div class="time-slot-btn" onclick="selectTimeSlot('17:00 Chiều', this)">17:00 Chiều</div>
+          </div>
+        </div>
+
+        <!-- BƯỚC 6: THÔNG TIN KHÁCH HÀNG -->
+        <div class="booking-step-section">
+          <div class="booking-step-header">
+            <div class="step-circle">6</div>
+            <h3 class="booking-step-title">Thông tin khách hàng & Ghi chú xe</h3>
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 14px;">
+            <div>
+              <label style="display: block; font-size: 13px; font-weight: 700; margin-bottom: 4px;">Họ và tên chủ xe *</label>
+              <input type="text" id="custNameInput" value="Anh Nguyễn Minh Đức" style="width: 100%; padding: 10px; border: 1px solid #D1D5DB; border-radius: 6px; font-size: 14px;">
+            </div>
+            <div>
+              <label style="display: block; font-size: 13px; font-weight: 700; margin-bottom: 4px;">Số điện thoại liên hệ *</label>
+              <input type="tel" id="custPhoneInput" value="0912 345 678" style="width: 100%; padding: 10px; border: 1px solid #D1D5DB; border-radius: 6px; font-size: 14px;">
+            </div>
+          </div>
+          <div>
+            <label style="display: block; font-size: 13px; font-weight: 700; margin-bottom: 4px;">Biển số xe & Yêu cầu kỹ thuật cần kiểm tra thêm</label>
+            <textarea id="custNoteInput" rows="2" placeholder="Ví dụ: Biển 30F-889.21, xe đi tốc độ 80km/h bị rung nhẹ vô lăng..." style="width: 100%; padding: 10px; border: 1px solid #D1D5DB; border-radius: 6px; font-size: 13px;"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cột Phải: Bảng tính giá Sticky Summary -->
+      <div>
+        <div class="booking-summary-sticky">
+          <h3 style="font-size: 18px; font-weight: 900; margin-bottom: 16px; border-bottom: 2px solid var(--color-primary); padding-bottom: 8px;">
+            Chi tiết lịch hẹn & Chi phí
+          </h3>
+          <div style="margin-bottom: 14px; font-size: 13px;">
+            <div style="color: #6B7280;">Dòng xe tiếp nhận:</div>
+            <strong id="sumCarText">Kia K3 2016 (2.0L Xăng)</strong>
+          </div>
+          <div style="margin-bottom: 14px; font-size: 13px;">
+            <div style="color: #6B7280;">Hạng mục dịch vụ:</div>
+            <strong id="sumServiceText">Thay dầu động cơ nhanh</strong>
+          </div>
+          <div style="margin-bottom: 14px; font-size: 13px;" id="sumOilWrap">
+            <div style="color: #6B7280;">Vật tư dầu nhớt lựa chọn:</div>
+            <strong id="sumOilName">Castrol MAGNATEC 5W-30</strong>
+            <div style="color: #B45309; font-weight: 700;" id="sumOilLiters">Định mức: 4.0 Lít</div>
+          </div>
+          <div style="margin-bottom: 14px; font-size: 13px;">
+            <div style="color: #6B7280;">Cơ sở xưởng thực hiện:</div>
+            <strong id="sumBranchText">Gara 5 Sao - Long Biên</strong>
+          </div>
+
+          <div style="border-top: 1px dashed #E5E5E5; padding-top: 14px; margin-top: 14px;">
+            <div class="cost-row"><span id="sumMaterialLabel">Tiền dầu:</span><strong id="sumOilCost"></strong></div>
+            <div class="cost-row"><span>Vật tư chọn thêm:</span><span id="sumMaterialCost"></span></div>
+            <div class="cost-row"><span>Tiền công niêm yết:</span><span id="sumLaborCost"></span></div>
+            <div class="cost-row" id="sumDiscountRow" style="color: #059669; font-weight: 700;"><span>Ưu đãi đặt lịch online:</span><span id="sumDiscount"></span></div>
+            <div class="cost-row total">
+              <span>Tổng chi phí tại xưởng:</span>
+              <span id="sumFinalTotal" style="color: #B45309; font-size: 22px; font-weight: 900;"></span>
+            </div>
+            <div id="sumEstimateNote" style="font-size: 12px; color: #92400E;" hidden>Tạm tính theo 1 can 4 lít vì chưa biết định mức dầu của xe.</div>
+          </div>
+
+          <div id="bookingErrors" role="alert" style="margin-top: 14px; font-size: 13px; color: #B91C1C;"></div>
+          <button class="btn btn-primary btn-block btn-lg" style="margin-top: 20px; font-weight: 900; display: flex; align-items: center; justify-content: center; gap: 8px;" onclick="submitBooking()">
+            <span data-icon="check"></span>
+            <span>Xác nhận đặt lịch hẹn</span>
+          </button>
+          <div style="font-size: 11px; color: #6B7280; text-align: center; margin-top: 10px;">
+            Không trừ tiền trước • Kiểm tra nghiệm thu xe mới thanh toán
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="footer-container"></div>
+  <div id="floating-container"></div>
+
+  <script src="../data/vehicles.js"></script>
+  <script src="../data/products.js"></script>
+  <script src="../data/services.js"></script>
+  <script src="../data/branches.js"></script>
+  <script src="../data/brands.js"></script>
+  <script src="../data/news.js"></script>
+  <script src="../data/videos.js"></script>
+  <script src="../data/categories.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../js/garage.js"></script>
+  <script src="../js/cart.js"></script>
+  <script src="../js/booking.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/store.js"></script>
+  <script src="../js/fitment.js"></script>
+  <script src="../js/pricing.js"></script>
+  <script src="../js/search.js"></script>
+  <script src="../js/icons.js"></script>
+  <script src="../js/components.js"></script>
+  <script src="../js/layout.js"></script>
+  <script src="../js/product-card.js"></script>
+  <script src="../js/vehicle-selector.js"></script>
+
+  <script>
+    let currentService = null;
+    let selectedOil = null;
+    let selectedBranch = null;
+
+    document.addEventListener("DOMContentLoaded", () => {
+      UI.init("services");
+      Pricing.apply();
+
+      const tomorrow = new Date();
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      const dateInput = document.getElementById("bookingDateInput");
+      dateInput.min = Booking.isoDate();
+      dateInput.value = Booking.isoDate(tomorrow);
+
+      const user = window.store.getUser();
+      document.getElementById("custNameInput").value = user.name || "";
+      document.getElementById("custPhoneInput").value = user.phone || "";
+
+      renderBranchesList();
+
+      const params = new URLSearchParams(window.location.search);
+      const product = (window.PRODUCTS_DATA || []).find(p => p.id === params.get("product"));
+      if (product) document.getElementById("custNoteInput").value = `Lắp đặt: ${product.name} (SKU ${product.sku})`;
+      handleServiceChange(params.get("service") || "dv-01", params.get("oilId"));
+
+      window.addEventListener("5sao:vehicle_changed", () => handleServiceChange(currentService.id, selectedOil?.id));
+    });
+
+    function renderBranchesList() {
+      const branches = window.BRANCHES_DATA || [];
+      const container = document.getElementById("bookingBranchesList");
+      if (!container) return;
+
+      selectedBranch = branches[0];
+      container.innerHTML = branches.map((b, idx) => `
+        <div class="branch-radio-card ${idx === 0 ? 'selected' : ''}" onclick="selectBranch('${b.id}', this)">
+          <input type="radio" name="branchOption" value="${b.id}" ${idx === 0 ? 'checked' : ''}>
+          <div>
+            <strong style="font-size: 14px;">${b.name}</strong>
+            <div style="font-size: 12px; color: #555;">${b.address}</div>
+          </div>
+        </div>`).join("");
+      document.getElementById("sumBranchText").textContent = selectedBranch.name;
+    }
+
+    function selectBranch(branchId, element) {
+      document.querySelectorAll(".branch-radio-card").forEach(el => el.classList.remove("selected"));
+      element.classList.add("selected");
+      element.querySelector('input[type="radio"]').checked = true;
+      selectedBranch = window.BRANCHES_DATA.find(b => b.id === branchId);
+      document.getElementById("sumBranchText").textContent = selectedBranch.name;
+    }
+
+    function handleServiceChange(serviceId, preferredOilId) {
+      const vehicle = window.store.getCurrentVehicle();
+      currentService = Pricing.service(serviceId) || window.SERVICES_DATA[0];
+      document.getElementById("bookingServiceSelect").value = currentService.id;
+
+      const capacity = Fitment.resolve(vehicle).oilCapacity;
+      const capacityText = capacity ? `${capacity} Lít` : "Chưa xác định (chọn phiên bản xe)";
+      const label = Booking.vehicleSnapshot(vehicle).label;
+      document.getElementById("bookingCarTitle").textContent = label;
+      document.getElementById("bookingOilCapacity").textContent = capacityText;
+      document.getElementById("carCapacitySub").textContent = capacityText;
+      document.getElementById("sumCarText").textContent = label;
+      document.getElementById("sumServiceText").textContent = currentService.name;
+
+      const isOil = !!currentService.isOilService;
+      document.getElementById("oilSection").style.display = isOil ? "block" : "none";
+      document.getElementById("sumOilWrap").style.display = isOil ? "block" : "none";
+      if (isOil) renderOilChoices(preferredOilId);
+      else {
+        selectedOil = null;
+        updateSummary();
+      }
+    }
+
+    function renderOilChoices(preferredOilId) {
+      const vehicle = window.store.getCurrentVehicle();
+      const options = Pricing.service("dv-01").oilOptions;
+      selectedOil = options.find(o => o.id === preferredOilId) || options[0];
+
+      document.getElementById("bookingOilOptions").innerHTML = options.map(oil => {
+        const calc = Pricing.oil(oil.id, vehicle);
+        const checked = oil.id === selectedOil.id;
+        return `
+          <div class="oil-option-card ${checked ? 'selected' : ''}" onclick="selectBookingOil('${oil.id}', this)">
+            <input type="radio" name="bookingOilOption" value="${oil.id}" ${checked ? 'checked' : ''}>
+            <div style="flex: 1;">
+              <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px;">
+                <strong style="font-size: 15px;">${oil.name}</strong>
+                <span style="font-size: 16px; font-weight: 800; color: #B45309; white-space: nowrap;">${Pricing.money(calc.cost)}</span>
+              </div>
+              <div style="font-size: 12px; color: #555; margin: 2px 0;">${oil.badge}</div>
+              <div style="font-size: 11px; color: #4B5563; font-weight: 600;">${calc.capacityKnown ? `Tính theo định mức ${calc.liters} lít` : `Tạm tính 1 can ${calc.liters} lít`}</div>
+            </div>
+          </div>`;
+      }).join("");
+      updateSummary();
+    }
+
+    function selectBookingOil(oilId, element) {
+      document.querySelectorAll(".oil-option-card").forEach(el => el.classList.remove("selected"));
+      element.classList.add("selected");
+      element.querySelector('input[type="radio"]').checked = true;
+      selectedOil = Pricing.service("dv-01").oilOptions.find(o => o.id === oilId);
+      updateSummary();
+    }
+
+    function currentQuote() {
+      return Pricing.quote({ serviceId: currentService.id, oilId: selectedOil?.id, vehicle: window.store.getCurrentVehicle() });
+    }
+
+    function updateSummary() {
+      const { oil, pricing } = currentQuote();
+      const set = (id, text) => { document.getElementById(id).textContent = text; };
+      if (oil) {
+        set("sumOilName", oil.name);
+        set("sumOilLiters", oil.capacityKnown ? `Định mức theo xe: ${oil.liters} Lít` : `Tạm tính: ${oil.liters} Lít`);
+      }
+      document.getElementById("sumOilCost").parentElement.style.display = oil ? "" : "none";
+      set("sumOilCost", Pricing.money(pricing.oil));
+      set("sumMaterialCost", Pricing.money(pricing.materials));
+      set("sumLaborCost", Pricing.money(pricing.labor));
+      document.getElementById("sumDiscountRow").style.display = pricing.discount ? "" : "none";
+      set("sumDiscount", `−${Pricing.money(pricing.discount)}`);
+      set("sumFinalTotal", Pricing.money(pricing.total));
+      document.getElementById("sumEstimateNote").hidden = !pricing.estimated;
+    }
+
+    function selectTimeSlot(slot, btn) {
+      document.querySelectorAll(".time-slot-btn").forEach(b => b.classList.remove("selected"));
+      btn.classList.add("selected");
+      document.getElementById("selectedTimeSlotInput").value = slot;
+    }
+
+    function submitBooking() {
+      const { oil, pricing } = currentQuote();
+      const result = Booking.create({
+        service: { id: currentService.id, name: currentService.name },
+        vehicle: window.store.getCurrentVehicle(),
+        branch: selectedBranch,
+        date: document.getElementById("bookingDateInput").value,
+        time: document.getElementById("selectedTimeSlotInput").value,
+        customer: {
+          name: document.getElementById("custNameInput").value,
+          phone: document.getElementById("custPhoneInput").value,
+          note: document.getElementById("custNoteInput").value
+        },
+        oil: oil ? { id: oil.id, name: oil.name, liters: oil.liters } : null,
+        pricing
+      });
+      const errors = document.getElementById("bookingErrors");
+      if (!result.ok) {
+        errors.innerHTML = result.errors.map(e => `<div>• ${escapeHtml(e)}</div>`).join("");
+        return;
+      }
+      errors.innerHTML = "";
+      window.location.href = `booking-success.html?code=${encodeURIComponent(result.booking.code)}`;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Motion Design - Xem thử hiệu ứng - 5 Sao Car Service</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/design-system.css">
+  <link rel="stylesheet" href="../css/icons.css">
+  <link rel="stylesheet" href="../css/header.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/footer.css">
+  <link rel="stylesheet" href="../css/home.css">
+  <link rel="stylesheet" href="../css/products.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/motion.css">
+  <script src="../js/motion.js"></script>
+  <style>
+    /* Chỉ dành cho trang demo */
+    .md-intro { background: var(--graphite); color: #fff; padding-block: 44px 48px; }
+    .md-intro h1 { font-size: clamp(30px, 3.6vw, 52px); font-weight: 800; letter-spacing: -.03em; margin-top: 20px; }
+    .md-intro p { margin-top: 12px; max-width: 720px; color: #bcc0c8; }
+    .md-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+    .md-live { margin-top: 22px; padding: 18px 20px; border: 1px solid rgba(255,255,255,.16); border-radius: var(--r-lg); max-width: 880px; }
+    .md-live b { font: 700 16px var(--f-head); }
+    .md-live div { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .md-live a { padding: 8px 16px; border-radius: 99px; border: 1px solid rgba(255,255,255,.22); font-size: 13.5px; font-weight: 600; }
+    .md-live a:hover { border-color: var(--gold); color: var(--gold); }
+    .md-alert { margin-top: 18px; max-width: 880px; padding: 14px 18px; border-radius: var(--r); background: #fdf3dc; color: #6b3f00; font-size: 14px; }
+
+    .md-bar { position: sticky; top: 140px; z-index: 60; background: #fff; border-bottom: 1px solid var(--line); }
+    .ds-v2.m-scrolled .md-bar { top: 120px; }
+    .motion .md-bar { transition: top var(--m-mid) var(--m-ease); }
+    .md-bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-block: 10px; }
+    .md-bar nav { display: flex; gap: 22px; overflow-x: auto; scrollbar-width: none; font: 700 13.5px var(--f-head); white-space: nowrap; }
+    .md-bar nav a { padding-block: 6px; color: var(--ink-3); }
+    .md-bar nav a:hover { color: var(--ink); }
+    .md-toggles { display: flex; gap: 16px; font-size: 13px; font-weight: 600; white-space: nowrap; }
+    .md-toggles label { display: flex; align-items: center; gap: 7px; cursor: pointer; }
+    .md-toggles input { width: 16px; height: 16px; accent-color: var(--ink); }
+
+    .md-sec { padding-block: 72px; scroll-margin-top: 180px; border-bottom: 1px solid var(--line); }
+    .md-sec.alt { background: var(--mist); }
+    .md-note { margin-top: 10px; color: var(--ink-3); max-width: 760px; }
+    .md-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .md-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+    .md-tile { min-height: 150px; display: flex; flex-direction: column; justify-content: flex-end; padding: 20px; border-radius: var(--r-lg); background: #fff; border: 1px solid var(--line); }
+    .md-tile b { font: 800 18px var(--f-head); }
+    .md-tile span { font-size: 12.5px; color: var(--ink-3); }
+    .md-tile.dark { background: var(--graphite); color: #fff; border-color: var(--graphite); }
+    .md-tile.dark span { color: #a9aeb7; }
+    .md-card { background: #fff; border: 1px solid var(--line); border-radius: var(--r-lg); padding: 24px; }
+    .md-card h3 { font-size: 17px; font-weight: 700; margin-bottom: 14px; }
+    .md-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+
+    .md-shop { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 24px; align-items: start; }
+    .md-filters { background: #fff; border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; }
+    .md-shop .pgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 14px; }
+    .md-shop .pgrid.is-list { grid-template-columns: 1fr; }
+
+    .md-detail { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: start; }
+    .md-detail .pd-gallery { position: static; }
+    .md-detail .stabs { background: none; margin-top: 28px; }
+    .md-detail .stabs > div { display: flex; gap: 28px; overflow-x: auto; scrollbar-width: none; }
+    .md-pane { padding-block: 18px; font-size: 14px; color: var(--ink-2); min-height: 150px; }
+    .md-pane table { width: 100%; }
+
+    .md-steps { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 12px; font: 700 14px var(--f-head); color: var(--ink-3); }
+    .md-steps [aria-current="true"] { color: var(--ink); }
+    .md-options { display: grid; gap: 10px; margin-block: 20px; }
+    .md-options .branch-radio-card { display: flex; justify-content: space-between; gap: 16px; padding: 16px 18px; border: 2px solid var(--line); border-radius: var(--r-lg); background: #fff; text-align: left; font-weight: 600; width: 100%; }
+    .md-options .branch-radio-card.selected { border-color: var(--ink); box-shadow: inset 5px 0 0 var(--gold); }
+    .md-sum { display: grid; gap: 8px; margin-block: 18px; padding: 20px; border-radius: var(--r-lg); background: var(--graphite); color: #aeb3bc; }
+    .md-sum div { display: flex; justify-content: space-between; gap: 16px; }
+    .md-sum b { color: #fff; }
+    .md-sum .total { padding-top: 12px; border-top: 1px solid rgba(255,255,255,.16); }
+    .md-sum .total b { color: var(--gold); font: 800 28px var(--f-head); }
+    .ds-v2 .success-icon-wrap .ic { width: var(--icon-display); height: var(--icon-display); stroke-width: var(--icon-stroke-bold); }
+    .success-icon-wrap { width: 76px; height: 76px; margin: 10px auto 18px; display: grid; place-items: center; border-radius: 50%; border: 2px solid #10b981; background: #ecfdf5; color: #10b981; font-size: 36px; }
+    .md-done { text-align: center; padding-block: 12px; }
+
+    .md-account { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 16px; }
+    .acc-nav-list { list-style: none; }
+    .acc-nav-item { padding: 12px 14px; border-radius: var(--r); font-weight: 600; font-size: 14px; cursor: pointer; border-left: 3px solid transparent; }
+    .acc-nav-item.active { background: #fffbe0; border-left-color: var(--gold); }
+    .acc-panel { min-height: 190px; border: 1px solid var(--line); border-radius: var(--r-lg); padding: 20px; background: #fff; }
+
+    .md-icons.hd-actions { margin: 0; flex-wrap: wrap; gap: 8px; }
+    .md-icons .hd-act { border: 1px solid var(--line); border-radius: var(--r); padding: 0 18px; height: 58px; background: #fff; }
+    .md-icons .hd-act:last-child { padding-right: 18px; }
+
+    .md-frame { position: relative; overflow: hidden; border-radius: var(--r-lg); height: 320px; background: var(--graphite); }
+    .md-frame img { width: 100%; height: 100%; object-fit: cover; }
+    .md-banner { height: 360px; display: grid; }
+    .md-banner img { position: absolute; inset: 0; }
+    .md-banner div { position: relative; align-self: end; padding: 28px; color: #fff; background: linear-gradient(0deg, rgba(8,9,11,.9), rgba(8,9,11,0)); }
+    .md-banner b { font: 800 24px var(--f-head); }
+    .md-carousel { height: 320px; border-radius: var(--r-lg); background: var(--graphite); }
+    .md-carousel img { width: 100%; height: 100%; object-fit: cover; }
+    .md-dots { position: absolute; z-index: 3; left: 0; right: 0; bottom: 14px; display: flex; justify-content: center; gap: 8px; }
+    .md-dots button { width: 30px; height: 6px; border-radius: 6px; background: rgba(255,255,255,.45); }
+    .md-dots button[aria-current="true"] { background: var(--gold); }
+    .md-arrow { position: absolute; z-index: 3; top: 50%; translate: 0 -50%; width: 42px; height: 42px; display: grid; place-items: center; border-radius: 50%; background: rgba(255,255,255,.92); }
+    .md-arrow.prev { left: 12px; } .md-arrow.next { right: 12px; }
+
+    .md-table { width: 100%; border-collapse: collapse; background: #fff; border-top: 2px solid var(--ink); font-size: 14px; }
+    .md-table th, .md-table td { text-align: left; vertical-align: top; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+    .md-table th { font-weight: 600; width: 28%; }
+
+    @media (max-width: 1099px) {
+      .md-bar { top: 88px; } .ds-v2.m-scrolled .md-bar { top: 88px; }
+      .md-shop, .md-detail, .md-two { grid-template-columns: minmax(0, 1fr); }
+      .md-two > *, .md-account > * { min-width: 0; }
+      .md-shop .pgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 767px) {
+      .md-bar { top: 124px; } .ds-v2.m-scrolled .md-bar { top: 124px; }
+      .md-bar .wrap { flex-direction: column; align-items: stretch; gap: 6px; }
+      .md-sec { padding-block: 48px; scroll-margin-top: 230px; }
+      .md-shop .pgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .md-shop .pgrid.is-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .md-account { grid-template-columns: minmax(0, 1fr); }
+      .md-table th { width: 36%; }
+    }
+  </style>
+</head>
+<body class="ds-v2" data-motion-demo>
+  <div id="header-container"></div>
+
+  <main>
+    <section class="md-intro">
+      <div class="wrap">
+        <div class="on-dark" id="crumbs"></div>
+        <h1>Motion Design: xem thử trước khi áp dụng</h1>
+        <p>Mỗi khối bên dưới dùng thành phần thật của website. Các nút trong trang này lưu dữ liệu vào vùng thử riêng, không đụng giỏ hàng, yêu thích hay xe bạn đã chọn.</p>
+        <div class="md-alert" id="reducedNote" hidden>Máy của bạn đang bật “giảm chuyển động” nên hiệu ứng được tắt. Trên Windows 10: Cài đặt <span data-icon="chevron-right" data-size="xs"></span> Dễ truy cập <span data-icon="chevron-right" data-size="xs"></span> Màn hình, bật “Hiển thị hoạt ảnh trong Windows”, rồi tải lại trang.</div>
+        <div class="md-live">
+          <b>Xem hiệu ứng ngay trên website thật</b>
+          <p style="margin-top:4px">Chế độ xem thử chỉ có trong tab này, mặc định tắt. Tắt bằng nút ở góc dưới bên trái.</p>
+          <div id="liveLinks">
+            <a href="../index.html?motion=preview">Trang chủ</a>
+            <a href="products.html?motion=preview&category=dau-nhot">Danh mục</a>
+            <a href="product-detail.html?motion=preview&id=sp-01">Chi tiết sản phẩm</a>
+            <a href="search.html?motion=preview&q=l%E1%BB%8Dc">Tìm kiếm</a>
+            <a href="brands.html?motion=preview">Thương hiệu</a>
+            <a href="service-booking.html?motion=preview">Đặt lịch</a>
+            <a href="cart.html?motion=preview">Giỏ hàng</a>
+            <a href="account.html?motion=preview">Tài khoản</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="md-bar">
+      <div class="wrap">
+        <nav aria-label="Các nhóm hiệu ứng">
+          <a href="#md-hero">Hero</a><a href="#md-reveal">Cuộn trang</a><a href="#md-header">Header & menu</a><a href="#md-products">Danh mục</a><a href="#md-detail">Chi tiết</a><a href="#md-booking">Đặt lịch</a><a href="#md-cart">Giỏ hàng & tài khoản</a><a href="#md-buttons">Nút & icon</a><a href="#md-images">Hình ảnh</a><a href="#md-scope">Phạm vi áp dụng</a>
+        </nav>
+        <div class="md-toggles">
+          <label><input type="checkbox" id="slowToggle"> Quay chậm 3×</label>
+          <label><input type="checkbox" id="offToggle"> Tắt hiệu ứng</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- HERO -->
+    <section id="md-hero">
+      <div class="wrap md-row" style="justify-content: space-between; padding-block: 20px;">
+        <div><h2 style="font-size: 24px; font-weight: 800">Hero trang chủ</h2><p class="md-note">Ảnh thu chậm một lần về đúng khung đã duyệt, chữ và nút xuất hiện lần lượt. Màn hình rộng có parallax nhẹ khi cuộn.</p></div>
+        <button type="button" class="v-btn v-btn-dark v-btn-sm" id="replayHero">Phát lại</button>
+      </div>
+      <div id="heroHost">
+        <div class="hero">
+          <picture class="hero-media">
+            <source media="(max-width: 767px)" srcset="../assets/img/hero/garage-mobile.webp">
+            <img src="../assets/img/hero/garage.webp" alt="Xe thể thao màu trắng trong xưởng dịch vụ ô tô">
+          </picture>
+          <div class="wrap hero-inner">
+            <div class="hero-copy">
+              <p class="hero-kicker">Garage & phụ tùng ô tô 5 Sao tại Hà Nội</p>
+              <h1><span>Phụ tùng chuẩn xe.</span> <span>Dịch vụ chuẩn hãng.</span></h1>
+              <p class="hero-lead">Chọn xe một lần để xem đúng phụ tùng, đúng định mức dầu và đặt lịch tại xưởng Long Biên hoặc Cầu Diễn.</p>
+              <div class="hero-cta">
+                <button type="button" class="v-btn v-btn-gold" onclick="UI.openVehicleModal()">Chọn xe của bạn <span data-icon="arrow"></span></button>
+                <a class="v-btn v-btn-ghost" href="service-booking.html"><span data-icon="calendar"></span> Đặt lịch dịch vụ</a>
+              </div>
+              <ul class="hero-proof">
+                <li><span data-icon="shield"></span><b>Phụ tùng chính hãng</b><span>Nguồn gốc, CO/CQ rõ ràng</span></li>
+                <li><span data-icon="wrench"></span><b>Kỹ thuật viên kinh nghiệm</b><span>Quy trình kiểm tra 30 hạng mục</span></li>
+                <li><span data-icon="badge"></span><b>Bảo hành minh bạch</b><span>Đổi mới trong 7 ngày</span></li>
+              </ul>
+            </div>
+            <a class="hero-chip" href="service-booking.html">
+              <span class="hero-chip-time">30<small>phút</small></span>
+              <span><b>Thay dầu nhanh tại xưởng</b>Đặt giờ trước, không phải chờ</span>
+              <span data-icon="arrow"></span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCROLL REVEAL -->
+    <section class="md-sec alt" id="md-reveal">
+      <div class="wrap">
+        <div class="sec-head">
+          <div><p class="eyebrow">Hiện dần khi cuộn</p><h2>Sáu kiểu xuất hiện</h2><p class="sec-sub">Thời lượng 680 ms (di động 520 ms), các thẻ cách nhau 90 ms. Mỗi phần tử chỉ chạy một lần.</p></div>
+          <button type="button" class="v-btn v-btn-dark v-btn-sm" data-replay>Phát lại</button>
+        </div>
+        <div class="md-grid">
+          <div class="md-tile" data-motion="up"><b>Fade In Up</b><span>Tiêu đề, nội dung, thẻ sản phẩm</span></div>
+          <div class="md-tile" data-motion="fade"><b>Fade In</b><span>Bảng thông số, chân trang</span></div>
+          <div class="md-tile" data-motion="left"><b>Slide In Left</b><span>Khối dịch vụ nổi bật</span></div>
+          <div class="md-tile" data-motion="right"><b>Slide In Right</b><span>Danh sách dịch vụ, video phụ</span></div>
+          <div class="md-tile" data-motion="scale"><b>Scale In</b><span>Logo thương hiệu, điểm đánh giá</span></div>
+          <div class="md-tile dark" data-motion="clip"><b>Clip Reveal</b><span>Ảnh xưởng, banner lắp đặt</span></div>
+        </div>
+        <h3 class="sub-title" style="margin-top: 36px">Xuất hiện lần lượt (stagger)</h3>
+        <div class="md-grid">
+          <div class="md-tile" data-motion="up"><b>1</b></div><div class="md-tile" data-motion="up"><b>2</b></div><div class="md-tile" data-motion="up"><b>3</b></div><div class="md-tile" data-motion="up"><b>4</b></div><div class="md-tile" data-motion="up"><b>5</b></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HEADER -->
+    <section class="md-sec" id="md-header">
+      <div class="wrap">
+        <div class="sec-head"><div><p class="eyebrow">Header và điều hướng</p><h2>Thử trực tiếp trên header phía trên</h2></div></div>
+        <div class="md-two">
+          <div class="md-card" data-motion="up">
+            <h3>Màn hình rộng (từ 1100px)</h3>
+            <ul class="pd-perks" style="margin-top:0">
+              <li><span><b>Cuộn trang</b><span>Header thu từ 104 còn 84px bằng transform, bố cục không nhảy</span></span></li>
+              <li><span><b>Rê chuột vào “Phụ tùng ô tô”</b><span>Mega menu mờ và trượt xuống, các cột hiện lần lượt</span></span></li>
+              <li><span><b>Bấm vào ô tìm kiếm</b><span>Viền sáng vàng, kính lúp nghiêng và đậm lên</span></span></li>
+            </ul>
+          </div>
+          <div class="md-card" data-motion="up">
+            <h3>Bấm để thử</h3>
+            <div class="md-row">
+              <button type="button" class="v-btn v-btn-dark v-btn-sm" data-menu="open">Mở menu di động</button>
+              <button type="button" class="v-btn v-btn-gold v-btn-sm" onclick="window.store.addToCart('sp-02', 1)">Tăng số trên giỏ hàng</button>
+              <button type="button" class="v-btn v-btn-line v-btn-sm" onclick="headerSearchInput.focus()">Kích hoạt tìm kiếm</button>
+              <button type="button" class="v-btn v-btn-line v-btn-sm" onclick="UI.openVehicleModal()">Mở hộp chọn xe</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DANH MỤC -->
+    <section class="md-sec alt" id="md-products">
+      <div class="wrap">
+        <div class="sec-head">
+          <div><p class="eyebrow">Danh mục sản phẩm</p><h2>Thẻ, bộ lọc, lưới và phân trang</h2><p class="sec-sub">Rê chuột lên thẻ, bấm tim, so sánh, thêm vào giỏ. Đóng mở nhóm lọc, đổi dạng xem và chuyển trang.</p></div>
+        </div>
+        <div class="md-shop">
+          <div class="md-filters" data-accordion data-motion="up">
+            <details class="fgroup" open><summary>Thương hiệu<span data-icon="down"></span></summary><div class="fgroup-body">
+              <label class="fopt"><input type="checkbox"><span>Castrol</span></label><label class="fopt"><input type="checkbox"><span>Bosch</span></label><label class="fopt"><input type="checkbox"><span>Michelin</span></label></div></details>
+            <details class="fgroup" open><summary>Khoảng giá<span data-icon="down"></span></summary><div class="fgroup-body">
+              <label class="fopt"><input type="radio" name="mdPrice" checked><span>Tất cả mức giá</span></label><label class="fopt"><input type="radio" name="mdPrice"><span>Dưới 500.000 đ</span></label><label class="fopt"><input type="radio" name="mdPrice"><span>500.000 – 1.500.000 đ</span></label></div></details>
+            <details class="fgroup"><summary>Tình trạng<span data-icon="down"></span></summary><div class="fgroup-body">
+              <label class="fopt"><input type="checkbox"><span>Còn hàng</span></label><label class="fopt"><input type="checkbox"><span>Đang giảm giá</span></label></div></details>
+          </div>
+          <div style="min-width:0">
+            <div class="toolbar">
+              <p class="toolbar-count" id="demoCount"></p>
+              <div class="viewmode" role="group" aria-label="Kiểu hiển thị">
+                <button type="button" data-demo-view="grid" aria-pressed="true" aria-label="Dạng lưới"><span data-icon="grid"></span></button>
+                <button type="button" data-demo-view="list" aria-pressed="false" aria-label="Dạng danh sách"><span data-icon="list"></span></button>
+              </div>
+            </div>
+            <div class="pgrid" id="demoGrid"></div>
+            <nav class="pager" id="demoPager" aria-label="Phân trang"></nav>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHI TIẾT -->
+    <section class="md-sec" id="md-detail">
+      <div class="wrap">
+        <div class="sec-head"><div><p class="eyebrow">Chi tiết sản phẩm</p><h2>Thư viện ảnh, tab và thanh mua nhanh</h2></div></div>
+        <div class="md-detail">
+          <div class="pd-gallery">
+            <div class="pd-thumbs" id="demoThumbs"></div>
+            <div class="pd-stage" id="demoStage"><img id="mainImage" src="../assets/img/products/sp-01.webp" alt="Dầu động cơ — ảnh minh họa"><span class="pd-stage-note">Rê chuột để phóng to · Ảnh minh họa</span></div>
+          </div>
+          <div style="min-width:0">
+            <div id="demoFit" class="fitcard"></div>
+            <div class="pd-actions">
+              <div class="qty"><button type="button" id="demoMinus" aria-label="Giảm"><span data-icon="minus"></span></button><input type="text" id="demoQty" value="1" aria-label="Số lượng"><button type="button" id="demoPlus" aria-label="Tăng"><span data-icon="plus"></span></button></div>
+              <button type="button" class="v-btn v-btn-gold" id="addButton"><span data-icon="bag"></span> Thêm vào giỏ hàng</button>
+              <button type="button" class="v-btn v-btn-line span-2" id="demoBuybarToggle">Hiện / ẩn thanh mua nhanh</button>
+            </div>
+            <div class="pd-links">
+              <button type="button" class="pd-link" data-act="wish" data-id="sp-01"><span data-icon="heart"></span><span data-on="Đã lưu yêu thích" data-off="Lưu yêu thích">Lưu yêu thích</span></button>
+              <button type="button" class="pd-link" data-act="compare" data-id="sp-01"><span data-icon="compare"></span><span data-on="Đang so sánh" data-off="So sánh">So sánh</span></button>
+            </div>
+            <div class="stabs"><div role="tablist">
+              <button type="button" class="stab" role="tab" data-demo-tab="0" aria-selected="true">Thông số</button>
+              <button type="button" class="stab" role="tab" data-demo-tab="1" aria-selected="false">Mô tả</button>
+              <button type="button" class="stab" role="tab" data-demo-tab="2" aria-selected="false">Giao hàng</button>
+            </div></div>
+            <div class="md-pane m-swap" data-demo-pane><table class="spec-table"><tbody id="demoSpecs"></tbody></table></div>
+            <div class="md-pane m-swap" data-demo-pane hidden id="demoDesc"></div>
+            <div class="md-pane m-swap" data-demo-pane hidden>Giao hàng COD toàn quốc, thanh toán khi nhận hàng. Đổi trả trong 7 ngày khi không tương thích.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ĐẶT LỊCH -->
+    <section class="md-sec alt" id="md-booking">
+      <div class="wrap">
+        <div class="sec-head"><div><p class="eyebrow">Dịch vụ và đặt lịch</p><h2>Các bước, giá đổi bằng số đếm, hoàn tất</h2><p class="sec-sub">Bản thử không tạo lịch hẹn. Giá lấy từ công thức đang dùng trên website.</p></div></div>
+        <div class="md-two">
+          <div class="md-card" data-stepper data-motion="up">
+            <div class="md-steps"><span data-step-label aria-current="true">1. Dịch vụ</span><span data-step-label>2. Dầu nhớt</span><span data-step-label>3. Hoàn tất</span></div>
+            <div class="m-track" style="--m-p:.3333"><i></i></div>
+            <div class="m-pane" data-pane>
+              <div class="md-options" data-choice>
+                <button type="button" class="branch-radio-card selected">Thay dầu động cơ nhanh<span>~30 phút</span></button>
+                <button type="button" class="branch-radio-card">Bảo dưỡng định kỳ<span>30 hạng mục</span></button>
+              </div>
+              <button type="button" class="v-btn v-btn-gold" data-step-go="1">Tiếp tục <span data-icon="arrow"></span></button>
+            </div>
+            <div class="m-pane" data-pane hidden>
+              <div class="md-options" id="demoOils"></div>
+              <div class="md-sum">
+                <div><span>Tiền dầu</span><b data-count-up id="demoOilCost"></b></div>
+                <div><span>Tiền công</span><b data-count-up id="demoLabor"></b></div>
+                <div data-promo="on"><span>Ưu đãi đặt lịch online</span><b data-count-up id="demoDiscount"></b></div>
+                <div class="total"><span>Tổng tạm tính</span><b data-count-up id="demoTotal"></b></div>
+              </div>
+              <div class="md-row"><button type="button" class="v-btn v-btn-line" data-step-go="0">Quay lại</button><button type="button" class="v-btn v-btn-gold" id="demoConfirm">Xác nhận</button></div>
+            </div>
+            <div class="m-pane md-done" data-pane hidden>
+              <div id="demoSuccess"></div>
+              <h3>Đặt lịch hẹn thành công</h3>
+              <p class="md-note" style="margin: 0 auto 18px">Bản xem thử hiệu ứng, chưa lưu lịch nào.</p>
+              <button type="button" class="v-btn v-btn-dark" data-step-go="0">Làm lại</button>
+            </div>
+          </div>
+          <div class="svc-list" style="grid-template-rows: none">
+            <article class="svc-row"><span class="svc-row-media"><img src="../assets/img/services/maintenance.webp" alt="Kỹ thuật viên kiểm tra khoang động cơ"></span><div class="svc-row-body"><h3>Bảo dưỡng định kỳ</h3><p>Rê chuột: ảnh thu phóng nhẹ, thẻ nổi bóng.</p></div></article>
+            <article class="svc-row"><span class="svc-row-media"><img src="../assets/img/services/tire.webp" alt="Kỹ thuật viên lắp lốp"></span><div class="svc-row-body"><h3>Lốp và cân bằng động</h3><p>Danh sách trượt vào từ bên phải khi cuộn tới.</p></div></article>
+            <article class="svc-row"><span class="svc-row-media"><img src="../assets/img/services/interior.webp" alt="Vệ sinh nội thất ô tô"></span><div class="svc-row-body"><h3>Chăm sóc nội thất</h3><p>Các bước quy trình cũng hiện theo thứ tự này.</p></div></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GIỎ HÀNG & TÀI KHOẢN -->
+    <section class="md-sec" id="md-cart">
+      <div class="wrap">
+        <div class="sec-head"><div><p class="eyebrow">Giỏ hàng và tài khoản</p><h2>Giỏ mini, thông báo, tab, trạng thái đơn</h2></div></div>
+        <div class="md-row" style="margin-bottom: 28px">
+          <button type="button" class="v-btn v-btn-dark" onclick="UI.toggleMiniCart(true)"><span data-icon="bag"></span> Mở giỏ hàng mini</button>
+          <button type="button" class="v-btn v-btn-line" onclick="ProductCard.add('sp-07')">Thêm 1 sản phẩm</button>
+          <button type="button" class="v-btn v-btn-line" onclick="UI.showToast('Đã lưu thay đổi!')">Thông báo thành công</button>
+          <button type="button" class="v-btn v-btn-line" onclick="UI.showToast('Vui lòng kiểm tra lại thông tin.', 'error')">Thông báo lỗi</button>
+        </div>
+        <div class="md-two">
+          <div class="md-account" data-motion="up">
+            <ul class="acc-nav-list" id="demoAccNav">
+              <li class="acc-nav-item active" tabindex="0">Tổng quan</li><li class="acc-nav-item" tabindex="0">Đơn hàng</li><li class="acc-nav-item" tabindex="0">Lịch hẹn</li>
+            </ul>
+            <div class="acc-panel">
+              <div><h3>Tổng quan tài khoản</h3><p class="md-note">Chọn mục bên trái để xem nội dung chuyển nhẹ.</p></div>
+              <div hidden><h3>Đơn hàng của tôi</h3><p class="md-note">Danh sách đơn hàng hiện ở đây.</p></div>
+              <div hidden><h3>Lịch hẹn dịch vụ</h3><p class="md-note">Các lịch đã đặt hiện ở đây.</p></div>
+            </div>
+          </div>
+          <div class="md-card" data-motion="up">
+            <div class="md-row" style="justify-content: space-between; margin-bottom: 14px"><h3 style="margin:0">Hành trình đơn hàng</h3><button type="button" class="v-btn v-btn-line v-btn-sm" id="replayTimeline">Phát lại</button></div>
+            <div id="timelineHost">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NÚT & ICON -->
+    <section class="md-sec alt" id="md-buttons">
+      <div class="wrap">
+        <div class="sec-head"><div><p class="eyebrow">Tương tác nhỏ</p><h2>Trạng thái nút và icon</h2><p class="sec-sub">Rê chuột: nút nâng 2px. Nhấn giữ: thu nhỏ nhẹ. Phím Tab: viền focus rõ.</p></div></div>
+        <div class="md-two">
+          <div class="md-card" data-motion="up">
+            <h3>Nút bấm</h3>
+            <div class="md-row">
+              <button type="button" class="v-btn v-btn-gold">Mặc định <span data-icon="arrow"></span></button>
+              <button type="button" class="v-btn v-btn-dark">Nút tối</button>
+              <button type="button" class="v-btn v-btn-line">Nút viền</button>
+              <button type="button" class="v-btn v-btn-gold" disabled>Không khả dụng</button>
+              <button type="button" class="v-btn v-btn-dark" id="demoLoading">Bấm: đang xử lý</button>
+              <button type="button" class="v-btn v-btn-line" id="demoDone">Bấm: đã xong</button>
+            </div>
+            <p class="md-note">Vòng xoay chỉ dùng khi có việc phải chờ. Đặt lịch hiện lưu tức thì nên không thêm độ trễ giả.</p>
+          </div>
+          <div class="md-card" data-motion="up">
+            <h3>Icon: mỗi loại một chuyển động</h3>
+            <div class="md-icons hd-actions">
+              <button type="button" class="hd-act" aria-label="Chọn xe"><span class="hd-icon-wrap"><span data-icon="car"></span></span><span><b>Xe: lăn bánh</b></span></button>
+              <button type="button" class="hd-act hd-act-user" aria-label="Tài khoản"><span class="hd-icon-wrap"><span data-icon="user"></span></span><span><b>Người: nhún</b></span></button>
+              <button type="button" class="hd-act hd-act-wish" aria-label="Sản phẩm yêu thích" style="display:flex"><span class="hd-icon-wrap"><span data-icon="heart"></span></span><span><b>Tim: đập</b></span></button>
+              <button type="button" class="hd-act" aria-label="Giỏ hàng"><span class="hd-icon-wrap"><span data-icon="bag"></span></span><span><b>Giỏ: lắc</b></span></button>
+            </div>
+            <p class="md-note">So sánh xoay 180°, mũi tên trượt, mũi chỉ menu lật, nút đóng xoay 90°.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HÌNH ẢNH -->
+    <section class="md-sec" id="md-images">
+      <div class="wrap">
+        <div class="sec-head">
+          <div><p class="eyebrow">Hình ảnh và banner</p><h2>Reveal, thu phóng, parallax, carousel</h2></div>
+          <button type="button" class="v-btn v-btn-dark v-btn-sm" data-replay>Phát lại</button>
+        </div>
+        <div class="md-two">
+          <div class="md-frame" data-motion="clip"><img src="../assets/img/branches/workshop.webp" alt="Khoang xưởng sửa chữa ô tô"></div>
+          <div class="md-frame md-banner" data-parallax="0.1"><img src="../assets/img/services/oil-change.webp" alt="Châm dầu động cơ"><div><b>Parallax nhẹ</b><br>Ảnh trôi chậm hơn nội dung (chỉ desktop)</div></div>
+          <div class="cats" style="grid-template-columns: 1fr 1fr; grid-auto-rows: 320px">
+            <a class="cat" href="products.html?category=dau-nhot"><img src="../assets/img/categories/oil.webp" alt="Kệ dầu nhớt"><h3>Dầu nhớt</h3><span class="cat-go">Khám phá <span data-icon="arrow"></span></span></a>
+            <a class="cat" href="products.html?category=lop-xe"><img src="../assets/img/categories/tires.webp" alt="Lốp ô tô"><h3>Lốp xe</h3><span class="cat-go">Khám phá <span data-icon="arrow"></span></span></a>
+          </div>
+          <div class="m-carousel md-carousel" data-carousel data-motion="up">
+            <div class="m-slide is-active"><img src="../assets/img/services/maintenance.webp" alt="Bảo dưỡng"></div>
+            <div class="m-slide"><img src="../assets/img/services/tire.webp" alt="Thay lốp"></div>
+            <div class="m-slide"><img src="../assets/img/campaign/detailing.webp" alt="Đánh bóng sơn xe"></div>
+            <button type="button" class="md-arrow prev" data-slide="-1" aria-label="Ảnh trước"><span data-icon="left"></span></button>
+            <button type="button" class="md-arrow next" data-slide="+1" aria-label="Ảnh sau"><span data-icon="right"></span></button>
+            <div class="md-dots"><button type="button" data-slide="0" aria-current="true" aria-label="Ảnh 1"></button><button type="button" data-slide="1" aria-label="Ảnh 2"></button><button type="button" data-slide="2" aria-label="Ảnh 3"></button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHẠM VI -->
+    <section class="md-sec alt" id="md-scope">
+      <div class="wrap">
+        <div class="sec-head"><div><p class="eyebrow">Sau khi bạn duyệt</p><h2>Hiệu ứng nào áp dụng được ở đâu</h2></div></div>
+        <table class="md-table">
+          <tbody>
+            <tr><th>Áp dụng được ngay</th><td>Trang chủ, danh mục, chi tiết sản phẩm, tìm kiếm, thương hiệu; header, mega menu, menu di động, giỏ mini, hộp chọn xe, thông báo, nút bấm. Chuyển trang: thanh tiến trình và mờ dần.</td></tr>
+            <tr><th>Áp dụng trên bố cục cũ</th><td>Dịch vụ, đặt lịch, hoàn tất, tài khoản, tra cứu đơn: hiện dần, chọn mục, số đếm, dấu hoàn tất, chuyển tab. Bố cục các trang này chờ Giai đoạn 2C–2E.</td></tr>
+            <tr><th>Đã có sẵn, chờ thành phần</th><td>Các bước đặt lịch kèm thanh tiến trình (trang đặt lịch hiện là một trang dài), carousel (website chưa có), accordion cho câu hỏi thường gặp (trang hỗ trợ đang hiện sẵn câu trả lời), vòng xoay chờ.</td></tr>
+            <tr><th>Giảm chuyển động</th><td>Khi hệ điều hành bật “giảm chuyển động”, toàn bộ hiệu ứng tắt. Di động: không parallax, không trượt ngang, thời lượng ngắn hơn.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="buybar" id="demoBuybar">
+      <div class="wrap">
+        <img id="buybarImage" src="../assets/img/products/sp-01.webp" alt="">
+        <div class="buybar-info"><b id="demoBuybarName"></b><span id="demoBuybarFit"></span></div>
+        <strong id="demoBuybarPrice"></strong>
+        <button type="button" class="v-btn v-btn-gold" id="buybarAdd"><span data-icon="bag"></span> Thêm vào giỏ</button>
+      </div>
+    </div>
+  </main>
+
+  <div id="footer-container"></div>
+  <div id="floating-container"></div>
+
+  <script src="../data/vehicles.js"></script>
+  <script src="../data/products.js"></script>
+  <script src="../data/services.js"></script>
+  <script src="../data/branches.js"></script>
+  <script src="../data/brands.js"></script>
+  <script src="../data/news.js"></script>
+  <script src="../data/videos.js"></script>
+  <script src="../data/categories.js"></script>
+  <script src="../js/storage.js"></script>
+  <script>
+    // Trang demo dùng vùng lưu riêng để không đụng dữ liệu thật của người dùng
+    Object.keys(STORAGE_KEYS).forEach(k => { STORAGE_KEYS[k] = "demo_" + STORAGE_KEYS[k]; });
+  </script>
+  <script src="../js/garage.js"></script>
+  <script src="../js/cart.js"></script>
+  <script src="../js/booking.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/store.js"></script>
+  <script src="../js/fitment.js"></script>
+  <script src="../js/pricing.js"></script>
+  <script src="../js/search.js"></script>
+  <script src="../js/icons.js"></script>
+  <script src="../js/components.js"></script>
+  <script src="../js/layout.js"></script>
+  <script src="../js/product-card.js"></script>
+  <script src="../js/vehicle-selector.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const $ = id => document.getElementById(id);
+      const money = n => window.store.formatCurrency(n);
+      const all = window.PRODUCTS_DATA;
+      const product = all[0];
+      UI.init("");
+      UI.hydrateIcons();
+      Pricing.apply();
+      $("crumbs").innerHTML = UI.breadcrumb([["Motion Design"]]);
+      $("reducedNote").hidden = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      /* Điều khiển chung */
+      $("slowToggle").addEventListener("change", e => Motion.setSpeed(e.target.checked ? 3 : 1));
+      $("offToggle").addEventListener("change", e => (e.target.checked ? Motion.disable() : Motion.enable()));
+      document.querySelectorAll("[data-replay]").forEach(b => b.addEventListener("click", () => Motion.replay(b.closest("section"))));
+      const restart = el => el.replaceWith(el.cloneNode(true));
+      $("timelineHost").innerHTML = UI.orderTimeline({ status: "Đang vận chuyển", date: "Dữ liệu minh họa" });
+      $("replayHero").addEventListener("click", () => restart($("heroHost").firstElementChild));
+      $("replayTimeline").addEventListener("click", () => restart($("timelineHost").firstElementChild));
+
+      /* Danh mục */
+      let page = 1, view = "grid";
+      const PER = 3;
+      function renderShop() {
+        const pages = 3;
+        $("demoGrid").className = `pgrid ${view === "list" ? "is-list" : ""}`;
+        $("demoGrid").innerHTML = all.slice((page - 1) * PER, page * PER).map(p => ProductCard.render(p, { lazy: false })).join("");
+        $("demoCount").innerHTML = `<b>${all.length}</b> sản phẩm · trang ${page}`;
+        $("demoPager").innerHTML = `<button type="button" data-demo-page="${Math.max(1, page - 1)}" aria-label="Trang trước">${ICONS.left}</button>
+          ${[1, 2, 3].map(i => `<button type="button" data-demo-page="${i}" ${i === page ? 'aria-current="page"' : ""}>${i}</button>`).join("")}
+          <button type="button" data-demo-page="${Math.min(pages, page + 1)}" aria-label="Trang sau">${ICONS.right}</button>`;
+        document.querySelectorAll("[data-demo-view]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.demoView === view)));
+      }
+      renderShop();
+
+      /* Chi tiết */
+      const images = [product.image, `${window.ASSET_IMG}products/${product.id}-2.webp`, `${window.ASSET_IMG}products/${product.id}-3.webp`];
+      $("demoThumbs").innerHTML = images.map((src, i) => `<button type="button" class="pd-thumb" data-demo-img="${i}" aria-current="${i === 0}" aria-label="Ảnh ${i + 1}"><img src="${src}" alt=""></button>`).join("");
+      const stage = $("demoStage");
+      stage.addEventListener("mousemove", e => {
+        if (!matchMedia("(hover: hover)").matches) return;
+        const r = stage.getBoundingClientRect();
+        stage.classList.add("is-zoom");
+        $("mainImage").style.transformOrigin = `${((e.clientX - r.left) / r.width) * 100}% ${((e.clientY - r.top) / r.height) * 100}%`;
+      });
+      stage.addEventListener("mouseleave", () => stage.classList.remove("is-zoom"));
+      const fit = Fitment.check(product, window.store.getCurrentVehicle());
+      $("demoFit").className = `fitcard fit-${fit.status}`;
+      $("demoFit").innerHTML = `<div class="fitcard-head"><span class="fitcard-icon">${ICONS[fit.status === "nofit" ? "close" : fit.status === "unverified" ? "alert" : "check"]}</span><div><h2>${fit.label}</h2><p>${fit.reason}</p></div></div>`;
+      $("demoSpecs").innerHTML = Object.entries(product.specs).slice(0, 4).map(([k, v]) => `<tr><th scope="row">${k}</th><td>${v}</td></tr>`).join("");
+      $("demoDesc").textContent = product.longDesc || product.description;
+      $("demoBuybarName").textContent = product.name;
+      $("demoBuybarFit").textContent = fit.label;
+      $("demoBuybarPrice").textContent = money(product.price);
+      let qty = 1;
+      const setQty = n => { qty = Math.min(20, Math.max(1, n || 1)); $("demoQty").value = qty; };
+      $("demoMinus").addEventListener("click", () => setQty(qty - 1));
+      $("demoPlus").addEventListener("click", () => setQty(qty + 1));
+      $("addButton").addEventListener("click", () => ProductCard.add(product.id, qty));
+      $("buybarAdd").addEventListener("click", () => ProductCard.add(product.id, 1));
+      $("demoBuybarToggle").addEventListener("click", () => {
+        const show = $("demoBuybar").classList.toggle("show");
+        document.body.classList.toggle("has-buybar", show);
+      });
+      ProductCard.syncButtons();
+
+      /* Đặt lịch */
+      const options = Pricing.service("dv-01").oilOptions;
+      let oilId = options[0].id;
+      $("demoOils").innerHTML = options.map(o => `<button type="button" class="branch-radio-card ${o.id === oilId ? "selected" : ""}" data-demo-oil="${o.id}">${o.name}<span>${money(Pricing.oil(o.id, window.store.getCurrentVehicle()).cost)}</span></button>`).join("");
+      function quote() {
+        const { pricing } = Pricing.quote({ serviceId: "dv-01", oilId, vehicle: window.store.getCurrentVehicle() });
+        $("demoOilCost").textContent = money(pricing.oil);
+        $("demoLabor").textContent = money(pricing.labor);
+        $("demoDiscount").textContent = `−${money(pricing.discount)}`;
+        $("demoTotal").textContent = money(pricing.total);
+      }
+      quote();
+      $("demoConfirm").addEventListener("click", e => {
+        $("demoSuccess").innerHTML = `<div class="success-icon-wrap">${ICONS.check}</div>`;
+        if (Motion.enabled) Motion.drawChecks($("demoSuccess"));
+        const panes = e.target.closest("[data-stepper]").querySelectorAll("[data-pane]");
+        panes.forEach((p, i) => { p.classList.remove("m-back"); p.hidden = i !== 2; });
+        e.target.closest("[data-stepper]").querySelectorAll("[data-step-label]").forEach((l, i) => l.setAttribute("aria-current", String(i === 2)));
+        e.target.closest("[data-stepper]").querySelector(".m-track").style.setProperty("--m-p", "1");
+      });
+
+      /* Nút */
+      $("demoLoading").addEventListener("click", e => {
+        const b = e.currentTarget;
+        Motion.loading(b, true);
+        setTimeout(() => { Motion.loading(b, false); Motion.done(b, "Hoàn tất"); }, 1600);
+      });
+      $("demoDone").addEventListener("click", e => Motion.done(e.currentTarget, "Đã xong"));
+
+      /* Chuyển lựa chọn, tab, trang */
+      document.addEventListener("click", e => {
+        const view_ = e.target.closest("[data-demo-view]");
+        if (view_) { view = view_.dataset.demoView; return renderShop(); }
+        const pg = e.target.closest("[data-demo-page]");
+        if (pg) { page = Number(pg.dataset.demoPage); return renderShop(); }
+        const img = e.target.closest("[data-demo-img]");
+        if (img) {
+          const i = Number(img.dataset.demoImg);
+          $("mainImage").src = images[i];
+          document.querySelectorAll("[data-demo-img]").forEach((t, n) => t.setAttribute("aria-current", String(n === i)));
+          return;
+        }
+        const tab = e.target.closest("[data-demo-tab]");
+        if (tab) {
+          const i = Number(tab.dataset.demoTab);
+          document.querySelectorAll("[data-demo-tab]").forEach((t, n) => t.setAttribute("aria-selected", String(n === i)));
+          document.querySelectorAll("[data-demo-pane]").forEach((p, n) => { p.hidden = n !== i; });
+          return;
+        }
+        const oil = e.target.closest("[data-demo-oil]");
+        if (oil) {
+          oilId = oil.dataset.demoOil;
+          document.querySelectorAll("[data-demo-oil]").forEach(b => b.classList.toggle("selected", b === oil));
+          return quote();
+        }
+        const choice = e.target.closest("[data-choice] > button");
+        if (choice) [...choice.parentElement.children].forEach(b => b.classList.toggle("selected", b === choice));
+        const acc = e.target.closest("#demoAccNav .acc-nav-item");
+        if (acc) {
+          const items = [...acc.parentElement.children];
+          items.forEach(x => x.classList.toggle("active", x === acc));
+          document.querySelectorAll("#md-cart .acc-panel > div").forEach((p, n) => { p.hidden = n !== items.indexOf(acc); });
+        }
+      });
+    });
+  </script>
+</body>
+</html>

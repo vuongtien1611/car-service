@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tin Tức & Cẩm Nang Ô Tô - 5 Sao Car Service</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/design-system.css">
+  <link rel="stylesheet" href="../css/icons.css">
+  <link rel="stylesheet" href="../css/header.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/footer.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <style>
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-bottom: 60px;
+    }
+    .news-card {
+      background: #FFFFFF;
+      border: 1px solid var(--color-gray-border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition);
+    }
+    .news-card:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+    .news-img {
+      height: 190px;
+      width: 100%;
+      object-fit: cover;
+    }
+    .news-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .news-meta {
+      font-size: 12px;
+      color: #B45309;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .news-title {
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.4;
+      margin-bottom: 10px;
+      color: var(--color-dark);
+    }
+    .news-summary {
+      font-size: 13px;
+      color: #555;
+      line-height: 1.5;
+      margin-bottom: 16px;
+      flex: 1;
+    }
+    @media (max-width: 900px) {
+      .news-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body class="ds-v2">
+  <div id="header-container"></div>
+
+  <div class="container" style="padding-top: 24px;">
+    <!-- Breadcrumb -->
+    <nav class="breadcrumb-nav">
+      <a href="../index.html">Trang chủ</a>
+      <span data-icon="chevron-right" data-size="xs" class="ic-muted"></span>
+      <strong>Tin tức & Cẩm nang bảo dưỡng</strong>
+    </nav>
+
+    <div class="section-title">
+      <h2>Kinh nghiệm bảo dưỡng & Chăm sóc xe hơi</h2>
+    </div>
+
+    <div class="news-grid" id="newsGridContainer">
+      <!-- Rendered via JS -->
+    </div>
+  </div>
+
+  <div id="footer-container"></div>
+  <div id="floating-container"></div>
+
+  <script src="../data/vehicles.js"></script>
+  <script src="../data/products.js"></script>
+  <script src="../data/services.js"></script>
+  <script src="../data/branches.js"></script>
+  <script src="../data/brands.js"></script>
+  <script src="../data/news.js"></script>
+  <script src="../data/videos.js"></script>
+  <script src="../data/categories.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../js/garage.js"></script>
+  <script src="../js/cart.js"></script>
+  <script src="../js/booking.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/store.js"></script>
+  <script src="../js/fitment.js"></script>
+  <script src="../js/pricing.js"></script>
+  <script src="../js/search.js"></script>
+  <script src="../js/icons.js"></script>
+  <script src="../js/components.js"></script>
+  <script src="../js/layout.js"></script>
+  <script src="../js/product-card.js"></script>
+  <script src="../js/vehicle-selector.js"></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      UI.init();
+      renderNewsList();
+    });
+
+    function renderNewsList() {
+      const container = document.getElementById("newsGridContainer");
+      if (!container) return;
+
+      const articles = window.NEWS_DATA || [];
+      let html = "";
+      articles.forEach(a => {
+        html += `
+          <div class="news-card">
+            <img src="${a.image}" alt="${a.title}" class="news-img">
+            <div class="news-body">
+              <div class="news-meta">${a.category} • ${a.date}</div>
+              <h3 class="news-title">${a.title}</h3>
+              <p class="news-summary">${a.summary}</p>
+              <a href="javascript:void(0)" onclick="readArticleModal('${a.id}')" style="font-size: 13px; font-weight: 700; color: #B45309; text-decoration: underline;">
+                Đọc toàn bộ bài viết ${Icons.svg("arrow-right", { cls: "ic-inline" })}
+              </a>
+            </div>
+          </div>
+        `;
+      });
+      container.innerHTML = html;
+    }
+
+    function readArticleModal(id) {
+      const a = (window.NEWS_DATA || []).find(it => it.id === id);
+      if (!a) return;
+      alert(`[${a.title}]\n\n${a.summary}\n\n(Bài viết đầy đủ từ chuyên gia 5 Sao Car Service)`);
+    }
+  </script>
+</body>
+</html>
