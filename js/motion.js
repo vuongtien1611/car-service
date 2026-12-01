@@ -181,7 +181,11 @@
       list.forEach(m => m.addedNodes.forEach(node => node.nodeType === 1 && node.isConnected && scan(node, "update")));
     }).observe(document.body, { childList: true, subtree: true });
     let idle;
-    addEventListener("scroll", () => { clearTimeout(idle); idle = setTimeout(sweep, 400); }, { passive: true });
+    // Cũng quét khi đổi kích thước: cửa sổ cao bằng trang thì không còn sự kiện cuộn nào
+    const later = () => { clearTimeout(idle); idle = setTimeout(sweep, 400); };
+    addEventListener("scroll", later, { passive: true });
+    addEventListener("resize", later, { passive: true });
+    if ("ResizeObserver" in window) new ResizeObserver(later).observe(document.body);
     document.addEventListener("focusin", e => {
       const hidden = e.target.closest?.(".m-wait");
       if (hidden) { io.unobserve(hidden); settle(hidden); }
@@ -475,25 +479,6 @@
     });
   }
 
-  /* ---------- Nhãn xem thử trên website thật ---------- */
-  function previewPill() {
-    let on = false;
-    try { on = sessionStorage.getItem("5sao_motion_preview") === "1"; } catch (e) { /* trình duyệt chặn lưu trữ */ }
-    if (!on || document.body.dataset.motionDemo !== undefined) return;
-    const base = location.pathname.includes("/pages/") ? "" : "pages/";
-    const pill = document.createElement("div");
-    pill.className = "m-pill";
-    pill.setAttribute("data-motion-skip", "");
-    pill.innerHTML = `<span>Đang xem thử hiệu ứng · <a href="${base}motion-demo.html">Trang demo</a></span><button type="button">Tắt</button>`;
-    pill.querySelector("button").addEventListener("click", () => {
-      try { sessionStorage.removeItem("5sao_motion_preview"); } catch (e) { /* bỏ qua */ }
-      const url = new URL(location.href);
-      url.searchParams.delete("motion");
-      location.replace(url.href);
-    });
-    document.body.appendChild(pill);
-  }
-
   /* ---------- Điều khiển ---------- */
   function disable() {
     enabled = false;
@@ -550,7 +535,6 @@
       addEventListener("resize", requestFrame, { passive: true });
       reduce.addEventListener?.("change", () => (reduce.matches ? disable() : enable()));
       requestFrame();
-      previewPill();
     } catch (error) {
       // Lỗi hiệu ứng không được làm ảnh hưởng nội dung: tắt toàn bộ chuyển động
       console.warn("Motion đã tắt do lỗi:", error);

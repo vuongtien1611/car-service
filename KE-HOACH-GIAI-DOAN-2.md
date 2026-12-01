@@ -2,6 +2,8 @@
 
 Chuẩn thiết kế: Homepage đã duyệt. Cập nhật ngày 01/12/2026.
 
+Đã bổ sung trên toàn website: bộ icon Lucide (`DANH-SACH-ICON.md`) và hiệu ứng chuyển động (`css/motion.css`, `js/motion.js`).
+
 Ký hiệu: ✅ xong, chờ duyệt · 🔶 đã có header/footer mới, nội dung còn bố cục cũ · ⬜ chưa có trang
 
 ## 2A – Sản phẩm ✅ (chờ duyệt)

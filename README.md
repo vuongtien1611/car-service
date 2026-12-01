@@ -6,6 +6,8 @@ HTML, CSS và JavaScript thuần. Không có bước build, không có máy ch�
 
 > Đây là **bản demo giao diện (front-end)**. Dữ liệu sản phẩm, giá, đánh giá và tài khoản là dữ liệu mẫu; giỏ hàng, đơn hàng, lịch hẹn lưu trong LocalStorage của trình duyệt; đăng nhập chỉ là minh họa.
 
+**Xem trực tuyến:** https://vuongtien1611.github.io/car-service/
+
 ## Chạy website
 
 Tải mã nguồn rồi mở `index.html` bằng trình duyệt.
@@ -28,7 +30,7 @@ Cần mạng cho phông chữ Google Fonts và bản đồ Google Maps. Phần c
 | Mua hàng | `cart.html`, `checkout.html`, `order-success.html`, `order-tracking.html` |
 | Tài khoản | `login.html`, `account.html` |
 | Nội dung | `news.html`, `videos.html`, `promotions.html`, `branches.html`, `about.html`, `support.html` |
-| Xem thử hiệu ứng | `motion-demo.html` |
+| Thư viện hiệu ứng | `motion-demo.html` |
 
 ## Cấu trúc thư mục
 
@@ -54,7 +56,16 @@ Dữ liệu nằm trong các tệp `data/*.js` (không dùng JSON) để mở đ
 - **Giá dịch vụ:** một công thức duy nhất trong `js/pricing.js`. Bật hoặc tắt ưu đãi miễn công tại `PRICING_CONFIG.onlineLaborDiscount.active`.
 - **Tương thích xe:** `js/fitment.js`. Thiếu dữ liệu thì báo “Chưa xác minh khả năng tương thích”.
 - **Icon:** chỉ dùng [Lucide](https://lucide.dev) (giấy phép ISC). Thêm icon: chép tệp SVG vào `assets/icons/` rồi chạy `node tools/build-icons.mjs`. Quy chuẩn kích thước và nét nằm ở đầu `css/icons.css`.
-- **Hiệu ứng chuyển động** (`css/motion.css`, `js/motion.js`): đang ở giai đoạn xem thử, **chưa bật mặc định**. Xem tại `pages/motion-demo.html`; trang đó có công tắc xem thử trên toàn website.
+- **Hiệu ứng chuyển động** (`css/motion.css`, `js/motion.js`): bật trên mọi trang, nạp trong `<head>`. Bỏ hai dòng nạp là trang trở về không hiệu ứng; hệ điều hành bật “giảm chuyển động” thì hiệu ứng tự tắt. Thêm hiệu ứng hiện dần cho phần tử bằng `data-motion="up|fade|left|right|scale|clip"`. Xem đủ các kiểu tại `pages/motion-demo.html`.
+
+## Cập nhật bản trực tuyến
+
+GitHub Pages xuất bản từ nhánh `gh-pages`. Sau khi commit trên `main`:
+
+```bash
+git push origin main
+git push origin main:gh-pages
+```
 
 ## Trạng thái
 

@@ -327,8 +327,7 @@
 .motion .m-check path { stroke-dasharray: 24; animation: m-draw calc(600ms * var(--m-k)) var(--m-ease) calc(420ms * var(--m-k)) backwards; }
 .motion .ds-v2 .success-card-box > :not(.success-icon-wrap), .motion .ds-v2 .order-success-card > :not(.order-success-icon) { animation: m-up var(--m-mid) var(--m-ease) calc(320ms * var(--m-k)) backwards; --m-dist: 16px; }
 
-.motion .ds-v2 .acc-nav-item { transition: background-color var(--m-fast), color var(--m-fast), border-color var(--m-fast), padding-left var(--m-mid) var(--m-ease); }
-.motion .ds-v2 .acc-nav-item.active { padding-left: 18px; }
+.motion .ds-v2 .acc-nav-item { transition: background-color var(--m-fast), color var(--m-fast), border-color var(--m-fast); }
 .motion .ds-v2 .acc-panel > div { animation: m-up var(--m-mid) var(--m-ease) backwards; --m-dist: 18px; }
 
 .motion .ds-v2 #trackingResultArea { animation: m-up var(--m-mid) var(--m-ease) backwards; }
@@ -351,17 +350,9 @@
 .motion .m-pane.m-back { animation-name: m-left; }
 .motion .m-swap { animation: m-up var(--m-mid) var(--m-ease) backwards; --m-dist: 14px; }
 
-/* ---------- 14. NHÃN XEM THỬ ---------- */
-.m-pill { position: fixed; z-index: 1050; left: 14px; bottom: 14px; display: flex; align-items: center; gap: 12px; padding: 9px 10px 9px 16px; border-radius: 99px; background: #101216; color: #fff; font: 600 12.5px/1.2 Inter, "Segoe UI", sans-serif; box-shadow: 0 12px 30px -12px rgba(0, 0, 0, .55); }
-.m-pill a { color: #f5d400; }
-.m-pill button { padding: 5px 12px; border: 0; border-radius: 99px; background: #f5d400; color: #101216; font: 700 12px Inter, "Segoe UI", sans-serif; cursor: pointer; }
-.has-buybar .m-pill { bottom: 96px; }
-
-/* ---------- 15. DI ĐỘNG: quãng đường ngắn, nhanh hơn, bỏ hiệu ứng nặng ---------- */
+/* ---------- 14. DI ĐỘNG: quãng đường ngắn, nhanh hơn, bỏ hiệu ứng nặng ---------- */
 @media (max-width: 767px) {
   .motion { --m-dur: calc(520ms * var(--m-k)); --m-dist: 18px; }
   .motion .ds-v2 .hero-media img { animation-duration: calc(3s * var(--m-k)); }
   .motion .ds-v2 .hero-chip { animation: none; }
-  .motion .m-pill { bottom: 70px; left: 10px; }
-  .motion .ds-v2.has-buybar .m-pill { bottom: 84px; }
 }

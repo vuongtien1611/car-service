@@ -1,14 +1,14 @@
 /**
- * booking.js — NGUỒN DUY NHẤT quản lý lịch hẹn dịch vụ.
- * Trang đặt lịch ghi, trang thành công và trang tài khoản đọc qua module này.
- *
- * Cấu trúc một lịch hẹn (schema 2):
- * { schema, code, status, createdAt,
- *   service: {id, name}, vehicle: {label, year, make, model, trim, engine, fuel},
- *   branch: {id, name, address}, date: "yyyy-mm-dd", time,
- *   customer: {name, phone, note}, oil: {id, name, liters} | null,
- *   pricing: {oil, materials, labor, discount, total, estimated} }
- */
+* booking.js — NGUỒN DUY NHẤT quản lý lịch hẹn dịch vụ.
+* Trang đặt lịch ghi, trang thành công và trang tài khoản đọc qua module này.
+*
+* Cấu trúc một lịch hẹn (schema 2):
+* { schema, code, status, createdAt,
+*   service: {id, name}, vehicle: {label, year, make, model, trim, engine, fuel},
+*   branch: {id, name, address}, date: "yyyy-mm-dd", time,
+*   customer: {name, phone, note}, oil: {id, name, liters} | null,
+*   pricing: {oil, materials, labor, discount, total, estimated} }
+*/
 const Booking = {
   KEY: "5sao_service_bookings",
   LEGACY_KEY: "5sao_bookings", // khóa cũ của trang đặt lịch trước khi thống nhất

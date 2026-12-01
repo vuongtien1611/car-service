@@ -4,20 +4,6 @@
  * Header/footer nằm trong layout.js.
  */
 
-// Xem thử Motion Design trên website thật (mặc định TẮT, bật từ pages/motion-demo.html).
-// Khi được duyệt: thêm motion.css + motion.js vào <head> mọi trang và xóa khối này.
-(() => {
-  try {
-    const wanted = new URLSearchParams(location.search).get("motion");
-    if (wanted === "preview") sessionStorage.setItem("5sao_motion_preview", "1");
-    if (wanted === "off") sessionStorage.removeItem("5sao_motion_preview");
-    if (sessionStorage.getItem("5sao_motion_preview") !== "1" || window.Motion) return;
-    const base = document.currentScript.src.replace(/js\/components\.js.*$/, "");
-    // document.write nạp đồng bộ, giống hệt cách trang sẽ chạy sau khi áp dụng chính thức
-    document.write(`<link rel="stylesheet" href="${base}css/motion.css"><script src="${base}js/motion.js"><\/script>`);
-  } catch (e) { /* trình duyệt chặn lưu trữ: bỏ qua phần xem thử */ }
-})();
-
 // Ảnh dự phòng: ảnh nào tải lỗi sẽ được thay bằng khung trung tính thay vì biểu tượng ảnh vỡ
 const IMAGE_FALLBACK = "data:image/svg+xml," + encodeURIComponent(
   '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" fill="#ecece8"/>' +
