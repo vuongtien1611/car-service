@@ -215,15 +215,20 @@ const UI = {
     overlay.classList.toggle("active", open);
   },
 
-  openVehicleModal() {
+  /** options.navigate: xác nhận xe xong thì chuyển sang trang phụ tùng đã lọc theo xe (nút xe trên header) */
+  openVehicleModal(options = {}) {
     const modal = document.getElementById("vehicleModal");
     if (!modal) return;
+    modal.dataset.navigate = options.navigate ? "1" : "";
     modal.classList.add("active");
     window.VehicleSelector?.initModal();
   },
 
   closeVehicleModal() {
-    document.getElementById("vehicleModal")?.classList.remove("active");
+    const modal = document.getElementById("vehicleModal");
+    if (!modal) return;
+    modal.dataset.navigate = "";
+    modal.classList.remove("active");
   },
 
   /** message cho phép HTML nội bộ (liên kết); không truyền dữ liệu người dùng nhập vào đây */

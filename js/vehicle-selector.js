@@ -108,8 +108,13 @@ const VehicleSelector = {
       alert("Vui lòng chọn đầy đủ Năm, Hãng và Dòng xe!");
       return;
     }
+    const goToParts = document.getElementById("vehicleModal")?.dataset.navigate === "1";
     window.store.setCurrentVehicle(vehicle);
     UI.closeVehicleModal();
+    if (goToParts) {
+      window.location.href = `${UI.getBasePath()}pages/products.html?fitment=current`;
+      return;
+    }
     UI.showToast(`Đã chọn xe: ${vehicle.make} ${vehicle.model} ${vehicle.year}`);
   },
 

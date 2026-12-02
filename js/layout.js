@@ -140,7 +140,7 @@
             <div class="search-results-dropdown" id="searchResultsDropdown"></div>
           </div>
           <div class="hd-actions">
-            <button type="button" class="hd-act header-vehicle-btn" onclick="UI.openVehicleModal()" aria-label="Chọn xe">
+            <button type="button" class="hd-act header-vehicle-btn" onclick="UI.openVehicleModal({ navigate: true })" aria-label="Chọn xe">
               <span class="hd-icon-wrap">${I.car}</span>
               <span><small>Xe của bạn</small><b id="headerVehicleName">${esc(vehicleText)}</b></span>
             </button>

@@ -505,6 +505,7 @@
       const product = all[0];
       UI.init("");
       UI.hydrateIcons();
+      document.querySelector(".header-vehicle-btn").onclick = () => UI.openVehicleModal();
       Pricing.apply();
       $("crumbs").innerHTML = UI.breadcrumb([["Motion Design"]]);
       $("reducedNote").hidden = !matchMedia("(prefers-reduced-motion: reduce)").matches;
