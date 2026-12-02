@@ -120,28 +120,27 @@
 
   const inViewport = r => r.width > 0 && r.top < innerHeight && r.bottom > 0 && r.left < innerWidth && r.right > 0;
 
-  function register(el, fx, mode) {
-    if (!enabled || el.mSeen || el.closest("[data-motion-skip], .m-fly")) return;
-    el.mSeen = true;
-    el.mFx = el.dataset.motion || fx;
-    const rect = el.getBoundingClientRect();
-    // Mục nằm ngoài mép ngang (dải cuộn ngang) giữ nguyên, để vuốt tới là thấy ngay
-    if (rect.width && (rect.left >= root.clientWidth || rect.right <= 0)) return;
-    const visible = inViewport(rect);
-    if (mode === "initial" && visible) {
-      // Nội dung tĩnh đã vẽ ra rồi thì để yên, tránh nháy tắt rồi hiện lại
-      const painted = performance.getEntriesByType("paint").length > 0;
-      if (painted && !el.closest(DYNAMIC)) return;
-    }
-    el.mQuick = mode === "update" && visible;
-    el.classList.add("m-wait");
-    io.observe(el);
-  }
-
+  /**
+   * Đăng ký phần tử hiện dần mà KHÔNG đọc kích thước: đọc ở bước khởi tạo buộc trình duyệt
+   * dựng bố cục cả trang sớm (70-120 ms), rồi còn phải dựng lại. Vị trí do IntersectionObserver báo.
+   * - Nội dung do JavaScript dựng ra (hoặc dựng lại sau này): giấu ngay trước lần vẽ đầu.
+   * - Nội dung tĩnh: để nguyên; lần báo đầu tiên mới biết nằm trong khung nhìn (giữ nguyên) hay phía dưới (giấu chờ cuộn tới).
+   */
   function scan(scope, mode) {
     Object.entries(REVEAL).forEach(([fx, sel]) => {
-      if (scope.nodeType === 1 && scope.matches(sel)) register(scope, fx, mode);
-      $$(sel, scope).forEach(el => register(el, fx, mode));
+      const list = $$(sel, scope);
+      if (scope.nodeType === 1 && scope.matches(sel)) list.unshift(scope);
+      list.forEach(el => {
+        if (!enabled || el.mSeen || el.closest("[data-motion-skip], .m-fly")) return;
+        el.mSeen = true;
+        el.mFx = el.dataset.motion || fx;
+        el.mQuick = mode === "update";
+        if (mode !== "initial" || el.closest(DYNAMIC)) {
+          el.mHidden = true;
+          el.classList.add("m-wait");
+        }
+        io.observe(el);
+      });
     });
   }
 
@@ -149,8 +148,17 @@
     const show = [];
     entries.forEach(entry => {
       const el = entry.target;
+      const r = entry.boundingClientRect;
+      // Mục nằm ngoài mép ngang (dải cuộn ngang): để nguyên, vuốt tới là thấy ngay
+      const outside = r.width > 0 && (r.left >= root.clientWidth || r.right <= 0);
+      const rendered = r.width > 0 || r.height > 0;
+      if (!el.mHidden) {
+        if (rendered && (r.top < innerHeight || outside)) io.unobserve(el);
+        else { el.mHidden = true; el.classList.add("m-wait"); }
+        return;
+      }
       if (entry.isIntersecting) show.push(el);
-      else if (entry.boundingClientRect.bottom <= 0 && el.classList.contains("m-wait")) { io.unobserve(el); settle(el); }
+      else if (rendered && (r.bottom <= 0 || outside)) { io.unobserve(el); settle(el); }
     });
     show.sort((a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
     show.forEach((el, i) => {
@@ -212,9 +220,11 @@
   function parallax(y) {
     const on = canParallax();
     $$(".hero-media img, .page-hero-media img").forEach(img => {
+      if (!on) { if (img.style.translate) img.style.translate = ""; return; }
       const box = img.closest(".hero, .page-hero");
-      if (!on) img.style.translate = "";
-      else if (y < box.offsetTop + box.offsetHeight) img.style.translate = `0 ${(Math.max(0, y - 110) * 0.12).toFixed(1)}px`;
+      // Vị trí đáy hero lưu sẵn, không đọc lại bố cục ở mỗi khung hình cuộn
+      if (box.mBottom === undefined) box.mBottom = box.offsetTop + box.offsetHeight;
+      if (y < box.mBottom) img.style.translate = `0 ${(Math.max(0, y - 110) * 0.12).toFixed(1)}px`;
     });
     $$("[data-parallax]").forEach(box => {
       const img = box.querySelector("img");
@@ -532,7 +542,7 @@
       $$(COUNTERS).forEach(watchNumber);
       if (enabled) drawChecks();
       addEventListener("scroll", requestFrame, { passive: true });
-      addEventListener("resize", requestFrame, { passive: true });
+      addEventListener("resize", () => { $$(".hero, .page-hero").forEach(box => { box.mBottom = undefined; }); requestFrame(); }, { passive: true });
       reduce.addEventListener?.("change", () => (reduce.matches ? disable() : enable()));
       requestFrame();
     } catch (error) {
